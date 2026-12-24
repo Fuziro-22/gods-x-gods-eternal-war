@@ -6,15 +6,17 @@
     <meta name="color-scheme" content="dark" />
     <script>if (/[?&]apk=1(?:&|$)/.test(location.search) || /android_asset/.test(location.pathname)) document.documentElement.classList.add("apk-mode");</script>
     <link rel="icon" href="data:," />
-    <!-- Artes do rodizio de carregamento do cenario (Calypsus/Eve/Athena/Hella/Eris/Mowang praia, Fujin piscina, Ymeris), pre-carregadas pra nao piscar fundo antes de pintar -->
-    <link rel="preload" as="image" href="assets/calypsus-carregamento-praia.jpg?v=praia1" />
-    <link rel="preload" as="image" href="assets/eve-carregamento-praia.jpg?v=praia1" />
-    <link rel="preload" as="image" href="assets/athena-carregamento-praia.jpg?v=praia1" />
-    <link rel="preload" as="image" href="assets/fujin-carregamento-piscina.jpg?v=piscina1" />
-    <link rel="preload" as="image" href="assets/hella-carregamento-praia.webp?v=praia-hd1" />
-    <link rel="preload" as="image" href="assets/eris-carregamento-praia.jpg?v=praia1" />
-    <link rel="preload" as="image" href="assets/mowang-carregamento-praia.jpg?v=praia1" />
-    <link rel="preload" as="image" href="assets/praia-rodizio-23-12-carregamento.jpg?v=praia1" />
+    <!-- Artes do rodizio de carregamento do cenario (10 telas novas aprovadas por Pedro em 24/12/2026: Reed/Killios/Asif/Eve/Zeus/Hades/Sun/Tupa/Apollo/Athena, paisagem, sem frase; Ymeris so Modo Historia), pre-carregadas pra nao piscar fundo antes de pintar -->
+    <link rel="preload" as="image" href="assets/carregamento-reed.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-killios.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-asif.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-eve.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-zeus.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-hades.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-sun.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-tupa.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-apollo.webp?v=carregamento-novo1" />
+    <link rel="preload" as="image" href="assets/carregamento-athena.webp?v=carregamento-novo1" />
     <link rel="preload" as="image" href="assets/historia-cap1-ymeris-carregamento.webp?v=historia-cap1-2" />
     <link rel="preload" as="image" href="assets/ymeris-corpo-todo-bleach.webp" />
     <!-- Login Google: biblioteca oficial precarregada pra o
@@ -9878,9 +9880,9 @@
         <div id="stageLoad" class="sl-full" role="status" aria-label="Carregando o cenário" aria-hidden="true">
           <div class="sl-stars" aria-hidden="true"></div>
           <div class="sl-aura" aria-hidden="true"></div>
-          <img class="sl-bgfill" id="stageLoadBg" src="assets/calypsus-carregamento-praia.jpg?v=praia1" alt="" aria-hidden="true" decoding="async">
-          <img class="sl-art" id="stageLoadArt" src="assets/calypsus-carregamento-praia.jpg?v=praia1" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
-          <img class="sl-art sl-art-back" id="stageLoadArt2" src="assets/calypsus-carregamento-praia.jpg?v=praia1" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+          <img class="sl-bgfill" id="stageLoadBg" src="assets/carregamento-reed.webp?v=carregamento-novo1" alt="" aria-hidden="true" decoding="async">
+          <img class="sl-art" id="stageLoadArt" src="assets/carregamento-reed.webp?v=carregamento-novo1" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+          <img class="sl-art sl-art-back" id="stageLoadArt2" src="assets/carregamento-reed.webp?v=carregamento-novo1" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
           <div class="sl-panel">
             <img class="sl-logo" src="assets/logo-gods-x-gods-eternal-war-limpa.png" alt="" aria-hidden="true" decoding="async">
             <div class="sl-versus" id="stageLoadVersus"></div>
@@ -10525,7 +10527,7 @@
               <button class="chars-tab" type="button" role="tab" aria-selected="false" data-char="tupa"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/miniatura-tupa.png?v=tupa-foto-frontal1" alt="">Tupã</button>
             </div>
             <article class="char-page on" data-page="reed" style="--c:rgba(229,72,77,0.75)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full" src="assets/personagem-reed.jpg" alt="Reed Acheron com Cérbero ao fundo"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-reed.png" alt="Reed"><div class="char-title">Reed, caçador de deuses (panteão grego)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full" src="assets/personagem-reed.jpg" alt="Reed Acheron com Cérbero ao fundo"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-reed.png" alt="Reed"><div class="char-title">Reed, caçador de deuses (panteão grego)</div></div>
               <p class="char-story">Semideus filho de Hades e Perséfone. Debochado, teimoso e protetor, luta pelos seus mesmo contra deuses.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.100 HP · 1,80 m · vermelho · velocidade 1,1×</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Antares · Carmesim Impact · Flames of Tartarus<br><b>Ultimate:</b> Antares Requiem<br><b>Segundo ultimate:</b> Army of the Red Warrior — 4 clones cercam o adversário e cada ataque de espada de um clone descarrega um Antares com dano de 2,5× o Antares normal (210 por clone).</p>
@@ -10534,7 +10536,7 @@
               <p class="char-lore">Semideus filho de Hades e Perséfone, Reed cresceu no submundo à sombra do irmão Exel e de um pai que enlouqueceu depois da morte da mãe. Há 5.000 anos, ele se apaixonou por Nêmesis, a deusa da vingança, mesmo ela tendo sido prometida a Ares, e virou esposo e protetor dela. Quando Zeus decidiu exterminar os mortais e Nêmesis escondeu a Orb de Urano na própria alma, sendo amaldiçoada a reencarnar a cada morte, Reed jurou encontrá-la em todas as vidas. Hoje, como caçador de deuses ao lado de Killios e Asif, ele protege Eve, a 57ª reencarnação dela, debochado por fora e teimoso por dentro, carregando ainda a maldição Cerberus dentro da alma.</p>
             </article>
             <article class="char-page" data-page="ymeris" style="--c:rgba(168,85,247,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-ymeris" fetchpriority="low" src="assets/galeria-ymeris-nova.webp?v=galeria1" alt="Ymeris com correntes roxas, rindo como uma caçadora"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-ymeris.png" alt="Ymeris"><div class="char-title">Ymeris, a fúria caçadora</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-ymeris.png" alt="Ymeris venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-ymeris" fetchpriority="low" src="assets/galeria-ymeris-nova.webp?v=galeria1" alt="Ymeris com correntes roxas, rindo como uma caçadora"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-ymeris.png" alt="Ymeris"><div class="char-title">Ymeris, a fúria caçadora</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-ymeris.png" alt="Ymeris venceu"></div>
               <p class="char-story">Caçadora cruel que se diverte com a presa. Quem ela marca, ela entrega.</p>
               <p class="char-ficha"><b>Ficha:</b> 800 HP · 1,60 m · roxo · velocidade 1,0x</p>
               <p class="char-ficha char-ficha-extra"><b>Agarrão:</b> corrente roxa no pescoço do oponente, puxa e joga ele no chão<br><b>Básicos:</b> garra rápida roxa · corrente roxa em arco levantando o oponente · pula e desce com as duas garras rachando o chão · chute com garra no pé deixando rastro roxo · rasteira com a cauda · mergulho aéreo com as garras na frente<br><b>Dash:</b> de quatro, deixando rastro roxo</p>
@@ -10543,7 +10545,7 @@
               <p class="char-lore">Ymeris é uma fúria divina, caçadora cruel que se diverte com a presa antes de entregar. Chegou disfarçada, com correntes roxas nas mãos e um sorriso de quem já sabe o fim da caçada: quem ela marca, ela entrega. O corpo dela se regenera devagar, ferida por ferida, então derrubar a caçadora exige acabar o serviço de uma vez — porque ela sempre levanta rindo.</p>
             </article>
             <article class="char-page" data-page="maegus" style="--c:rgba(56,182,255,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-maegus" fetchpriority="low" src="assets/galeria-maegus-nova.webp?v=galeria1" alt="Maegus pendurado de cabeça pra baixo no nada cósmico azul"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-maegus.png" alt="Maegus"><div class="char-title">Maegus, a fúria substituta</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-maegus.png" alt="Maegus venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-maegus" fetchpriority="low" src="assets/galeria-maegus-nova.webp?v=galeria1" alt="Maegus pendurado de cabeça pra baixo no nada cósmico azul"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-maegus.png" alt="Maegus"><div class="char-title">Maegus, a fúria substituta</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-maegus.png" alt="Maegus venceu"></div>
               <p class="char-story">Servo que desprezava o próprio senhor. Covarde, cruel e sempre fugindo.</p>
               <p class="char-ficha"><b>Ficha:</b> 800 HP · 1,75 m · preto com detalhes azuis · velocidade 1,0x</p>
               <p class="char-ficha char-ficha-extra"><b>Agarrão:</b> pula nas costas do oponente e derruba cortando com as lâminas<br><b>Básicos:</b> garra rápida preta com rastro azul · arco levantando o oponente · pula e desce com as duas garras em onda azul · chute com garra no pé · rasteira girando · mergulho aéreo com as garras<br><b>Dash:</b> avanço preto com rastro azul</p>
@@ -10552,7 +10554,7 @@
               <p class="char-lore">Maegus é uma fúria de cabelo branco comprido e chifres pretos, o substituto da Ymeris. Servo que desprezava o próprio senhor, covarde e cruel, ele sempre preferiu fugir a encarar — e caçar pelas costas quem o senhor mandava. O poder dele vem do sangue de Hórus, e foi o próprio Hórus quem o queimou até a morte. As lâminas fazem parte do corpo dele, presas aos pulsos, e o corpo se regenera devagar, ferida por ferida: derrubar o substituto exige acabar o serviço de uma vez, porque ele sempre encontra um jeito de fugir e voltar.</p>
             </article>
             <article class="char-page" data-page="guardiao" style="--c:rgba(255,180,0,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-guardiao" fetchpriority="low" src="assets/galeria-guardiao.webp?v=galeria-aprovada1" alt="Guardião do Duat, gigante de pedra viva rachada com veios dourados e asas de pedra"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-guardiao.png" alt="Guardião do Duat"><div class="char-title">Guardião do Duat, o executor de Hórus (panteão egípcio)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-guardiao.png" alt="Guardião do Duat venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-guardiao" fetchpriority="low" src="assets/galeria-guardiao.webp?v=galeria-aprovada1" alt="Guardião do Duat, gigante de pedra viva rachada com veios dourados e asas de pedra"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-guardiao.png" alt="Guardião do Duat"><div class="char-title">Guardião do Duat, o executor de Hórus (panteão egípcio)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-guardiao.png" alt="Guardião do Duat venceu"></div>
               <p class="char-story">Ele não conversa, não provoca e não sente. Hórus manda, ele executa.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.000 HP · 3,00 m · dourado · velocidade 0,8x</p>
               <p class="char-ficha char-ficha-extra"><b>Agarrão:</b> pega pelo corpo com uma mão, aperta e joga longe<br><b>Básicos:</b> garra descendente pesada rachando o chão com faísca dourada · soco reto esmagador empurrando o oponente · duas mãos no chão, onda de pedra e rachadura dourada · pisão gigante, tremor e pedra subindo · varredura com a garra no chão, faísca dourada · mergulha com as asas de pedra e cai esmagando com as duas garras<br><b>Dash:</b> bate as asas de pedra e avança pesado, poeira e faísca dourada</p>
@@ -10561,7 +10563,7 @@
               <p class="char-lore">O Guardião do Duat é o executor de Hórus: um gigante de pedra viva rachada, com veios dourados correndo pelo corpo, asas de pedra nas costas e um núcleo de mana dourado no peito — o ponto fraco que ele protege ao bloquear. Mão limpa, só garras, sem arma nenhuma. Seco e direto, ele só fala grosso quando Hórus manda: "ME ENTREGUEM A NÊMESIS!" Não negocia, não sente pena e não para: a ordem desce, e a pedra executa.</p>
             </article>
             <article class="char-page" data-page="apollo" style="--c:rgba(255,179,0,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-apollo" fetchpriority="low" src="assets/galeria-apollo-praia.webp" alt="Apollo dormindo de boca aberta numa cadeira de praia vermelha da Brahma, óculos azuis nos olhos, latinha de Brahma na mão, bermuda azul e chinelo amarelo, na praia"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-apollo.png" alt="Apollo"><div class="char-title">Apollo: deus do sol (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-apollo.png" alt="Apollo venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-apollo" fetchpriority="low" src="assets/galeria-apollo-praia.webp" alt="Apollo dormindo de boca aberta numa cadeira de praia vermelha da Brahma, óculos azuis nos olhos, latinha de Brahma na mão, bermuda azul e chinelo amarelo, na praia"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-apollo.png" alt="Apollo"><div class="char-title">Apollo: deus do sol (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-apollo.png" alt="Apollo venceu"></div>
               <p class="char-story">Apollo fugiu do Olimpo pra viver de férias eternas no Brasil. Zoero, preguiçoso e apaixonado por música, mas quem mexe com os mortais dele descobre o sol de perto.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.100 HP · 1,80 m · dourado solar · velocidade 1,5x</p>
               <p class="char-ficha char-ficha-extra"><b>Agarrão:</b> agarra pela gola com uma mão, levanta o oponente e estoura uma esfera de luz solar na cara dele, jogando pra trás<br><b>Básicos:</b> soco rápido de luz com a mão aberta · chute médio girando com rastro dourado · pesado com esfera estourando na palma · rasteira baixa com faíscas · chute aéreo diagonal · empurrão de luz com as duas mãos<br><b>Dash:</b> desliza como um raio de sol dourado, corpo inclinado e relaxado, rastro de faíscas<br><b>Passiva Golden Tan:</b> quanto mais tempo sem levar golpe, mais as tatuagens brilham e mais forte o próximo especial; levar golpe zera</p>
@@ -10570,7 +10572,7 @@
               <p class="char-lore">Apollo é filho de Zeus e primo de Reed, mas trocou o Olimpo por férias eternas: fugiu há 1.000 anos com a ajuda do primo e vive no Brasil, no território de Tupã, de óculos de sol na testa, bermuda azul e chinelo amarelo. Zoero, preguiçoso e apaixonado por música, ele passa os dias tomando sol e falando de festa — mas protege os mortais dele como ninguém, e quem mexe com eles descobre o sol de perto: a Aegis Solar que desfaz qualquer disparo e a Incandescência Divina que queima como o próprio astro.</p>
             </article>
             <article class="char-page" data-page="tupa" style="--c:rgba(31,170,60,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-tupa" fetchpriority="low" src="assets/galeria-tupa.webp?v=tupa-galeria-aprovada1" alt="Tupã sentada de pernas cruzadas na raiz gigante, crânio de troféu ao lado, gavião no galho e onça azul atrás, energia verde ao redor"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-tupa.png" alt="Tupã"><div class="char-title">Tupã: rainha divina do panteão guarani</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-tupa.png" alt="Tupã venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-tupa" fetchpriority="low" src="assets/galeria-tupa.webp?v=tupa-galeria-aprovada1" alt="Tupã sentada de pernas cruzadas na raiz gigante, crânio de troféu ao lado, gavião no galho e onça azul atrás, energia verde ao redor"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-tupa.png" alt="Tupã"><div class="char-title">Tupã: rainha divina do panteão guarani</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-tupa.png" alt="Tupã venceu"></div>
               <p class="char-story">Tupã não abandona o próprio território nem quem depende dela. Quem invade, vira crânio na coleção.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.150 HP · 1,85 m (forma base) · verde natureza (storm green) com runas vermelhas · velocidade 2x · mãos livres, forma base sem asas</p>
               <p class="char-ficha char-ficha-extra"><b>3 formas:</b> Base (rainha guarani, raios verdes e raízes) · Gavião (águia/gavião gigante marrom, runas vermelhas nas asas, bico, garras e olhos amarelos, raios verdes) · Onça (azul gigante, manchas pretas, runas vermelhas, olhos amarelos, chamas azuis). Troca de forma na luta pelo seletor; só a forma base fala o nome dos ataques, gavião e onça usam sons animais<br><b>Agarrões:</b> base ergue pelo pescoço com raízes nas pernas e raio no peito · gavião pega pelos ombros com as garras, sobe girando na tempestade e solta de cima · onça não tem agarrão: ela luta de longe, com rajadas de energia azul<br><b>Básicos:</b> base palma de faíscas verdes, chute giratório de folhas, descarga verde com as duas mãos, rasteira de raiz, chute aéreo diagonal e empurrão de vento da tempestade · gavião bicada rápida, garra girando, batida de asa pesada, mergulho baixo, bicada diagonal e rajada de vento · onça todos os básicos liberam rajada de energia azul à distância, com chamas azuis e runas vermelhas, cada botão com peso e velocidade próprios<br><b>Dash:</b> base e gavião deslizam como raio verde natureza com folhas · onça salto baixo com rastro de chamas azuis<br><b>Passiva Queen's Promise:</b> abaixo de metade da vida, raízes verdes sobem ao redor dela em qualquer forma, ela regenera aos poucos e a energia da forma acende mais forte</p>
@@ -10579,7 +10581,7 @@
               <p class="char-lore">Tupã é a rainha divina do panteão guarani e nunca sai do próprio território nem da Runa dos Homens: ela fica, protege quem depende dela e recebe quem invade do jeito dela. Cabelos pretos longos, pinturas vermelhas no rosto, olhos verdes e a proteção de madeira no antebraço esquerdo — na forma base, sem asas, mãos livres. Quando a luta pede, ela vira o gavião gigante marrom de runas vermelhas nas asas ou a onça azul gigante de chamas azuis, e quem cai pra ela entra pra coleção: Tupã coleciona os crânios dos deuses que matou.</p>
             </article>
             <article class="char-page" data-page="killios" style="--c:rgba(147,51,255,0.75)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full" fetchpriority="low" src="assets/personagem-killios.jpg" alt="Killios Thorson"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-killios.png" alt="Killios"><div class="char-title">Killios, caçador de deuses (panteão nórdico)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full" fetchpriority="low" src="assets/personagem-killios.jpg" alt="Killios Thorson"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-killios.png" alt="Killios"><div class="char-title">Killios, caçador de deuses (panteão nórdico)</div></div>
               <p class="char-story">Caçador de deuses criado nas Runas de Midgard. Sério, bruto e determinado, luta com os punhos para proteger quem perdeu tudo como ele.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.050 HP · 1,80 m · roxo</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Gorilla Punch · Knuckle Shot · Brachius Strike<br><b>Ultimate:</b> Ragnarok Knucklestorm<br><b>Segundo ultimate:</b> Galaxy Miltstein</p>
@@ -10588,7 +10590,7 @@
               <p class="char-lore">Há 5.000 anos, nas Runas de Midgard, um bebê de cabelos roxos foi encontrado abandonado na floresta por Einar e Freidys, um casal de camponeses que o criou como um presente de Odin. Killios cresceu como o mais forte e o herói da vila, até Vidar, o Deus da Fúria, chegar atrás dos boatos de uma criança com a força de cem homens, destruir a vila e matar os pais dele diante dos seus olhos. Descartado como lixo por não ser quem Vidar procurava, Killios jurou matar o deus que tirou tudo dele, enterrou os pais e o cachorro Bjorn, e foi encontrado nas ruínas por Sigrun, Rainha das Valquírias. Hoje, como caçador de deuses ao lado de Reed e Asif, ele luta só com os punhos, sério, bruto e determinado, para proteger quem perdeu tudo como ele.</p>
             </article>
             <article class="char-page" data-page="asif" style="--c:rgba(255,45,149,0.75)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full" fetchpriority="low" src="assets/personagem-asif.jpg" alt="Asif"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-asif.png" alt="Asif"><div class="char-title">Asif, caçador de deuses (panteão grego)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full" fetchpriority="low" src="assets/personagem-asif.jpg" alt="Asif"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-asif.png" alt="Asif"><div class="char-title">Asif, caçador de deuses (panteão grego)</div></div>
               <p class="char-story">Arqueiro misterioso de mana rosa. Educado e delicado, esconde uma presença antiga e perigosa atrás do sorriso calmo.</p>
               <p class="char-ficha"><b>Ficha:</b> 950 HP · 1,80 m · rosa choque</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Lótus: Paralyse · Lótus: Burning · Lótus: Destroyer<br><b>Ultimate:</b> Lótus Destroyer Frontier<br><b>Segundo ultimate:</b> Ophanin Eyes</p>
@@ -10597,7 +10599,7 @@
               <p class="char-lore">O terceiro caçador de deuses é o mais misterioso do grupo. De cabelo rosa ondulado, blazer branco e sorriso calmo, Asif é educado, delicado e bem-humorado até no meio da luta, a ponto de Killios repreendê-lo por brincar com o adversário em vez de finalizá-lo. Com o arco e a mana rosa choque, suas flechas de lótus paralisam, queimam e destroem de longe, sem ele precisar perder a elegância. Mas atrás da calma existe uma presença antiga e perigosa que nem os companheiros conhecem por completo, e o passado dele guarda perguntas que a guerra ainda não respondeu. Ao lado de Reed e Killios, ele protege Eve em todas as vidas, sempre um passo à frente de quem subestima o arqueiro sorridente.</p>
             </article>
             <article class="char-page" data-page="eve" style="--c:rgba(93,185,255,0.8)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full" fetchpriority="low" src="assets/personagem-eve.jpg" alt="Eve Summers"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-eve.png" alt="Eve"><div class="char-title">Reencarnação de Nêmesis (Panteão Grego)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full" fetchpriority="low" src="assets/personagem-eve.jpg" alt="Eve Summers"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-eve.png" alt="Eve"><div class="char-title">Reencarnação de Nêmesis (Panteão Grego)</div></div>
               <p class="char-story">Doce e insegura, mas firme quando alguém precisa dela. Eve luta para ser lembrada pelo próprio nome, não apenas como Nêmesis.</p>
               <p class="char-ficha"><b>Ficha:</b> 950 HP · 1,60 m · azul</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Cannon Revenge · Repulsion Sphere · Diamond Seal<br><b>Ultimate:</b> Rain of Revenge<br><b>Segundo ultimate:</b> Scales of Judgment — a balança gigante de energia azul devolve o dano que o oponente causou nela no round.</p>
@@ -10606,7 +10608,7 @@
               <p class="char-lore">Eve Summers é uma garota doce e insegura da Runa dos Homens que descobriu ser a 57ª reencarnação de Nêmesis, a deusa da vingança. Há 5.000 anos, Nêmesis escondeu a Orb de Urano, coração de um primordial, dentro da própria alma para impedir Zeus de desejar o fim dos mortais, e foi amaldiçoada a renascer a cada morte. Por isso os deuses a caçam em todas as vidas, e por isso Reed a protege em todas elas. Eve não quer ser só o nome de uma deusa antiga: ela luta para ser lembrada pelo próprio nome, firme sempre que alguém precisa dela.</p>
             </article>
             <article class="char-page" data-page="calypsus" style="--c:rgba(209,77,104,0.8)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full" fetchpriority="low" src="assets/personagem-calypsus.jpg" alt="Calypsus"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-calypsus.png" alt="Calypsus"><div class="char-title">Deusa dos piratas (panteão grego)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full" fetchpriority="low" src="assets/personagem-calypsus.jpg" alt="Calypsus"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-calypsus.png" alt="Calypsus"><div class="char-title">Deusa dos piratas (panteão grego)</div></div>
               <p class="char-story">Livre, provocante e debochada, sem perder a lealdade. Calypsus é a deusa pirata que cruza mundos e encara qualquer deus de cabeça erguida.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.000 HP · 1,74 m · vermelho vinho</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Azure Wave Slash · Pirate Heaven Shot · Emerald Temptation<br><b>Ultimate:</b> Titan Impact<br><b>Segundo ultimate:</b> Fortune Teller's Dance</p>
@@ -10615,7 +10617,7 @@
               <p class="char-lore">Calypsus é metade titã, metade ninfa, filha de Atlas, o Marechal Titã, com Aralin, ninfa d'água de Hydrapolis. Depois da queda dos titãs, Nix, a primordial da noite, a criou como aprendiz e serva, e foi ali que ela cresceu ao lado de Nêmesis, sua melhor amiga há 5.000 anos. Livre, provocante e debochada, ela virou capitã pirata e deusa dos piratas, cruzando mundos sem se curvar a ninguém. Na invasão, quebrou a promessa feita a Nix e usou a herança titã do pai para não entregar Nêmesis, provando que a lealdade dela vale mais que qualquer ordem.</p>
             </article>
             <article class="char-page" data-page="horus" style="--c:rgba(255,196,64,0.85)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-horus" fetchpriority="low" src="assets/personagem-horus.jpg" alt="Hórus"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-horus.png" alt="Hórus"><div class="char-title">Hórus, deus da luz (panteão egípcio)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-horus" fetchpriority="low" src="assets/personagem-horus.jpg" alt="Hórus"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-horus.png" alt="Hórus"><div class="char-title">Hórus, deus da luz (panteão egípcio)</div></div>
               <p class="char-story">Filho de Osíris e herdeiro do sol. Enquanto ele estiver de pé, a escuridão nunca vence — o sol sempre derrota a noite.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.000 HP · 1,75 m · dourado egípcio · dobro da velocidade dos outros lutadores</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Eternal Sun · Golden Extinction · Solar Explosion<br><b>Ultimate:</b> Eye of Horus: Total Extinction<br><b>Segundo ultimate:</b> Supreme Eternal Sun<br><b>Agarrão:</b> Illegal Knee</p>
@@ -10624,7 +10626,7 @@
               <p class="char-lore">Hórus é o deus da luz do panteão egípcio, filho de Osíris e neto de Rá, sério, honrado e convicto de que enquanto ele estiver de pé a escuridão nunca vence. Mas há 5.000 anos ele caiu numa armadilha do próprio irmão e foi entregue a Thanatos, que o possuiu e o usou como fantoche enquanto ele assistia a tudo sem poder reagir. Libertado, Hórus matou o irmão, reencontrou Hátor, sua esposa, e voltou para acertar as contas com Thanatos. O peso dele é o de um deus da luz que passou milênios preso na própria escuridão.</p>
             </article>
             <article class="char-page" data-page="exel" style="--c:rgba(140,124,196,0.85)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-exel" fetchpriority="low" src="assets/personagem-exel.jpg" alt="Exel"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-exel.png" alt="Exel"><div class="char-title">Exel, o príncipe do submundo (panteão grego)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-exel" fetchpriority="low" src="assets/personagem-exel.jpg" alt="Exel"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-exel.png" alt="Exel"><div class="char-title">Exel, o príncipe do submundo (panteão grego)</div></div>
               <p class="char-story">Frio, elegante e superior, Exel é o príncipe do submundo. Onde ele pisa, as sombras obedecem — e a alma do oponente já tem destino.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.000 HP · 1,80 m · preto · energia da morte/escuridão</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Hands of the Underworld · Shadow Scythe · Arm of Darkness<br><b>Ultimate:</b> Shadow Reaper<br><b>Segundo ultimate:</b> Pure Darkness<br><b>Agarrão:</b> portal de escuridão — os dois caem no submundo e voltam pelo céu</p>
@@ -10633,7 +10635,7 @@
               <p class="char-lore">Exel é o príncipe do submundo, filho mais velho de Hades e Perséfone e irmão de Reed, escolhido pelo pai como próximo imperador do submundo. Elegante, frio e superior, ele cresceu vendo Hades enlouquecer depois da morte da mãe e viu o racha com Reed nascer ainda na infância dos dois. Na invasão, Exel desceu à Runa dos Homens exigindo de volta a maldição Cerberus que Reed carrega na alma, sem demonstrar preocupação pelo irmão. Mas por trás da frieza existe um dever que ele não abandona: proteger o submundo, mesmo que isso signifique enfrentar o próprio sangue.</p>
             </article>
             <article class="char-page" data-page="thanatos" style="--c:rgba(123,47,247,0.85)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-thanatos" fetchpriority="low" src="assets/personagem-thanatos.jpg" alt="Thanatos de corpo inteiro segurando a foice longa, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-thanatos.png" alt="Thanatos"><div class="char-title">Thanatos, o deus da morte (panteão grego)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-thanatos" fetchpriority="low" src="assets/personagem-thanatos.jpg" alt="Thanatos de corpo inteiro segurando a foice longa, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-thanatos.png" alt="Thanatos"><div class="char-title">Thanatos, o deus da morte (panteão grego)</div></div>
               <p class="char-story">Arrogante, sádico e manipulador, Thanatos se diz o único e verdadeiro deus da morte. Servo de Hades que sonha em ser maior que o próprio Rei dos Céus, ele coleciona almas e corpos como troféus.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.100 HP · 1,85 m · roxo escuro · dobro da velocidade dos outros lutadores</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Soul Reap · Execution of the God of Death · Phantom Harvest<br><b>Ultimate:</b> Celestial Sepulcher<br><b>Segundo ultimate:</b> Extinction<br><b>Agarrão:</b> drena 1 barra de energia do oponente e vira energia dele</p>
@@ -10642,7 +10644,7 @@
               <p class="char-lore">Thanatos é o deus da morte do panteão grego, arrogante, sádico e manipulador, que se diz o único e verdadeiro deus da morte. Servo de Hades, ele sonha em ser maior que o próprio Zeus, e o plano dele é usar as almas consumidas na eutanásia divina para acumular poder até superar o Rei dos Céus. Foi ele quem possuiu Hórus por 5.000 anos e quem, em Tóquio, drenou todo o poder da Hella negativa para se tornar o Ultimate Thanatos, com a força de dois deuses da morte. Para Thanatos, almas e corpos são troféus, e a morte é só o começo da ambição dele.</p>
             </article>
             <article class="char-page" data-page="uriel" style="--c:rgba(41,182,246,0.85)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-uriel" fetchpriority="low" src="assets/personagem-uriel.jpg" alt="Uriel de corpo inteiro agachado com as asas enormes abertas, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-uriel.png" alt="Uriel"><div class="char-title">Uriel, arcanjo da morte (panteão abraâmico)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-uriel" fetchpriority="low" src="assets/personagem-uriel.jpg" alt="Uriel de corpo inteiro agachado com as asas enormes abertas, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-uriel.png" alt="Uriel"><div class="char-title">Uriel, arcanjo da morte (panteão abraâmico)</div></div>
               <p class="char-story">Sua presença já é um julgamento. Quem fica diante dele, ou é puro, ou cai.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.000 HP · 1,80 m · azul celeste com dourado · energia celestial</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Heavenly Purification · Sacred Flame · End of Impurity<br><b>Ultimate:</b> Sacred Flame: Final Judgment<br><b>Segundo ultimate:</b> Albedo<br><b>Agarrão:</b> gira com as asas abertas e arremessa o oponente longe</p>
@@ -10651,7 +10653,7 @@
               <p class="char-lore">Uriel é o arcanjo da morte, frio, sério e arrogante, cuja presença já é um julgamento: quem fica diante dele, ou é puro, ou cai. Diferente dos outros deuses, ele não usa mana divina, e sim energia celestial, que vem diretamente do Criador, a quem chama de pai. Na invasão, foi ele quem defendeu o Cairo e destruiu Mictlantecuhtli, o Senhor dos Ossos, com um único golpe, como tinha prometido, libertando as almas que o inimigo tinha aprisionado. Uriel não luta por glória nem por raiva: ele purifica, porque para ele é assim que tudo deve ser.</p>
             </article>
             <article class="char-page" data-page="anubis" style="--c:rgba(0,102,255,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-anubis" fetchpriority="low" src="assets/personagem-anubis.jpg" alt="Anúbis, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-anubis.png" alt="Anúbis"><div class="char-title">Anúbis, o juiz do Duat (panteão egípcio)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-anubis" fetchpriority="low" src="assets/personagem-anubis.jpg" alt="Anúbis, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-anubis.png" alt="Anúbis"><div class="char-title">Anúbis, o juiz do Duat (panteão egípcio)</div></div>
               <p class="char-story">Para Anúbis, morte não é tristeza, é trabalho. E ele faz o dele se divertindo.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.050 HP · 1,80 m · azul forte neon · juiz do Duat</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Duat Arrow · Infinite Mirror · Final Rift<br><b>Ultimate:</b> Eternal Howl<br><b>Segundo ultimate:</b> Gate of the Eternal<br><b>Agarrão:</b> portal do Duat embaixo, almas seguram o oponente e ele chuta pra longe</p>
@@ -10660,7 +10662,7 @@
               <p class="char-lore">Anúbis é o juiz do Duat, do panteão egípcio, divertido e debochado até diante da morte, porque para ele morte não é tristeza, é trabalho, e ele faz o dele se divertindo. Entre os deuses opostos, é conhecido como aquele com o maior controle de mana, e o credo dele é simples: um deus da morte ajuda as almas a passar para a próxima fase na hora certa, não destrói sem sentido. Na invasão, defendeu Tóquio contra Thanatos e Hella, mesmo sabendo que enfrentar tudo sozinho podia custar a vida dele. O peso de Anúbis é julgar os mortos sem perder o sorriso.</p>
             </article>
             <article class="char-page" data-page="zeus" style="--c:rgba(0,71,204,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-zeus" fetchpriority="low" src="assets/personagem-zeus.jpg" alt="Zeus, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-zeus.png" alt="Zeus"><div class="char-title">Zeus, o rei dos céus (panteão grego)</div></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-zeus" fetchpriority="low" src="assets/personagem-zeus.jpg" alt="Zeus, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-zeus.png" alt="Zeus"><div class="char-title">Zeus, o rei dos céus (panteão grego)</div></div>
               <p class="char-story">Superior a todos em tudo, Zeus não quer vencer uma guerra. Quer apagar o universo e começar de novo, limpo.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.150 HP · 1,90 m · azul royal com dourado · triplo da velocidade dos outros lutadores (sobe pra 3,4× abaixo de 30% de HP, passiva King's Limiter)</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> King's Discharge · King's Wrath · King's Immortality<br><b>Ultimate:</b> Julgamento Celeste<br><b>Segundo ultimate:</b> Killer of Titans<br><b>Agarrão:</b> teleporta pra trás do oponente de qualquer distância (70% de conectar de perto, 40% de longe), segura pelo rosto, levanta, explode raios azuis e teleporta de volta pra onde estava</p>
@@ -10669,7 +10671,7 @@
               <p class="char-lore">Zeus é o rei dos céus, do panteão grego, superior a todos em tudo e o grande vilão da guerra de 5.000 anos. Há milênios ele decidiu que os mortais são uma raça impura e decretou a eutanásia divina: exterminar a humanidade e criar uma raça perfeita no lugar. Para isso, ele caça a Orb de Urano escondida na alma de Nêmesis, e trata os próprios aliados como peças descartáveis, usando todos como armas. Zeus não quer vencer uma guerra: quer apagar o universo e começar de novo, limpo, do jeito dele.</p>
             </article>
             <article class="char-page" data-page="odin" style="--c:rgba(201,146,42,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-odin" fetchpriority="low" src="assets/personagem-odin.jpg" alt="Odin, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-odin.png" alt="Odin"><div class="char-title">Odin, o pai de todos (panteão nórdico)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-odin.png" alt="Odin venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-odin" fetchpriority="low" src="assets/personagem-odin.jpg" alt="Odin, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-odin.png" alt="Odin"><div class="char-title">Odin, o pai de todos (panteão nórdico)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-odin.png" alt="Odin venceu"></div>
               <p class="char-story">Ele não busca guerra, mas nenhuma guerra o venceu.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.150 HP · 1,90 m · dourado/amarelo · velocidade 2,5× a dos outros lutadores</p>
               <p class="char-ficha char-ficha-extra"><b>Armas (toque nas figuras no canto da tela):</b> Machado (energia amarela) — Chain Throw · Chain Spin · Golden Wave<br>Espada (energia branca) — Raven Sword · Thought Sync · Hugin Slash<br>Alabarda (vermelho magenta; Ragnarok é raio vermelho colossal) — Garm · Hrungnir · Ragnarok<br><b>Ultimate:</b> Baugi Shot<br><b>Segundo ultimate:</b> Hrym<br><b>Agarrão:</b> corrente de energia dourada prende o oponente e puxa pra perto</p>
@@ -10678,7 +10680,7 @@
               <p class="char-lore">Odin é o pai de todos, do panteão nórdico, velho, cansado e sábio, que pagou com o próprio olho pelo conhecimento que carrega. Há 5.000 anos, quando Zeus decretou a eutanásia divina dos mortais, foi Odin quem se levantou para defendê-los, e desde então os dois lutam um contra o outro sem que nenhum consiga encerrar a guerra. Mestre de Reed, Killios e Asif, ele é o único que dá trabalho de verdade para Zeus, mas também carrega as próprias feridas: filhos que o traíram e um reino que ele protegeu a vida inteira. Ele não busca guerra, mas nenhuma guerra o venceu.</p>
             </article>
             <article class="char-page" data-page="sun" style="--c:rgba(255,122,0,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-sun" fetchpriority="low" src="assets/personagem-sun.jpg" alt="Sun Wuukong, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-sun.png" alt="Sun Wuukong"><div class="char-title">Sun Wuukong, o Rei Macaco (panteão chinês)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-sun.png" alt="Sun Wuukong venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-sun" fetchpriority="low" src="assets/personagem-sun.jpg" alt="Sun Wuukong, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-sun.png" alt="Sun Wuukong"><div class="char-title">Sun Wuukong, o Rei Macaco (panteão chinês)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-sun.png" alt="Sun Wuukong venceu"></div>
               <p class="char-story">Rei Macaco que não se curva. Quem ameaça os seus, enfrenta a fúria dele.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.100 HP · 1,65 m · laranja com dourado · dobro da velocidade dos outros lutadores</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Monkey Clones · Cloud Dash · Staff Slam<br><b>Ultimate:</b> Great Sage Fury<br><b>Segundo ultimate:</b> Ruyi Jingu Bang: Heaven Fall<br><b>Agarrão:</b> a cauda enrola o oponente, gira e arremessa longe<br><b>Defesa:</b> quem ataca o Sun enquanto ele defende toma 3,5% da própria vida máxima de volta, por golpe, de perto ou de longe</p>
@@ -10687,7 +10689,7 @@
               <p class="char-lore">Sun Wuukong é o Rei Macaco, do panteão chinês, alegre, risonho e debochado, que não se curva a deus nenhum e faz o que quer. Rei de Harum, a capital nas Runas Ying Yang, ele defendeu a própria cidade quando o Imperador de Jade a invadiu com os Soldados de Jade. Com o bastão Ruyi Jingu Bang, a nuvem voadora e clones de si mesmo, Sun luta rindo, como se a guerra fosse brincadeira. Mas por trás do deboche existe um poder selado pelo próprio Buda: sem esse selo, o Rei Macaco alcança um nível que poucos deuses ousam enfrentar.</p>
             </article>
             <article class="char-page" data-page="poseidon" style="--c:rgba(0,150,199,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-poseidon" fetchpriority="low" src="assets/personagem-poseidon.jpg" alt="Poseidon, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-poseidon.png" alt="Poseidon"><div class="char-title">Poseidon, o senhor dos oceanos (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-poseidon.png" alt="Poseidon venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-poseidon" fetchpriority="low" src="assets/personagem-poseidon.jpg" alt="Poseidon, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-poseidon.png" alt="Poseidon"><div class="char-title">Poseidon, o senhor dos oceanos (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-poseidon.png" alt="Poseidon venceu"></div>
               <p class="char-story">Ele carrega o peso de todos os mares no olhar. Frio, sereno e neutro, como quem já decidiu o fim antes da luta começar.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.100 HP · 1,80 m · azul oceano · velocidade 1,5×</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Ocean Wave · Trident Throw · Abyss Vortex<br><b>Ultimate:</b> Tsunami of the Abyss<br><b>Segundo ultimate:</b> Absolute Zero<br><b>Agarrão:</b> a água prende o oponente e ele arremessa com o tridente (70% de perto)<br><b>Dash:</b> líquido azul oceano, com rastro de água</p>
@@ -10696,7 +10698,7 @@
               <p class="char-lore">Poseidon é o senhor dos oceanos, do panteão grego, frio, sereno e totalmente neutro, como quem já decidiu o fim antes da luta começar. Entre os deuses do Olimpo, ele carrega o peso de todos os mares no olhar e quase nunca mostra o que pensa, nem de que lado o coração dele realmente está. Com o tridente na mão, o oceano inteiro obedece ao silêncio dele: ondas, vórtices e o abismo respondem sem que ele precise levantar a voz. Quem entra no domínio de Poseidon sem permissão descobre tarde demais que a maré já decidiu o seu fim.</p>
             </article>
             <article class="char-page" data-page="athena" style="--c:rgba(255,196,64,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-athena" fetchpriority="low" src="assets/personagem-athena.jpg" alt="Athena, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-athena.png" alt="Athena"><div class="char-title">Athena, a deusa da guerra estratégica (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-athena.png" alt="Athena venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-athena" fetchpriority="low" src="assets/personagem-athena.jpg" alt="Athena, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-athena.png" alt="Athena"><div class="char-title">Athena, a deusa da guerra estratégica (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-athena.png" alt="Athena venceu"></div>
               <p class="char-story">Ela carrega a espada como quem carrega uma sentença: sem raiva, sem dúvida, sem volta.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.050 HP · 1,90 m · dourado e branco · velocidade normal</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Golden Slash · Firmament Fall · Aegis Storm<br><b>Ultimate:</b> Golden Eclipse<br><b>Segundo ultimate:</b> Celestial Owl Dawn<br><b>Agarrão:</b> crava a espada, a onda dourada prende o oponente e ela joga longe com o chute da greva (70% de perto)<br><b>Dash:</b> só dourado, com rastro</p>
@@ -10705,7 +10707,7 @@
               <p class="char-lore">Athena é a deusa da guerra estratégica, do panteão grego, dura, militar e sem paciência para erro, porque para ela guerra não é força, é plano. Filha de Zeus, ela desceu na invasão acreditando que a eutanásia divina, rápida e indolor, protegeria os mortais da dor, e enfrentou Killios em Paris. Derrotada e poupada por ele, Athena admitiu que falhou e deixou a Runa dos Homens prometendo voltar muito mais forte. O peso dela é o de quem sempre fez tudo pela cabeça do pai e ainda procura um objetivo que seja só dela.</p>
             </article>
             <article class="char-page" data-page="ares" style="--c:rgba(255,77,26,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-ares" fetchpriority="low" src="assets/personagem-ares.jpg" alt="Ares, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-ares.png" alt="Ares"><div class="char-title">Ares, o deus da guerra bruta (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-ares.png" alt="Ares venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-ares" fetchpriority="low" src="assets/personagem-ares.jpg" alt="Ares, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-ares.png" alt="Ares"><div class="char-title">Ares, o deus da guerra bruta (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-ares.png" alt="Ares venceu"></div>
               <p class="char-story">Ele não quer vencer com estratégia. Quer esmagar, gritar e ver o inimigo cair.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.050 HP · 1,85 m · laranja avermelhado e preto · velocidade normal</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Sparta Impact · Wrath of War · War Axe Throw<br><b>Ultimate:</b> War God's Rampage<br><b>Segundo ultimate:</b> God of War: Final Sparta<br><b>Agarrão:</b> segura pelo pescoço, levanta e bate o oponente no chão com explosão (70% de perto)<br><b>Dash:</b> avanço brutal de ombro, com rastro laranja avermelhado</p>
@@ -10714,7 +10716,7 @@
               <p class="char-lore">Ares é o deus da guerra bruta, do panteão grego, filho de Zeus, estressado, raivoso e movido a ódio puro, o oposto da guerra estratégica da irmã Athena. Há 5.000 anos, Nêmesis foi prometida a ele, mas ela e Reed se apaixonaram, e Ares aceitou que nunca teria o coração dela, mas nunca aceitou perder para Reed. Na Dimensão da Discórdia, ele lutou ao lado da irmã Eris, perdeu de novo, teve a mão arrancada e ficou preso lá, enquanto Reed levava a maçã dourada dela. Ares não quer vencer com estratégia: quer esmagar, gritar e ver o inimigo cair.</p>
             </article>
             <article class="char-page" data-page="eris" style="--c:rgba(196,77,255,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-eris" fetchpriority="low" src="assets/personagem-eris.jpg?v=artes-exatas-1" alt="Eris, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-eris.png?v=artes-exatas-1" alt="Eris"><div class="char-title">Eris, a deusa da discórdia (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-eris.png?v=artes-exatas-1" alt="Eris venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-eris" fetchpriority="low" src="assets/personagem-eris.jpg?v=artes-exatas-1" alt="Eris, arte completa enviada por Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-eris.png?v=artes-exatas-1" alt="Eris"><div class="char-title">Eris, a deusa da discórdia (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-eris.png?v=artes-exatas-1" alt="Eris venceu"></div>
               <p class="char-story">Fofa por fora, obsessiva por dentro: onde ela passa, a discórdia floresce — e a maçã dourada dela já começou guerras inteiras.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.000 HP · 1,65 m · cristalino colorido arco-íris · velocidade normal</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Chaotic Whip of Discord · Discord Spheres · Golden Apple of Discord<br><b>Ultimate:</b> Chaotic Whip Frenzy<br><b>Segundo ultimate:</b> Discord Rain<br><b>Agarrão:</b> o chicote enrola o oponente, ela gira e joga longe (70% de perto)<br><b>Dash:</b> cristais arco-íris, com rastro</p>
@@ -10723,7 +10725,7 @@
               <p class="char-lore">Eris é a deusa da discórdia, do panteão grego, filha de Zeus e irmã de Ares, obsessiva e perigosa por trás do jeito fofo de falar. Há 5.000 anos, Reed foi prometido a ela num arranjo entre Hades e Nix, mas Reed e Nêmesis se conheceram cedo demais e o amor dos dois destruiu o acordo. Desde então, Eris transformou o que sentia em obsessão, e a maçã dourada dela já começou guerras inteiras. Na Dimensão da Discórdia, ela enfrentou Reed com o Chicote Caótico e morreu dizendo que o amava, enquanto ele dizia que a tinha livrado da obsessão.</p>
             </article>
             <article class="char-page" data-page="hella" style="--c:rgba(0,200,110,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-hella" fetchpriority="low" src="assets/galeria-hella.jpg?v=arte-exata-1" alt="Hella, rainha de Helheim"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-hella.png?v=artes-exatas-1" alt="Hella"><div class="char-title">Hella, rainha de Helheim (panteão nórdico)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-hella.png?v=artes-exatas-1" alt="Hella venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-hella" fetchpriority="low" src="assets/galeria-hella.jpg?v=arte-exata-1" alt="Hella, rainha de Helheim"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-hella.png?v=artes-exatas-1" alt="Hella"><div class="char-title">Hella, rainha de Helheim (panteão nórdico)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-hella.png?v=artes-exatas-1" alt="Hella venceu"></div>
               <p class="char-story">Rainha de Helheim: fria, elegante e dona das correntes que prendem as almas dos mortos.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.000 HP · 1,70 m · verde esmeralda/preto · velocidade normal</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Helheim Chains · Dead Queen Blade · Fury of Helheim<br><b>Ultimate:</b> Helheim Vortex<br><b>Segundo ultimate:</b> Soul Devourer<br><b>Agarrão:</b> correntes do cajado prendem e puxam, explosão de energia esmeralda do cajado joga longe (70% de perto)<br><b>Básicos:</b> disparos de energia verde esmeralda do cajado<br><b>Dash:</b> fumaça verde com caveirinhas</p>
@@ -10732,7 +10734,7 @@
               <p class="char-lore">Hella é a rainha de Helheim, o reino dos mortos do panteão nórdico. Fria e elegante, ela comanda correntes verdes que prendem e arrastam quem ousa enfrentá-la, e o cajado dela fica na mão dela o tempo todo, pronto para cortar, drenar e punir. Entre chamas verdes e caveirinhas de fumaça, Hella trata cada luta como uma sentença: a alma do oponente já é dela, só falta recolher.</p>
             </article>
 <article class="char-page" data-page="loki" style="--c:rgba(118,255,3,0.85)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-loki" fetchpriority="low" src="assets/galeria-loki.jpg?v=arte-exata-1" alt="Loki"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-loki.png?v=arte-exata-1" alt="Loki"><div class="char-title">Loki</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-loki.png?v=arte-exata-1" alt="Loki venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-loki" fetchpriority="low" src="assets/galeria-loki.jpg?v=arte-exata-1" alt="Loki"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-loki.png?v=arte-exata-1" alt="Loki"><div class="char-title">Loki</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-loki.png?v=arte-exata-1" alt="Loki venceu"></div>
               <p class="char-story">Cópias ilusórias, serpente de veneno e mentiras que viram verdade: contra o Loki, nem a própria vitória é confiável.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.000 HP · 1,80 m · verde veneno · velocidade 1,5x</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Liar's Mirage · Venom Lie · False God<br><b>Ultimate:</b> Army of Lies<br><b>Segundo ultimate:</b> The Final Lie<br><b>Agarrão:</b> sussurra uma mentira no ouvido, o oponente fica parado acreditando e ele empurra com explosão verde veneno (70% de perto)<br><b>Básicos:</b> socos e chutes de mãos livres com faíscas verde veneno<br><b>Dash:</b> some em fumaça verde veneno rindo e reaparece do outro lado</p>
@@ -10741,7 +10743,7 @@
               <p class="char-lore">Loki luta de mãos livres, sem arma, só no verde veneno. A cada 20 segundos ele conta uma mentira ativa por 8 segundos: o oponente vê um Loki falso ao lado do verdadeiro e a defesa dele fica mais fraca, porque ele está defendendo a mentira, não o golpe.</p>
             </article>
             <article class="char-page" data-page="fujin" style="--c:rgba(126,200,255,0.85)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-fujin" fetchpriority="low" src="assets/galeria-fujin.jpg?v=arte-exata-2" alt="Fujin"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-fujin.png?v=arte-exata-1" alt="Fujin"><div class="char-title">Fujin, a deusa da tempestade (panteão xintoísta)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-fujin.png?v=arte-exata-1" alt="Fujin venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-fujin" fetchpriority="low" src="assets/galeria-fujin.jpg?v=arte-exata-2" alt="Fujin"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-fujin.png?v=arte-exata-1" alt="Fujin"><div class="char-title">Fujin, a deusa da tempestade (panteão xintoísta)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-fujin.png?v=arte-exata-1" alt="Fujin venceu"></div>
               <p class="char-story">Fria como a tempestade, superior como uma deusa, triste como quem perdeu tudo.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.050 HP · 1,72 m · prata azul tempestade · velocidade 1,5x</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Dance of a Thousand Cuts · Storm Tornado · Wind Blade<br><b>Ultimate:</b> Heaven Devouring Dragon<br><b>Segundo ultimate:</b> Storm of Susanoo<br><b>Agarrão:</b> um tornado joga o oponente longe (70% de perto)<br><b>Básicos:</b> cortes de katana com vento prata azul, varredura e chute de vento, mergulho cortante no ar<br><b>Dash:</b> disparada de vento prata azul</p>
@@ -10751,7 +10753,7 @@
               <p class="char-credit">"Eastern Dragon" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0, recoloured</p>
             </article>
             <article class="char-page" data-page="seth" style="--c:rgba(190,24,52,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-seth" fetchpriority="low" src="assets/galeria-seth.jpg?v=seth1" alt="Seth"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-seth.png?v=seth1" alt="Seth"><div class="char-title">Seth, o deus da traição (panteão egípcio)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-seth.png?v=seth1" alt="Seth venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-seth" fetchpriority="low" src="assets/galeria-seth.jpg?v=seth1" alt="Seth"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-seth.png?v=seth1" alt="Seth"><div class="char-title">Seth, o deus da traição (panteão egípcio)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-seth.png?v=seth1" alt="Seth venceu"></div>
               <p class="char-story">Ele trocaria qualquer um por poder, e faria tudo de novo rindo.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.050 HP · 1,78 m · vermelho-vinho sólido · velocidade normal</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Mana Block · Crimson Wave · Beast Claws<br><b>Ultimate:</b> Crimson Catastrophe<br><b>Segundo ultimate:</b> Beast's Revenge<br><b>Agarrão:</b> segura pelo pescoço, levanta rindo com desprezo e joga no chão com explosão de chama (70% de perto)<br><b>Básicos:</b> socos e garras em chamas vermelho-vinho, rasteira e mergulho de garra<br><b>Dash:</b> disparada com rastro de chamas vermelho-vinho e olhos acendendo em vermelho</p>
@@ -10760,7 +10762,7 @@
               <p class="char-lore">Seth luta com socos e garras em chamas vermelho-vinho sólidas, sem símbolo nenhum. O Mana Block avança com a mão em energia e bloqueia os especiais e ultimates do oponente por alguns segundos; a Crimson Wave atravessa a arena pelo chão e o Beast Claws corta em sequência até jogar o oponente longe. No dash, ele dispara com rastro de chamas vermelho-vinho e os olhos acendendo em vermelho.</p>
             </article>
             <article class="char-page" data-page="mowang" style="--c:rgba(47,123,255,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-mowang" fetchpriority="low" src="assets/galeria-mowang.jpg?v=mowang1" alt="Mowang"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-mowang.png?v=mowang1" alt="Mowang"><div class="char-title">Mowang, a rainha boi (panteão chinês)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-mowang.png?v=mowang1" alt="Mowang venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-mowang" fetchpriority="low" src="assets/galeria-mowang.jpg?v=mowang1" alt="Mowang"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-mowang.png?v=mowang1" alt="Mowang"><div class="char-title">Mowang, a rainha boi (panteão chinês)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-mowang.png?v=mowang1" alt="Mowang venceu"></div>
               <p class="char-story">Autoridade que não pede licença.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.050 HP · 1,75 m · azul · velocidade normal</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Home Run Azul · Double Swing · Bull Charge<br><b>Ultimate:</b> Grand Slam<br><b>Segundo ultimate:</b> Blue Moon Homerun<br><b>Agarrão:</b> cruza os dois bastões e joga o oponente longe (70% de perto)<br><b>Básicos:</b> bastonadas alternadas com os dois bastões brancos de fita azul, varredura e mergulho com os bastões<br><b>Dash:</b> disparada girando os bastões com rastro azul</p>
@@ -10769,7 +10771,7 @@
               <p class="char-lore">Mowang luta com dois bastões de baseball brancos, um em cada mão, com fita azul no cabo: bastonadas alternadas, varredura e mergulho com os bastões. O Home Run Azul lança uma bola de energia azul que explode no oponente, o Double Swing gira os dois bastões num redemoinho azul e o Bull Charge atropela com chifres de energia azul e o chão rachando. No dash, ela dispara girando os bastões com rastro azul.</p>
             </article>
             <article class="char-page" data-page="rei-porco" style="--c:rgba(201,168,106,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-rei-porco" fetchpriority="low" src="assets/galeria-rei-porco.jpg?v=zubai4" alt="Zu Bai"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-rei-porco.png?v=zubai3" alt="Zu Bai"><div class="char-title">Zu bai, o rei porco (panteão chinês)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-rei-porco.png?v=zubai3" alt="Zu Bai venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-rei-porco" fetchpriority="low" src="assets/galeria-rei-porco.jpg?v=zubai4" alt="Zu Bai"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-rei-porco.png?v=zubai3" alt="Zu Bai"><div class="char-title">Zu bai, o rei porco (panteão chinês)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-rei-porco.png?v=zubai3" alt="Zu Bai venceu"></div>
               <p class="char-story">Come, ri, esmaga.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.100 HP · 1,50 m · bege · lento (0,8x) · sem arma</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Belly Slam · Rolling King · Earth Shake<br><b>Ultimate:</b> Royal Feast<br><b>Segundo ultimate:</b> Pig Meteor<br><b>Agarrão:</b> senta em cima do oponente e esmaga (70% de perto)<br><b>Básicos:</b> barriga, soco e chute<br><b>Dash:</b> rolando com rastro bege</p>
@@ -10778,7 +10780,7 @@
               <p class="char-lore">Zu Bai luta sem arma, no peso: barrigada, soco, chute e o corpo inteiro como golpe. O Belly Slam avança com a pança, o Rolling King enrola e atropela rolando como uma bola viva e o Earth Shake faz o chão tremer e rachar com uma pisada. No agarrão, ele senta em cima do oponente e esmaga. No dash, ele rola com rastro bege.</p>
             </article>
             <article class="char-page" data-page="hades" style="--c:rgba(255,42,26,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-hades" fetchpriority="low" src="assets/galeria-hades.jpg?v=hades1" alt="Hades"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-hades.png?v=hades1" alt="Hades"><div class="char-title">Hades, o imperador do submundo (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-hades.png?v=hades1" alt="Hades venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-hades" fetchpriority="low" src="assets/galeria-hades.jpg?v=hades1" alt="Hades"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-hades.png?v=hades1" alt="Hades"><div class="char-title">Hades, o imperador do submundo (panteão grego)</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-hades.png?v=hades1" alt="Hades venceu"></div>
               <p class="char-story">Ele não busca guerra, mas o submundo inteiro obedece quando ele levanta.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.150 HP · 1,90 m · vermelho inferno · velocidade 2x</p>
               <p class="char-ficha char-ficha-extra"><b>Modos:</b> Base (vermelho inferno) · Capacete (roxo etéreo nos poderes, capacete preto e dourado) · Bidente (azul) — troca em luta, cada modo com especiais e ultimates próprios<br><b>Agarrão:</b> segura pelo pescoço, a alma sai do corpo e ele joga longe com nocaute (70% de perto)<br><b>Básicos:</b> punhos com chama etérea na cor do modo; no bidente, bate com a arma<br><b>Dash:</b> chama etérea na cor do modo — no capacete ele some e reaparece</p>
@@ -10787,7 +10789,7 @@
               <p class="char-lore">Hades luta em três modos, trocando em luta, cada um com a cor fixa dos poderes: base em chamas etéreas vermelho-inferno, capacete em roxo etéreo das chamas do Tártaro, com o corpo semitransparente roxo e o capacete preto e dourado, e os especiais do oponente têm 30% de chance de errar ele — e bidente em azul, com o Emperor Shot verde cósmico. Dash e básicos em chama etérea na cor do modo; no modo capacete, o dash some e reaparece.</p>
             </article>
             <article class="char-page" data-page="cerberus" style="--c:rgba(232,17,45,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-cerberus" fetchpriority="low" src="assets/cerberus-arte-corpo-inteiro.jpg" alt="Cerberus, arte exata de Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-cerberus.png?v=cerberus1" alt="Cerberus"><div class="char-title">Cerberus: maldição cósmica do ódio</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-cerberus.png?v=cerberus1" alt="Cerberus venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-cerberus" fetchpriority="low" src="assets/cerberus-arte-corpo-inteiro.jpg" alt="Cerberus, arte exata de Pedro"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-cerberus.png?v=cerberus1" alt="Cerberus"><div class="char-title">Cerberus: maldição cósmica do ódio</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-cerberus.png?v=cerberus1" alt="Cerberus venceu"></div>
               <p class="char-story">Cerberus não tem lados. Ele só quer se divertir devorando tudo e todos.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.100 HP · 1,80 m · preto e vermelho · velocidade 3,5x</p>
               <p class="char-ficha char-ficha-extra"><b>Agarrão:</b> morde o pescoço, levanta com a garra e joga no chão com explosão negra — o oponente cai nocauteado<br><b>Básicos:</b> garra rápida · corte em arco com duas garras · garra descendente rachando o chão · chute de garra · rasteira · mergulho aéreo de garra<br><b>Dash:</b> negro com rastro vermelho, sem olhos</p>
@@ -10796,7 +10798,7 @@
               <p class="char-lore">Cerberus não tem lados. Ele só quer se divertir devorando tudo e todos.</p>
             </article>
             <article class="char-page" data-page="tricktur" style="--c:rgba(124,179,66,0.9)">
-              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img decoding="async" class="char-photo char-photo-full char-photo-tricktur" fetchpriority="low" src="assets/galeria-tricktur.jpg" alt="Tricktur bebendo numa taverna, machado encostado ao lado"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-tricktur.png" alt="Tricktur"><div class="char-title">Tricktur, o navegador cósmico</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-tricktur.png" alt="Tricktur venceu"></div>
+              <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-tricktur" fetchpriority="low" src="assets/galeria-tricktur.jpg" alt="Tricktur bebendo numa taverna, machado encostado ao lado"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-tricktur.png" alt="Tricktur"><div class="char-title">Tricktur, o navegador cósmico</div><img loading="lazy" fetchpriority="low" decoding="async" class="char-victory" src="assets/victory-tricktur.png" alt="Tricktur venceu"></div>
               <p class="char-story">Pequeno no tamanho, gigante na lealdade. Quem ele jurou proteger, ninguém toca.</p>
               <p class="char-ficha"><b>Ficha:</b> 850 HP · 1,30 m · verde mato · velocidade 1,0x</p>
               <p class="char-ficha char-ficha-extra"><b>Agarrão:</b> pula, agarra o oponente pelo pescoço com uma mão, bate com o cabo do machado e joga no chão<br><b>Básicos:</b> machadada rápida horizontal · machadada em arco de baixo pra cima levantando o oponente · pula e desce com o machado nas duas mãos rachando o chão · chute baixo rápido na canela · rasteira girando o machado rente ao chão · mergulho aéreo descendo com o machado na frente<br><b>Dash:</b> corrida curta deixando rastro verde mato, machado arrastando faísca no chão</p>
@@ -11655,7 +11657,7 @@
         // cenario/arma (1) na frente de sons e clipes (0)
         loadAssetBuffer(url, (prio || 0) >= 2 ? 2 : (prio === 1 ? 1 : 0)).then(function (buf) { // lutador da luta > cenario > arma/efeito: intro nunca espera atras de arma
           var job = { buf: buf, prio: prio || 0,
-            onLoad: function (g) { evictAssetBuffer(url); if (onLoad) onLoad(g); },
+            onLoad: function (g) { evictAssetBuffer(url); try { gxMemRegisterGLB(url, g); } catch (e) { /* registro de memoria e opcional */ } if (onLoad) onLoad(g); },
             onError: function (e) { evictAssetBuffer(url); if (onError) onError(e); } };
           var i = glbParseQueue.length;
           while (i > 0 && glbParseQueue[i - 1].prio < job.prio) i--;
@@ -11663,6 +11665,252 @@
           pumpGlbParse();
         }).catch(function (e) { evictAssetBuffer(url); if (onError) onError(e); });
       }
+      // ---------- MEMORIA POR DONO (0.1.63): libera so quem saiu da luta ----------
+      // Medido na Ponte Infinita da versao anterior: cada etapa somava
+      // o lutador e o cenario novos sem soltar os antigos; na etapa 19
+      // ja eram ~1,7 GB de video + ~860 MB de imagens abertas.
+      // Aqui NAO existe limpeza ampla (a que quebrou as intros em
+      // 20/12): cada GLB, som e cenario tem dono conhecido, e so o que
+      // e de quem esta FORA da luta solta memoria. Modelo, esqueleto,
+      // materiais, armas, camadas de efeito e estado do lutador ficam
+      // intactos — so a textura aberta e a copia de video saem, e
+      // voltam do arquivo comprimido guardado (sem baixar nada) antes
+      // de ele entrar em cena, pelo mesmo caminho de espera de um
+      // modelo que ainda esta carregando (f.ready).
+      // Nunca toca: par/equipe em cena, ambiente de luz (PMREM), alvo
+      // de render, sombra, cenario atual ou escolhido.
+      // Pra desligar tudo: GX_MEM.on = false.
+      var GX_MEM = { on: true, glbs: [], recent: [], stageRecent: [], sfx: {}, sfxNow: null,
+        keepFighters: 1, keepStages: 1 };
+      (function () {
+        var gb = navigator.deviceMemory || 4;
+        if (gb >= 6) { GX_MEM.keepFighters = 2; GX_MEM.keepStages = 2; }
+      })();
+      var GX_GLB_OWNER = [[/espada-reed/, 'Reed'], [/sun-bastao/, 'Sun'], [/poseidon-tridente/, 'Poseidon'],
+        [/athena-(espada|coruja|pegaso)/, 'Athena'], [/mowang-bastao/, 'Mowang'], [/hades-(capacete|bidente)/, 'Hades'],
+        [/fujin-(katana|dragao)/, 'Fujin'], [/ares-machado/, 'Ares'], [/tricktur-machado/, 'Tricktur'],
+        [/eris-(chicote|maca)/, 'Eris'], [/hella-cajado/, 'Hella'], [/foice-thanatos/, 'Thanatos'],
+        [/arco-asif/, 'Asif'], [/(alabarda|espada|pistola)-calypsus/, 'Calypsus'], [/odin-(alabarda|espada|machado)/, 'Odin'],
+        [/tupa-(gaviao|onca)/, 'Tupa']];
+      var gxGlbUrlOwner = {}; // corpo do lutador: preenchido pelo loadFighter
+      function gxOwnerOfGlb(url) {
+        if (gxGlbUrlOwner[url]) return gxGlbUrlOwner[url];
+        for (var i = 0; i < GX_GLB_OWNER.length; i++) if (GX_GLB_OWNER[i][0].test(url)) return GX_GLB_OWNER[i][1];
+        return null; // sem dono conhecido: nunca e liberado
+      }
+      // chamado quando um GLB termina de abrir: anota dono, geometrias
+      // e o arquivo comprimido de cada textura
+      function gxMemRegisterGLB(url, gltf) {
+        var owner = gxOwnerOfGlb(url);
+        if (!GX_MEM.on || !owner || !gltf || !gltf.parser || !gltf.scene) return;
+        var parser = gltf.parser, json = parser.json, entry = { owner: owner, url: url, geos: [], texs: [], asleep: false };
+        var seenG = [], seenT = [];
+        gltf.scene.traverse(function (o) {
+          if (o.geometry && seenG.indexOf(o.geometry) < 0) { seenG.push(o.geometry); entry.geos.push(o.geometry); }
+          var mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+          mats.forEach(function (m) {
+            for (var k in m) {
+              var t = m[k];
+              if (!t || !t.isTexture || seenT.indexOf(t) >= 0) continue;
+              seenT.push(t);
+              var a = parser.associations && parser.associations.get(t);
+              var td = a && a.textures !== undefined && json.textures ? json.textures[a.textures] : null;
+              if (!td) continue;
+              var si = td.extensions && td.extensions.EXT_texture_webp ? td.extensions.EXT_texture_webp.source : td.source;
+              var im = json.images && json.images[si];
+              if (!im || im.bufferView === undefined) continue;
+              entry.texs.push({ t: t, view: im.bufferView, mime: im.mimeType || '', blob: null });
+            }
+          });
+        });
+        entry.texs.forEach(function (tx) {
+          parser.getDependency('bufferView', tx.view).then(function (ab) { tx.blob = new Blob([ab], { type: tx.mime }); }).catch(function () {});
+        });
+        GX_MEM.glbs.push(entry);
+      }
+      function gxDropTexGpu(t) {
+        // so a copia de video; a imagem continua no objeto e sobe
+        // sozinha na proxima vez que for desenhada
+        if (!t || !t.isTexture || t.isRenderTargetTexture || t === scene.environment || t === scene.background ||
+            t.mapping === THREE.CubeUVReflectionMapping || t.isFramebufferTexture) return;
+        t.dispose();
+      }
+      function gxDropObjGpu(root) {
+        if (!root || !root.traverse) return;
+        root.traverse(function (o) {
+          if (o.geometry && o.geometry.dispose) o.geometry.dispose();
+          var mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+          mats.forEach(function (m) {
+            for (var k in m) if (m[k] && m[k].isTexture) gxDropTexGpu(m[k]);
+            if (m.uniforms) for (var u in m.uniforms) { var v = m.uniforms[u] && m.uniforms[u].value; if (v && v.isTexture) gxDropTexGpu(v); }
+          });
+        });
+      }
+      function gxFightersNamed(name) {
+        var out = rosterAll.filter(function (f) { return f.name === name; });
+        if (mirrorFighter && mirrorFighter.name === name) out.push(mirrorFighter);
+        return out;
+      }
+      function gxSleepOwner(name) {
+        var fs = gxFightersNamed(name);
+        for (var i = 0; i < fs.length; i++) if (fs[i]._gxWaking || (fs[i]._loadPromise && !fs[i].ready && !fs[i]._gxSleep)) return; // carregando/voltando: espera a proxima
+        GX_MEM.glbs.forEach(function (en) {
+          if (en.owner !== name || en.asleep) return;
+          for (var j = 0; j < en.texs.length; j++) if (!en.texs[j].blob) return; // sem reserva guardada: nao mexe
+          en.asleep = true;
+          en.texs.forEach(function (tx) {
+            var img = tx.t.image;
+            if (img && img.close && img.width) {
+              // miniatura no lugar: mesmo no pior caso nunca fica preto
+              var c = document.createElement('canvas');
+              c.width = c.height = 32;
+              try { c.getContext('2d').drawImage(img, 0, 0, 32, 32); } catch (e) { /* so reserva */ }
+              tx.t.image = c;
+              tx.t.dispose();
+              tx.t.needsUpdate = true;
+              try { img.close(); } catch (e) { /* ja fechada */ }
+            } else tx.t.dispose();
+          });
+          en.geos.forEach(function (g) { g.dispose(); });
+        });
+        fs.forEach(function (f) {
+          if (f.ready && f.model) { f.ready = false; f._gxSleep = true; }
+          // efeitos proprios dele: so a copia de video
+          try {
+            gxDropObjGpu(f.group);
+            var objs = [], seen = [];
+            for (var k in f) if (/Fx$|^dashCopies$|^sunClones$/.test(k)) collectFxSceneObjects(f[k], objs, seen);
+            objs.forEach(gxDropObjGpu);
+          } catch (e) { /* liberar efeito e opcional */ }
+        });
+        if (typeof fighterWarmed !== 'undefined' && fighterWarmed) fighterWarmed[name] = false; // reaquece na entrada, como na primeira vez
+        // sons decodificados dele: a fila normal decodifica de novo
+        var list = GX_MEM.sfx[name];
+        if (list) {
+          delete GX_MEM.sfx[name];
+          list.forEach(function (setBuf) { try { setBuf(null); } catch (e) { /* som opcional */ } });
+          sfxQueuedFor[name] = false;
+        }
+      }
+      function gxDecodeTex(tx, tries) {
+        return createImageBitmap(tx.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).then(function (bmp) {
+          tx.t.dispose();
+          tx.t.image = bmp;
+          tx.t.needsUpdate = true;
+        }).catch(function (e) {
+          if (tries > 0) return new Promise(function (r) { setTimeout(r, 250); }).then(function () { return gxDecodeTex(tx, tries - 1); });
+        });
+      }
+      // volta um lutador que tinha saido: mesma promessa pra todos os
+      // pedidos, e so marca pronto com as texturas originais no lugar
+      function gxWakeFighter(f) {
+        if (f._gxWaking) return f._gxWaking;
+        var name = f.name, fs = gxFightersNamed(name);
+        if (fs.indexOf(f) < 0) fs.push(f);
+        var work = [];
+        GX_MEM.glbs.forEach(function (en) {
+          if (en.owner !== name || !en.asleep) return;
+          en.asleep = false;
+          en.texs.forEach(function (tx) { if (tx.t.image && !tx.t.image.close) work.push(tx); });
+        });
+        var chain = work.reduce(function (p, tx) { return p.then(function () { return gxDecodeTex(tx, 3); }); }, Promise.resolve());
+        var guard = new Promise(function (r) { setTimeout(r, 15000); }); // teto: nunca prende a entrada
+        var done = function () {
+          fs.forEach(function (g) { if (g._gxSleep) { g._gxSleep = false; g.ready = true; } g._gxWaking = null; });
+        };
+        var pr = Promise.race([chain, guard]).then(done, done);
+        fs.forEach(function (g) { g._gxWaking = pr; });
+        return pr;
+      }
+      function gxMemSweep() {
+        if (!GX_MEM.on) return;
+        try {
+          var act = {};
+          var mark = function (f) { if (f && f.name) act[f.name] = true; };
+          fighters.forEach(mark);
+          if (typeof teamExtraFighters === 'function') teamExtraFighters().forEach(mark);
+          var teams = (typeof teamActive !== 'undefined' && teamActive) || (typeof teamPicking === 'function' && teamPicking());
+          if (teams) teamPlayer.forEach(mark);
+          if (teams) teamOpp.forEach(mark);
+          if (typeof selectedFighter !== 'undefined') mark(selectedFighter);
+          if (typeof selectedOpponent !== 'undefined' && !(typeof towerMode !== 'undefined' && towerMode)) mark(selectedOpponent);
+          var inTower = typeof towerMode !== 'undefined' && towerMode && towerRun;
+          if (inTower) mark(towerRun.player);
+          Object.keys(act).forEach(function (n) {
+            var ix = GX_MEM.recent.indexOf(n);
+            if (ix >= 0) GX_MEM.recent.splice(ix, 1);
+            GX_MEM.recent.unshift(n);
+          });
+          var room = inTower ? 0 : GX_MEM.keepFighters; // na Ponte oponente nao repete
+          var names = {};
+          GX_MEM.glbs.forEach(function (en) { if (!en.asleep) names[en.owner] = true; });
+          Object.keys(GX_MEM.sfx).forEach(function (n) { names[n] = true; });
+          Object.keys(names).sort(function (a, b) {
+            var ia = GX_MEM.recent.indexOf(a), ib = GX_MEM.recent.indexOf(b);
+            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+          }).forEach(function (n) {
+            if (act[n]) return;
+            if (room > 0) { room--; return; }
+            gxSleepOwner(n);
+          });
+        } catch (e) { /* liberar memoria nunca atrapalha a luta */ }
+      }
+      // Cenarios: o que nao e o atual, o escolhido nem o ultimo usado sai
+      // inteiro e e refeito pelo mesmo ensure* da primeira visita
+      // (atras da tela de carregamento, que ja dura 8 s no minimo).
+      var GX_STAGE_SLOTS = {
+        'dimensao-cristal': function (drop) { var r = [crystalGroup, crystalSkyTex]; if (drop) { crystalGroup = null; crystalSkyTex = null; } return r; },
+        'lauren-city': function (drop) { var r = [laurenGroup, laurenSkyTex]; if (drop) { laurenGroup = null; laurenSkyTex = null; } return r; },
+        'night-lauren-city': function (drop) { var r = [nightGroup, nightSkyTex]; if (drop) { nightGroup = null; nightSkyTex = null; } return r; },
+        'olimpo': function (drop) { var r = [olimpoGroup, olimpoSkyTex]; if (drop) { olimpoGroup = null; olimpoSkyTex = null; } return r; },
+        'runas-da-guerra': function (drop) { var r = [runasGroup, runasSkyTex]; if (drop) { runasGroup = null; runasSkyTex = null; } return r; },
+        'castelo-de-hades': function (drop) { var r = [hadesGroup, hadesSkyTex]; if (drop) { hadesGroup = null; hadesSkyTex = null; } return r; },
+        'thanatos-dimension': function (drop) { var r = [thanatosDimGroup, thanatosDimSkyTex]; if (drop) { thanatosDimGroup = null; thanatosDimSkyTex = null; } return r; },
+        'ying-yang-runes': function (drop) { var r = [yingYangGroup, yingYangSkyTex]; if (drop) { yingYangGroup = null; yingYangSkyTex = null; } return r; },
+        'harum-district': function (drop) { var r = [harumGroup, harumSkyTex]; if (drop) { harumGroup = null; harumSkyTex = null; } return r; },
+        'asgard': function (drop) { var r = [asgardGroup, asgardSkyTex]; if (drop) { asgardGroup = null; asgardSkyTex = null; } return r; },
+        'eris-dimension': function (drop) { var r = [erisGroup, erisSkyTex]; if (drop) { erisGroup = null; erisSkyTex = null; } return r; },
+        'copacabana': function (drop) { var r = [copacabanaGroup, copacabanaSkyTex]; if (drop) { copacabanaGroup = null; copacabanaSkyTex = null; } return r; },
+        'amazon-rainforest': function (drop) { var r = [amazonGroup, amazonSkyTex]; if (drop) { amazonGroup = null; amazonSkyTex = null; } return r; },
+        'destroyed-new-york': function (drop) { var r = [newYorkGroup, newYorkSkyTex]; if (drop) { newYorkGroup = null; newYorkSkyTex = null; } return r; },
+        'london': function (drop) { var r = [londonGroup, null]; if (drop) { londonGroup = null; } return r; }
+      };
+      function gxReleaseStage(id) {
+        var slot = GX_STAGE_SLOTS[id];
+        if (!slot) return;
+        var cur = slot(false), group = cur[0], sky = cur[1];
+        if (!group) return;
+        if (sky && scene.background === sky) return; // ainda e o fundo na tela
+        slot(true);
+        if (group.parent) group.parent.remove(group);
+        gxDropObjGpu(group);
+        group.traverse(function (o) {
+          var mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+          mats.forEach(function (m) { if (m.dispose) m.dispose(); });
+          if (o.isInstancedMesh && o.dispose) o.dispose();
+        });
+        if (sky && sky.dispose) sky.dispose();
+        stageWarmed[id] = false; stageWarmQueued[id] = false; // proxima visita aquece como a primeira
+      }
+      function gxStageSweep(id) {
+        if (!GX_MEM.on) return;
+        var ix = GX_MEM.stageRecent.indexOf(id);
+        if (ix >= 0) GX_MEM.stageRecent.splice(ix, 1);
+        GX_MEM.stageRecent.unshift(id);
+        try {
+          var keep = {};
+          keep[id] = true;
+          if (currentStage) keep[currentStage.id] = true;
+          if (typeof selectedStageEntry !== 'undefined' && selectedStageEntry) keep[selectedStageEntry.id] = true;
+          var room = GX_MEM.keepStages;
+          GX_MEM.stageRecent.concat(Object.keys(GX_STAGE_SLOTS)).forEach(function (s, i, arr) {
+            if (arr.indexOf(s) !== i || keep[s] || !GX_STAGE_SLOTS[s] || !GX_STAGE_SLOTS[s](false)[0]) return;
+            if (room > 0) { room--; return; }
+            gxReleaseStage(s);
+          });
+        } catch (e) { /* liberar memoria nunca atrapalha a luta */ }
+      }
+
       // agenda trabalho pesado fora do caminho do clique: idle quando
       // houver, senão um respiro curto — nunca dentro do handler
       function scheduleIdle(fn, delay) {
@@ -11758,111 +12006,48 @@
       var CFG = { music: 1, sfx: 1, voice: 1, quality: DEVICE.quality, controls: DEVICE.controls, fxMul: DEVICE.quality === 'media' ? 0.65 : 1,
                   barScale: 1, presetIdx: 0, presets: [null, null, null],
                   hudLayout: hudLayoutDefaults() };
-      // CONFIGURACOES SALVAS NO APARELHO (Vanderlei, 23/12/2026:
-      // ajustava, salvava, saia e voltava tudo ao estado anterior
-      // — o CFG vivia so em memoria e o SALVAR nao guardava nada
-      // fora da sessao). Agora o CFG inteiro persiste em
-      // localStorage (chave propria versionada) a cada ajuste e
-      // no SALVAR, e carrega na abertura ANTES do primeiro
-      // applyCfg, validando/clampando cada campo: storage
-      // indisponivel ou corrompido cai no padrao aprovado sem
-      // quebrar. Controles seguem forcados pelo aparelho em
-      // applyCfg, como aprovado. DOM storage ja ligado no APK.
-      var CFG_STORAGE_KEY = 'gxew-config-v1';
-      function cfgNum(v, lo, hi, dflt) {
-        v = Number(v);
-        return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : dflt;
-      }
-      function cfgHudLayoutClean(raw) {
-        var out = hudLayoutDefaults();
-        if (!raw || typeof raw !== 'object') return out;
-        HUD_ELEMENTS.forEach(function (def) {
-          var l = raw[def.key];
-          if (!l || typeof l !== 'object') return;
-          out[def.key] = {
-            x: cfgNum(l.x, -0.85, 0.85, 0),
-            y: cfgNum(l.y, -0.85, 0.85, 0),
-            s: cfgNum(l.s, 0.5, 2, 1),
-            o: cfgNum(l.o, 0.1, 1, 1)
-          };
-        });
-        return out;
-      }
-      function cfgPresetClean(raw) {
-        if (!raw || typeof raw !== 'object') return null;
-        return { layout: cfgHudLayoutClean(raw.layout),
-                 barScale: cfgNum(raw.barScale, 0.6, 1.8, 1) };
-      }
-      function persistCfg() {
-        try {
-          localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify({
-            music: CFG.music, sfx: CFG.sfx, voice: CFG.voice,
-            quality: CFG.quality, controls: CFG.controls,
-            barScale: CFG.barScale, presetIdx: CFG.presetIdx,
-            presets: CFG.presets, hudLayout: CFG.hudLayout
-          }));
-        } catch (e) { /* sem storage: segue em memoria, sem quebrar */ }
-      }
-      var persistCfgTimer = 0;
-      function persistCfgSoon() {
-        // arrastar elemento do HUD dispara dezenas de ajustes por
-        // segundo: grava agrupado, sem travar aparelho fraco; o
-        // SALVAR e o fechamento da pagina gravam na hora
-        if (persistCfgTimer) return;
-        persistCfgTimer = setTimeout(function () {
-          persistCfgTimer = 0; persistCfg();
-        }, 120);
-      }
-      window.addEventListener('pagehide', persistCfg);
-      (function loadPersistedCfg() {
-        var raw = null;
-        try { raw = JSON.parse(localStorage.getItem(CFG_STORAGE_KEY) || 'null'); }
-        catch (e) { raw = null; }
-        if (!raw || typeof raw !== 'object') return;
-        CFG.music = cfgNum(raw.music, 0, 1, CFG.music);
-        CFG.sfx = cfgNum(raw.sfx, 0, 1, CFG.sfx);
-        CFG.voice = cfgNum(raw.voice, 0, 1, CFG.voice);
-        if (raw.quality === 'baixa' || raw.quality === 'media' || raw.quality === 'alta') CFG.quality = raw.quality;
-        if (raw.controls === 'toque' || raw.controls === 'teclado') CFG.controls = raw.controls;
-        CFG.barScale = cfgNum(raw.barScale, 0.6, 1.8, 1);
-        CFG.presetIdx = Math.round(cfgNum(raw.presetIdx, 0, 2, 0));
-        CFG.presets = [0, 1, 2].map(function (i) {
-          return cfgPresetClean(Array.isArray(raw.presets) ? raw.presets[i] : null);
-        });
-        CFG.hudLayout = cfgHudLayoutClean(raw.hudLayout);
-        CFG.fxMul = CFG.quality === 'alta' ? 1 : CFG.quality === 'media' ? 0.65 : 0.35;
-      })();
-      // UI das configuracoes refletindo o CFG carregado (sliders
-      // com valor e %, qualidade/controles acesos, preset ativo):
-      // abrir, sair e voltar mostra o que esta salvo, nao o
-      // padrao do HTML. Controles acendem pelo aparelho, que e
-      // quem manda neles (applyCfg).
-      function syncCfgUi() {
-        [['cfgMusic', 'cfgMusicVal', CFG.music],
-         ['cfgSfx', 'cfgSfxVal', CFG.sfx],
-         ['cfgVoice', 'cfgVoiceVal', CFG.voice],
-         ['cfgBarScale', 'cfgBarScaleVal', CFG.barScale]].forEach(function (t) {
-          var el = document.getElementById(t[0]);
-          var val = document.getElementById(t[1]);
-          var pct = Math.round(t[2] * 100);
-          if (el) el.value = pct;
-          if (val) val.textContent = pct + '%';
-        });
-        [['cfgQuality', CFG.quality], ['cfgControls', DEVICE.controls]].forEach(function (pair) {
-          var box = document.getElementById(pair[0]);
-          if (box) box.querySelectorAll('.cfg-opt').forEach(function (o) {
-            o.classList.toggle('on', o.getAttribute('data-v') === pair[1]);
+      // CONFIGURACOES SALVAS DE VERDADE (0.1.63): volume, qualidade,
+      // escala das barras e os 3 presets de HUD ficam no aparelho e
+      // voltam ao reabrir. Neste arquivo elas so valiam na sessao.
+      // Controle (toque/teclado) segue decidido pelo aparelho.
+      var CFG_STORE_KEY = 'gxew-config-v1';
+      (function loadSavedCfg() {
+        var s = null;
+        try { s = JSON.parse(localStorage.getItem(CFG_STORE_KEY) || 'null'); } catch (e) { s = null; }
+        if (!s || typeof s !== 'object') return;
+        var num = function (v, lo, hi, d) { return typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+        // layout guardado so entra completo e com numero valido
+        var layoutOf = function (l) {
+          var out = hudLayoutDefaults();
+          if (l && typeof l === 'object') Object.keys(out).forEach(function (k) {
+            var a = l[k];
+            if (a && typeof a === 'object') out[k] = { x: num(a.x, -1, 1, 0), y: num(a.y, -1, 1, 0), s: num(a.s, 0.3, 3, 1), o: num(a.o, 0, 1, 1) };
           });
-        });
-        presetTabsState = ''; // forca as abas de preset a refletirem o carregado
-        refreshPresetTabs();
+          return out;
+        };
+        CFG.music = num(s.music, 0, 1, 1); CFG.sfx = num(s.sfx, 0, 1, 1); CFG.voice = num(s.voice, 0, 1, 1);
+        if (s.quality === 'baixa' || s.quality === 'media' || s.quality === 'alta') CFG.quality = s.quality;
+        CFG.fxMul = CFG.quality === 'alta' ? 1 : CFG.quality === 'media' ? 0.65 : 0.35;
+        CFG.barScale = num(s.barScale, 0.6, 1.8, 1);
+        if (Array.isArray(s.presets)) for (var i = 0; i < 3; i++) {
+          var p = s.presets[i];
+          CFG.presets[i] = p && typeof p === 'object' ? { layout: layoutOf(p.layout), barScale: num(p.barScale, 0.6, 1.8, 1) } : null;
+        }
+        CFG.presetIdx = Math.round(num(s.presetIdx, 0, 2, 0));
+        CFG.hudLayout = layoutOf(s.hudLayout);
+      })();
+      function storeCfg() {
+        try {
+          localStorage.setItem(CFG_STORE_KEY, JSON.stringify({ music: CFG.music, sfx: CFG.sfx, voice: CFG.voice,
+            quality: CFG.quality, barScale: CFG.barScale, presetIdx: CFG.presetIdx, presets: CFG.presets, hudLayout: CFG.hudLayout }));
+        } catch (e) { /* sem armazenamento: vale na sessao, como antes */ }
       }
       // SALVAR guarda o layout atual no preset escolhido; trocar de
       // preset carrega o layout salvo dele (vazio = padrao).
       function saveHudPreset() {
         CFG.presets[CFG.presetIdx] = { layout: hudClone(CFG.hudLayout), barScale: CFG.barScale };
+        storeCfg(); // os dois botoes SALVAR passam por aqui (0.1.63)
         refreshPresetTabs();
-        persistCfg(); // preset salvo sobrevive a fechar e reabrir
       }
       function loadHudPreset(idx) {
         CFG.presetIdx = idx;
@@ -11872,7 +12057,7 @@
         var bar = document.getElementById('cfgBarScale'), barVal = document.getElementById('cfgBarScaleVal');
         if (bar) bar.value = Math.round(CFG.barScale * 100);
         if (barVal) barVal.textContent = Math.round(CFG.barScale * 100) + '%';
-        applyCfg(); // applyCfg persiste o preset escolhido
+        applyCfg();
       }
       var presetTabsState = '';
       function refreshPresetTabs() {
@@ -11924,7 +12109,6 @@
           });
         }
         refreshPresetTabs();
-        persistCfgSoon(); // ajuste de HUD guarda no aparelho
       }
       var sfxMasterGain = null;
       function applyCfg() {
@@ -11969,8 +12153,8 @@
             }
           }
         }
+        if (typeof gxRefreshRim === 'function' && typeof gxRimU !== 'undefined' && gxRimU) gxRefreshRim();
         applyHudLayout(); // prévia interativa + luta refletem na hora
-        persistCfg(); // todo ajuste aplicado fica salvo no aparelho
       }
       bgmEl.volume = 0.97; // Crystal Dimension: base 1,00 x ganho 0,97 (applyMusicVolumes ajusta por cenário/CFG)
       function tryStartBgm() {
@@ -13587,9 +13771,21 @@
             });
           });
         }
-        bindOpts('cfgQuality', function (v) { CFG.quality = v; });
+        bindOpts('cfgQuality', function (v) { CFG.quality = v; gxRatioCap = 9; });
         bindOpts('cfgControls', function (v) { CFG.controls = v; }); // applyCfg confirma o perfil do aparelho
-        syncCfgUi(); // sliders/botoes/preset = configuracao salva no aparelho
+        // barras deslizantes nascem no valor salvo (0.1.63)
+        [['cfgMusic', CFG.music], ['cfgSfx', CFG.sfx], ['cfgVoice', CFG.voice], ['cfgBarScale', CFG.barScale]].forEach(function (pair) {
+          var el = document.getElementById(pair[0]), val = document.getElementById(pair[0] + 'Val');
+          if (el) el.value = Math.round(pair[1] * 100);
+          if (val) val.textContent = Math.round(pair[1] * 100) + '%';
+        });
+        // botões acesos = perfil de celular/toque do teste
+        [['cfgQuality', CFG.quality], ['cfgControls', CFG.controls]].forEach(function (pair) {
+          var box = document.getElementById(pair[0]);
+          if (box) box.querySelectorAll('.cfg-opt').forEach(function (o) {
+            o.classList.toggle('on', o.getAttribute('data-v') === pair[1]);
+          });
+        });
         // ----- Personalizar HUD: previa com cada botao arrastavel,
         // sliders de opacidade/tamanho do selecionado e presets.
         // Arrastar move, pinca/roda redimensiona, toque duplo reseta
@@ -13683,7 +13879,7 @@
             });
             function endPtr(e) {
               delete activePtrs[e.pointerId];
-              if (!Object.keys(activePtrs).length) { drag = null; pinch = null; persistCfg(); }
+              if (!Object.keys(activePtrs).length) { drag = null; pinch = null; }
               else pinch = null;
             }
             el.addEventListener('pointerup', endPtr);
@@ -15897,7 +16093,7 @@
       // capitulo, que nao abre com a chave desligada.
       // Lancamento so quando Pedro conferir Apollo/Tupa no
       // celular e disser lanca (0.1.62 segue segurado).
-      var STORY_MODE_ENABLED = false; // <-- TESTE: ligada. Publico: false
+      var STORY_MODE_ENABLED = false; // <-- PUBLICO: cadeado. Teste: true
       function applyStoryModeLock() {
         var btn = document.getElementById('menuStory');
         if (!btn) return;
@@ -16278,187 +16474,12 @@
         towerRun = buildTowerRun(player);
         startTowerFloor();
       }
-      // PONTE SEM ACUMULAR MEMORIA (Vanderlei, 23/12/2026: toda
-      // vez que passava do Anubis o jogo travava e fechava).
-      // Causa: oponente e cenario de cada etapa ficavam
-      // residentes na GPU (modelo+texturas ~32 MB por lutador,
-      // camada de efeitos viva, cenario construido e so oculto,
-      // blob de musica retido) — depois de ~9 etapas o WebView
-      // de aparelho fraco morre por memoria ao carregar o
-      // proximo, sem erro na tela. Correcao cirurgica SO na
-      // Ponte, ao avancar de etapa e ANTES de carregar o
-      // proximo oponente/cenario: libera a GPU do oponente
-      // anterior (que nao volta nesta travessia) e do cenario
-      // anterior se for diferente do proximo. Dispose SO de
-      // texturas e geometrias — nunca materiais, nunca mapas
-      // de sombra, nunca jogador nem proximo oponente/cenario,
-      // protegendo recurso compartilhado com eles (conjunto
-      // keep). Nao e a limpeza ampla de VRAM de 20/12/2026 que
-      // quebrou as intros: aqui so sai quem ja foi vencido e
-      // nao volta, atras da tela de carregamento da etapa nova.
-      // Os dados ficam na CPU (imagem/atributos), entao se o
-      // lutador/cenario voltar depois (Arcade/Versus/repeticao
-      // apos 15 etapas) o Three reenvia pra GPU sozinho.
-      var ponteReleaseLog = []; // conferencia no probe/teste
-      function ponteGpuResources(root, list) {
-        if (!root || !root.traverse) return list;
-        root.traverse(function (o) {
-          if (o.geometry && list.indexOf(o.geometry) < 0) list.push(o.geometry);
-          var mats = Array.isArray(o.material) ? o.material
-            : (o.material ? [o.material] : []);
-          mats.forEach(function (m) {
-            if (!m) return;
-            Object.keys(m).forEach(function (k) {
-              var v = m[k];
-              if (v && v.isTexture && list.indexOf(v) < 0) list.push(v);
-            });
-            if (m.uniforms) Object.keys(m.uniforms).forEach(function (k) {
-              var u = m.uniforms[k], v = u && u.value;
-              if (v && v.isTexture && list.indexOf(v) < 0) list.push(v);
-              else if (Array.isArray(v)) v.forEach(function (t) {
-                if (t && t.isTexture && list.indexOf(t) < 0) list.push(t);
-              });
-            });
-          });
-        });
-        return list;
-      }
-      function ponteDisposeFxLayer(f) {
-        if (!f) return;
-        // descarte proprio de cada camada quando existe (limpa
-        // instancias/estado dela); Reed/Killios/Asif nao tem
-        // AnimDispose, so o dispose da propria camada
-        var own = {
-          Eve: eveAnimDispose, Calypsus: calypsusAnimDispose,
-          Horus: horusAnimDispose, Exel: exelAnimDispose,
-          Thanatos: thanatosAnimDispose, Uriel: urielAnimDispose,
-          Anubis: anubisAnimDispose, Zeus: zeusAnimDispose,
-          Odin: odinAnimDispose, Sun: sunAnimDispose,
-          Poseidon: poseidonAnimDispose, Athena: athenaAnimDispose,
-          Ares: aresAnimDispose, Eris: erisAnimDispose,
-          Hella: hellaAnimDispose, Loki: lokiAnimDispose,
-          Seth: sethAnimDispose, Fujin: fujinAnimDispose,
-          Mowang: mowangAnimDispose, ReiPorco: zuBaiAnimDispose,
-          Hades: hadesAnimDispose, Cerberus: cerberusAnimDispose,
-          Tricktur: trickturAnimDispose, Ymeris: ymerisAnimDispose,
-          Maegus: maegusAnimDispose, Guardiao: guardiaoAnimDispose,
-          Apollo: apolloAnimDispose, Tupa: tupaAnimDispose
-        }[f.name];
-        if (own) { try { own(f); } catch (e) { /* camada ja fora */ } }
-        // rede geral: qualquer campo de camada restante
-        // (_*Anim/_*Fx/_*Layer) dispoe, zera a referencia e a
-        // flag de falha, pra recriar limpa se ele voltar em
-        // outro modo — nunca fica camada viva de quem saiu
-        Object.keys(f).forEach(function (k) {
-          if (!/^_.*(Anim|Fx|Layer)$/.test(k)) return;
-          var layer = f[k];
-          if (layer && typeof layer === 'object') {
-            try {
-              if (typeof layer.dispose === 'function') layer.dispose();
-              else if (typeof layer.descartar === 'function') layer.descartar();
-            } catch (e) { /* ja descartada */ }
-          }
-          f[k] = null;
-          if (f[k + 'Failed'] !== undefined) f[k + 'Failed'] = false;
-          if (f[k + 'Idle'] !== undefined) f[k + 'Idle'] = true;
-        });
-      }
-      function ponteReleasePrevious(player, opp, stageEntry) {
-        if (!towerRun || towerRun.floor <= 1) return;
-        var prevOpp = towerRun.ladder[towerRun.floor - 2] || null;
-        var prevStage = towerRun.stages[towerRun.floor - 2] || null;
-        var log = { floor: towerRun.floor,
-          prevOpp: prevOpp && prevOpp.name, opp: opp && opp.name,
-          prevStage: prevStage && prevStage.id,
-          stage: stageEntry && stageEntry.id,
-          disposed: 0, fxDisposed: false, musicRevoked: [] };
-        try {
-          // keep: jogador, proximo oponente, proximo cenario e
-          // fundo/ambiente atuais nunca sao liberados
-          var keep = [];
-          [player && player.group, opp && opp.group].forEach(function (g) {
-            ponteGpuResources(g, keep);
-          });
-          if (stageEntry && typeof stageGroupOf === 'function') {
-            ponteGpuResources(stageGroupOf(stageEntry.id), keep);
-          }
-          if (typeof scene !== 'undefined' && scene) {
-            if (scene.background && scene.background.isTexture) keep.push(scene.background);
-            if (scene.environment && scene.environment.isTexture) keep.push(scene.environment);
-          }
-          var drop = [];
-          if (prevOpp && prevOpp !== player && prevOpp !== opp) {
-            ponteGpuResources(prevOpp.group, drop);
-          }
-          if (prevStage && (!stageEntry || prevStage.id !== stageEntry.id)) {
-            if (typeof stageGroupOf === 'function') {
-              ponteGpuResources(stageGroupOf(prevStage.id), drop);
-            }
-            if (typeof horizonFills !== 'undefined' && horizonFills[prevStage.id]) {
-              ponteGpuResources(horizonFills[prevStage.id], drop);
-            }
-            var skyTex = {
-              'dimensao-cristal': crystalSkyTex, 'lauren-city': laurenSkyTex,
-              'night-lauren-city': nightSkyTex, 'olimpo': olimpoSkyTex,
-              'runas-da-guerra': runasSkyTex, 'castelo-de-hades': hadesSkyTex,
-              'thanatos-dimension': thanatosDimSkyTex,
-              'ying-yang-runes': yingYangSkyTex, 'harum-district': harumSkyTex,
-              'asgard': asgardSkyTex, 'eris-dimension': erisSkyTex,
-              'copacabana': copacabanaSkyTex, 'amazon-rainforest': amazonSkyTex,
-              'destroyed-new-york': newYorkSkyTex
-            }[prevStage.id];
-            if (skyTex && drop.indexOf(skyTex) < 0) drop.push(skyTex);
-          }
-          drop.forEach(function (r) {
-            if (keep.indexOf(r) >= 0 || !r.dispose) return;
-            try { r.dispose(); log.disposed++; } catch (e) { /* segue */ }
-          });
-          if (prevOpp && prevOpp !== player && prevOpp !== opp) {
-            ponteDisposeFxLayer(prevOpp);
-            log.fxDisposed = true;
-          }
-          // blobs de musica: revoga o que nao e o proximo
-          // cenario, nem o menu, nem o que esta nos elementos
-          // de audio agora (o da etapa que acabou de sair ainda
-          // esta tocando e sai na proxima avancada) — residente
-          // fica limitado a menu + atual + anterior
-          if (typeof musicBlobUrls !== 'undefined' && musicBlobUrls) {
-            var keepMusic = {};
-            if (stageEntry && stageEntry.music) keepMusic[stageEntry.music] = true;
-            if (typeof MENU_MUSIC_SRC !== 'undefined' && MENU_MUSIC_SRC) keepMusic[MENU_MUSIC_SRC] = true;
-            [typeof bgmEl !== 'undefined' ? bgmEl : null,
-             typeof menuBgmEl !== 'undefined' ? menuBgmEl : null].forEach(function (el) {
-              if (!el) return;
-              if (el._wantSrc) keepMusic[el._wantSrc] = true;
-              var cur = el.getAttribute && el.getAttribute('src');
-              Object.keys(musicBlobUrls).forEach(function (src) {
-                if (cur && musicBlobUrls[src] === cur) keepMusic[src] = true;
-              });
-            });
-            Object.keys(musicBlobUrls).forEach(function (src) {
-              if (keepMusic[src]) return;
-              try { URL.revokeObjectURL(musicBlobUrls[src]); } catch (e) { /* segue */ }
-              delete musicBlobUrls[src];
-              log.musicRevoked.push(src);
-            });
-          }
-        } catch (e) {
-          log.error = String(e && e.message || e);
-          // liberar memoria nunca pode travar a etapa seguinte
-        }
-        ponteReleaseLog.push(log);
-        if (ponteReleaseLog.length > 40) ponteReleaseLog.shift();
-      }
       function startTowerFloor() {
         if (!towerRun) return;
         var player = towerRun.player;
         if (typeof gxOnPonteStage === 'function') gxOnPonteStage(towerRun.floor, false);
         var opp = towerRun.ladder[towerRun.floor - 1];
         var stageEntry = towerRun.stages[towerRun.floor - 1] || STAGES[0];
-        // avancou de etapa: libera a GPU de quem ficou pra tras
-        // ANTES de carregar o proximo oponente/cenario (crash
-        // pos-Anubis em aparelho fraco, 23/12/2026)
-        ponteReleasePrevious(player, opp, stageEntry);
         currentDifficulty = 'torre' + (towerRun.floor + (towerRun.hard ? 5 : 0)); // IA sobe a cada andar; Torre Difícil começa 5 níveis acima
         selectScreenEl.classList.remove('show');
         if (appRootEl) appRootEl.classList.remove('select-active');
@@ -16991,6 +17012,7 @@
         fighterPreloadTimer = setTimeout(function () {
           fighterPreloadTimer = 0;
           if (selectedFighter !== f && selectedOpponent !== f) return; // ja trocou de card
+          gxMemSweep(); // passear pelos cards nao empilha modelo aberto (0.1.63)
           if (typeof ensureFighterLoaded === 'function') ensureFighterLoaded(f);
           if (typeof punchCtx !== 'undefined' && punchCtx && typeof queueSfxFor === 'function') queueSfxFor(f.name); // sons do escolhido junto
         }, 150); // 18/12: 650 ms fazia o modelo comecar tarde e a luta esperar
@@ -17084,7 +17106,9 @@
         if (opp === f) opp = ensureMirror(f); // mirror match escolhido por Pedro
         opponentFighter = opp;
         fighters = [f, opp];
+        gxMemSweep(); // quem saiu da luta solta a memoria ANTES do novo par abrir (0.1.63)
         if (typeof ensureFighterLoaded === 'function') { ensureFighterLoaded(f); ensureFighterLoaded(opp); }
+        gxWarmVictoryArt();
         rosterAll.forEach(function (o) { if (o !== f && o !== opp) o.group.visible = false; });
         if (mirrorFighter && mirrorFighter !== opp) mirrorFighter.group.visible = false;
         if (typeof syncSceneMembership === 'function') syncSceneMembership(); // par ativo na cena, resto fora da arvore (lag da torre)
@@ -18716,7 +18740,6 @@
         playUiClick();
         var cfgScr = document.getElementById('cfgScreen');
         if (typeof fitCfgFrame === 'function') fitCfgFrame(true); // coluna diagramada (depois do Anubis) antes de aparecer
-        if (typeof syncCfgUi === 'function') syncCfgUi(); // sair e voltar mostra o salvo
         if (cfgScr) cfgScr.classList.add('show');
         if (typeof applyHudLayout === 'function') applyHudLayout(); // prévia mede o palco já visível
       });
@@ -19307,20 +19330,39 @@
         var art = storyLoadArtFor(chapter);
         if (art && typeof stageLoadDecodeSrc === 'function') stageLoadDecodeSrc(art.art, function () {});
       }
+      // Rodizio novo aprovado por Pedro em 24/12/2026: 25 telas
+      // (10 primeiras + 15 v2 aprovadas; fora Zu Bai, Cerberus,
+      // Tricktur, Maegus, Ymeris e Guardiao do Duat).
+      // paisagem sem frase, traco Bleach, uma por personagem
+      // (Reed e Sun nas versoes refeitas aprovadas). Substitui o
+      // rodizio das meninas na praia. Ymeris de correntes segue
+      // exclusiva do Modo Historia (STORY_LOAD_ARTS), fora daqui.
       var STAGE_LOAD_GIRLS = [
-        { name: 'Calypsus', art: 'assets/calypsus-carregamento-praia.jpg?v=praia1', logo: 'assets/name-calypsus.png', c: '#5c0a24', c2: '#ff2d78', full: true, pos: 'center 45%' }, // arte exata de Pedro: praia em tela cheia sem corte, barra no ceu
-        { name: 'Eve', art: 'assets/eve-carregamento-praia.jpg?v=praia1', logo: 'assets/name-eve.png', c: '#063a4a', c2: '#22d3ee', full: true, skyLeft: true, pos: 'center 32%' }, // arte exata de Pedro: praia em tela cheia sem corte; ela esta em pe no centro, entao a barra vai no ceu a esquerda pra nao cobrir a Eve
-        { name: 'Athena', art: 'assets/athena-carregamento-praia.jpg?v=praia1', logo: 'assets/name-athena.png', c: '#4a3405', c2: '#ffb400', full: true, skyLeft: true, pos: 'center 25%' }, // arte exata de Pedro: praia em tela cheia sem corte; ela esta a direita, entao a barra vai no ceu a esquerda pra nao cobrir a Athena
-        { name: 'Fujin', art: 'assets/fujin-carregamento-piscina.jpg?v=piscina1', logo: 'assets/name-fujin.png', c: '#0a2a4a', c2: '#38bdf8', full: true, pos: 'center 68%' }, // arte exata de Pedro: piscina em tela cheia sem corte, ela embaixo flutuando e barra no ceu no topo
-        { name: 'Hella', art: 'assets/hella-carregamento-praia.webp?v=praia-hd1', logo: 'assets/name-hella.png', c: '#063a24', c2: '#00cc6e', full: true, skyLeft: true, pos: 'center 52%' }, // arte HD aprovada por Pedro (arquivo exato, sem regenerar/recortar): praia em tela cheia sem corte; ela esta a direita com a caveira no topo, entao a barra vai no ceu a esquerda pra nao cobrir a Hella
-        { name: 'Eris', art: 'assets/eris-carregamento-praia.jpg?v=praia1', logo: 'assets/name-eris.png', c: '#3a0a4a', c2: '#ff4fd8', full: true, skyLeft: true, pos: 'center 55%' }, // arte exata de Pedro: praia em tela cheia sem corte; ela esta em pe de costas no centro, chapeu no ceu, entao a barra vai no ceu a esquerda pra nao cobrir a Eris
-        { name: 'Mowang', art: 'assets/mowang-carregamento-praia.jpg?v=praia1', logo: 'assets/name-mowang.png', c: '#0a1e4a', c2: '#4aa8ff', full: true, pos: 'center 75%' }, // arte exata de Pedro: praia em tela cheia sem corte, barra no ceu
-        { name: 'PraiaRodizio', art: 'assets/praia-rodizio-23-12-carregamento.jpg?v=praia1', c: '#4a0f0a', c2: '#d43a26', full: true, skyLeft: true, pos: 'center 82%' } // arte exata de Pedro (23/12/2026, arquivo byte a byte): deitada na areia a direita/embaixo, pinturas vermelhas, ceu livre no topo; barra no ceu a esquerda sem cobrir ela, pos segura o corpo inteiro em paisagem larga; sem logo (nome e so rotulo interno, oculto no full)
-        // Ymeris de correntes/cosmos roxo NAO entra no rodizio comum
-        // (Pedro, 23/12/2026): ela e exclusiva da tela de carregamento
-        // do capitulo 1 do Modo Historia (STORY_LOAD_ARTS). Fora do
-        // Modo Historia, so as meninas de biquini na praia que ele
-        // mandou, revezando em rodizio.
+        { name: 'Reed', art: 'assets/carregamento-reed.webp?v=carregamento-novo1', logo: 'assets/name-reed.png', c: '#4a0505', c2: '#e0112b', full: true, pos: 'center 50%' },
+        { name: 'Killios', art: 'assets/carregamento-killios.webp?v=carregamento-novo1', logo: 'assets/name-killios.png', c: '#2a0a4a', c2: '#8b3dff', full: true, pos: 'center 50%' },
+        { name: 'Asif', art: 'assets/carregamento-asif.webp?v=carregamento-novo1', logo: 'assets/name-asif.png', c: '#4a0a2a', c2: '#ff2d92', full: true, pos: 'center 50%' },
+        { name: 'Eve', art: 'assets/carregamento-eve.webp?v=carregamento-novo1', logo: 'assets/name-eve.png', c: '#063a4a', c2: '#22d3ee', full: true, pos: 'center 50%' },
+        { name: 'Zeus', art: 'assets/carregamento-zeus.webp?v=carregamento-novo1', logo: 'assets/name-zeus.png', c: '#0a1e4a', c2: '#f5c518', full: true, pos: 'center 50%' },
+        { name: 'Hades', art: 'assets/carregamento-hades.webp?v=carregamento-novo1', logo: 'assets/name-hades.png', c: '#2a0505', c2: '#a855f7', full: true, pos: 'center 50%' },
+        { name: 'Sun', art: 'assets/carregamento-sun.webp?v=carregamento-novo1', logo: 'assets/name-sun.png', c: '#4a2405', c2: '#ff8c1a', full: true, pos: 'center 50%' },
+        { name: 'Tupa', art: 'assets/carregamento-tupa.webp?v=carregamento-novo1', logo: 'assets/name-tupa.png', c: '#063a1e', c2: '#22c55e', full: true, pos: 'center 50%' },
+        { name: 'Apollo', art: 'assets/carregamento-apollo.webp?v=carregamento-novo1', logo: 'assets/name-apollo.png', c: '#4a3405', c2: '#ffb300', full: true, pos: 'center 50%' },
+        { name: 'Athena', art: 'assets/carregamento-athena.webp?v=carregamento-novo1', logo: 'assets/name-athena.png', c: '#4a3405', c2: '#ffb400', full: true, pos: 'center 50%' },
+        { name: 'Exel', art: 'assets/carregamento-exel.webp?v=carregamento-novo2', logo: 'assets/name-exel.png', c: '#050505', c2: '#6b21a8', full: true, pos: 'center 50%' },
+        { name: 'Calypsus', art: 'assets/carregamento-calypsus.webp?v=carregamento-novo2', logo: 'assets/name-calypsus.png', c: '#2a050f', c2: '#9f1239', full: true, pos: 'center 50%' },
+        { name: 'Horus', art: 'assets/carregamento-horus.webp?v=carregamento-novo2', logo: 'assets/name-horus.png', c: '#4a3405', c2: '#f5c518', full: true, pos: 'center 50%' },
+        { name: 'Thanatos', art: 'assets/carregamento-thanatos.webp?v=carregamento-novo2', logo: 'assets/name-thanatos.png', c: '#160a2a', c2: '#7c3aed', full: true, pos: 'center 50%' },
+        { name: 'Uriel', art: 'assets/carregamento-uriel.webp?v=carregamento-novo2', logo: 'assets/name-uriel.png', c: '#0a2a4a', c2: '#38bdf8', full: true, pos: 'center 50%' },
+        { name: 'Anubis', art: 'assets/carregamento-anubis.webp?v=carregamento-novo2', logo: 'assets/name-anubis.png', c: '#0a1e4a', c2: '#2563eb', full: true, pos: 'center 50%' },
+        { name: 'Odin', art: 'assets/carregamento-odin.webp?v=carregamento-novo2', logo: 'assets/name-odin.png', c: '#1a1205', c2: '#d97706', full: true, pos: 'center 50%' },
+        { name: 'Poseidon', art: 'assets/carregamento-poseidon.webp?v=carregamento-novo2', logo: 'assets/name-poseidon.png', c: '#042a3a', c2: '#0ea5e9', full: true, pos: 'center 50%' },
+        { name: 'Ares', art: 'assets/carregamento-ares.webp?v=carregamento-novo2', logo: 'assets/name-ares.png', c: '#3a1205', c2: '#ea580c', full: true, pos: 'center 50%' },
+        { name: 'Eris', art: 'assets/carregamento-eris.webp?v=carregamento-novo2', logo: 'assets/name-eris.png', c: '#2a0a3a', c2: '#c084fc', full: true, pos: 'center 50%' },
+        { name: 'Hella', art: 'assets/carregamento-hella.webp?v=carregamento-novo2', logo: 'assets/name-hella.png', c: '#052a1a', c2: '#10b981', full: true, pos: 'center 50%' },
+        { name: 'Seth', art: 'assets/carregamento-seth.webp?v=carregamento-novo2', logo: 'assets/name-seth.png', c: '#2a050f', c2: '#881337', full: true, pos: 'center 50%' },
+        { name: 'Fujin', art: 'assets/carregamento-fujin.webp?v=carregamento-novo2', logo: 'assets/name-fujin.png', c: '#0a243a', c2: '#7dd3fc', full: true, pos: 'center 50%' },
+        { name: 'Mowang', art: 'assets/carregamento-mowang.webp?v=carregamento-novo2', logo: 'assets/name-mowang.png', c: '#0a1e4a', c2: '#3b82f6', full: true, pos: 'center 50%' },
+        { name: 'Loki', art: 'assets/carregamento-loki.webp?v=carregamento-novo2', logo: 'assets/name-loki.png', c: '#052a12', c2: '#22c55e', full: true, pos: 'center 50%' }
       ];
       var stageLoadTimer = 0, stageLoadWatch = 0, stageLoadPctNow = 4;
       // Rodizio de verdade (Pedro, 22/12/2026: nao estava
@@ -19338,7 +19380,7 @@
       var stageLoadBag = [], stageLoadLast = -1;
       (function stageLoadBagRestore() {
         try {
-          var saved = JSON.parse(localStorage.getItem('gxew-carregamento-rodizio-v1') || 'null');
+          var saved = JSON.parse(localStorage.getItem('gxew-carregamento-rodizio-v2') || 'null');
           if (saved && Array.isArray(saved.bag)) {
             saved.bag.forEach(function (i) {
               if (typeof i === 'number' && i >= 0 && i < STAGE_LOAD_GIRLS.length && stageLoadBag.indexOf(i) < 0) stageLoadBag.push(i);
@@ -19366,7 +19408,7 @@
         } catch (e) { /* sem armazenamento: saco em memoria */ }
       })();
       function stageLoadSaveBag() {
-        try { localStorage.setItem('gxew-carregamento-rodizio-v1', JSON.stringify({ bag: stageLoadBag, last: stageLoadLast, size: STAGE_LOAD_GIRLS.length })); } catch (e) { /* segue em memoria */ }
+        try { localStorage.setItem('gxew-carregamento-rodizio-v2', JSON.stringify({ bag: stageLoadBag, last: stageLoadLast, size: STAGE_LOAD_GIRLS.length })); } catch (e) { /* segue em memoria */ }
       }
       function stageLoadEnsureBag() {
         if (!stageLoadBag.length) {
@@ -19568,6 +19610,7 @@
         var el = document.getElementById('stageLoad');
         if (!el) return;
         var girl = overrideGirl || stageLoadNextGirl(); // Modo Historia: arte propria da luta, sem gastar o rodizio; fora dele, rodizio sorteado sem repetir seguida (Pedro, 22/12/2026)
+        gxLoadWarmStart(); // shader/textura desta luta prontos antes da intro (0.1.63)
         // sem nome do cenario no carregamento (Pedro): o nome aparece so na intro
         var vs = document.getElementById('stageLoadVersus');
         if (vs) {
@@ -24651,7 +24694,7 @@
       // Zeus/Odin, metade do cenario visivel do Poseidon, armas
       // sem sumir da mao, Modo Historia cap. 1 e tela da Ymeris
       // so no Modo Historia) so vira 0.1.62-beta no lancamento.
-      var GAME_VERSION = '0.1.63-beta'; // subir junto com versionName/versionCode do APK a cada lançamento
+      var GAME_VERSION = '0.1.64-beta'; // subir junto com versionName/versionCode do APK a cada lançamento
       var UPDATE_DOWNLOAD_URL = 'https://drive.usercontent.google.com/download?id=1eHNlputFkU0IbONbf2qMgX6lPCCGb-33&export=download&confirm=t'; // link DIRETO: baixa na hora, sem redirect nem pagina do Drive
       var UPDATE_TOPIC = 'godsx-ew/v2/versao-atual-7f3k9';
       var updateState = { latest: null, dismissed: false, checking: false, lastCheck: 0, shownFor: '' };
@@ -24936,7 +24979,7 @@
               punchCtx.decodeAudioData(ab.slice(0), resolve, reject);
             });
           })
-          .then(function (buf) { buf._gainMul = FILE_GAIN[job.url] || 1; if (/voz|voice|dor|hurt/i.test(job.key + ' ' + job.url)) buf._isVoice = true; buf._owner = (typeof audioOwnerForKey === 'function') ? audioOwnerForKey(job.key) : null; evictAssetBuffer(job.url); job.setBuf(buf); })
+          .then(function (buf) { buf._gainMul = FILE_GAIN[job.url] || 1; if (/voz|voice|dor|hurt/i.test(job.key + ' ' + job.url)) buf._isVoice = true; buf._owner = (typeof audioOwnerForKey === 'function') ? audioOwnerForKey(job.key) : null; evictAssetBuffer(job.url); job.setBuf(buf); if (job.gxOwner) (GX_MEM.sfx[job.gxOwner] = GX_MEM.sfx[job.gxOwner] || []).push(job.setBuf); })
           .catch(function () {
             // falha transitória (rede/cache/WebView) não pode deixar o
             // lutador mudo a sessão inteira: volta pro fim da fila e
@@ -24959,7 +25002,7 @@
       function loadSfxBuffer(key, url, setBuf, urgent) {
         if (sfxLoading[key]) return;
         sfxLoading[key] = true;
-        var job = { key: key, url: url, setBuf: setBuf, urgent: !!urgent };
+        var job = { key: key, url: url, setBuf: setBuf, urgent: !!urgent, gxOwner: GX_MEM.sfxNow };
         // voz e grito de dor na FRENTE da fila: antes os efeitos
         // decodificavam primeiro (um por vez, com respiro) e o
         // primeiro especial saia sem voz — frase "cortada"/sumida.
@@ -25049,6 +25092,10 @@
       function queueSfxFor(name) {
         if (sfxQueuedFor[name] || !punchCtx) return;
         sfxQueuedFor[name] = true;
+        GX_MEM.sfxNow = name === 'comum' ? null : name; // dono dos sons desta fila (0.1.63)
+        try { queueSfxBody(name); } finally { GX_MEM.sfxNow = null; }
+      }
+      function queueSfxBody(name) {
         if (name === 'comum') {
         if (!kickBuffer) loadSfxBuffer('kick', 'assets/chute-pedro.mp3', function (b) { kickBuffer = b; });
         if (!dashBuffer) loadSfxBuffer('dash', 'assets/dash-pedro.mp3', function (b) { dashBuffer = b; });
@@ -27552,9 +27599,17 @@
       } catch (e) { SOFTWARE_GL = false; }
       // degraus finos: desce pouco de cada vez (sem tombo de nitidez)
       var PIXEL_RATIOS = [0.70, 0.80, 0.90, 1.00, 1.10, 1.20, 1.32, 1.45, 1.60, 1.75];
-      function qualityCeilIdx() {
+      // 0.1.63: o degrau que nao aguentou a LUTA fica anotado. Antes a
+      // resolucao subia entre rounds, estourava na luta e descia de
+      // novo — cada ida e volta realoca o canvas, um engasgo por
+      // round. Agora ela so tenta de novo um degrau na proxima luta.
+      var gxRatioCap = 9;
+      function qualityCeilIdx() { return Math.min(gxRatioCap, qualityCeilBase()); }
+      function qualityCeilBase() {
         var touch = (typeof TOUCH_GL !== 'undefined' && TOUCH_GL);
-        if (typeof CFG === 'undefined' || CFG.quality === 'alta') return touch ? 6 : 7;
+        // Alta no celular forte vai ate 1,60x (antes 1,32x): so chega la
+        // subindo sozinha com o aparelho folgado; o fraco nem encosta
+        if (typeof CFG === 'undefined' || CFG.quality === 'alta') return touch ? 8 : 7;
         // celular (padrao Media): teto 1,00x — 1,10x com MSAA+efeitos
         // transparentes estourava o fill-rate e virava lag; a nitidez
         // percebida em tela de celular quase nao muda. Baixa: 0,80x.
@@ -27572,7 +27627,7 @@
       function effectivePixelRatio(w, h) {
         var r = PIXEL_RATIOS[Math.min(pixelRatioIdx, qualityCeilIdx())];
         if (SOFTWARE_GL) r = Math.min(r, 0.60); // sem GPU, HD travaria o preview
-        if (w > 0 && h > 0) r = Math.min(r, Math.sqrt((TOUCH_GL ? 1000000 : 1600000) / (w * h))); // teto de ~1 Mpx no celular: intro/luta lisas sem pixelizar feio
+        if (w > 0 && h > 0) r = Math.min(r, Math.sqrt((TOUCH_GL ? (typeof CFG !== 'undefined' && CFG.quality === 'alta' ? 1300000 : 1000000) : 1600000) / (w * h))); // teto de ~1 Mpx no celular: intro/luta lisas sem pixelizar feio
         return Math.max(0.5, r);
       }
       function applyPixelRatio() {
@@ -29120,6 +29175,7 @@
           // p/ os efeitos vermelhos/roxos aparecerem contra o
           // dourado); Lauren City segue no padrão 1.12
           renderer.toneMappingExposure = meta.exposure || 1.12;
+          gxRefreshRim();
         } else {
           // Reserva sem o meta (script do cenario nao carregou):
           // mesmos valores de CRYSTAL_DIMENSION_STAGE — fundo e
@@ -29140,6 +29196,7 @@
         if (typeof forceShadowRefresh === 'function') forceShadowRefresh(3); // sol novo: mapa refeito, sem sombra congelada do cenario/luta anterior
         if (typeof stageGroupOf === 'function') applyStageTextureLayout(stageGroupOf(hzId));
         if (typeof syncSceneMembership === 'function') syncSceneMembership();
+        gxStageSweep(hzId); // cenario que nao e o atual/escolhido/ultimo sai da memoria (0.1.63)
         var name = stageEntry ? stageEntry.name : 'Crystal Dimension';
         var sn = document.getElementById('stageName');
         if (sn) sn.innerHTML = '<span class="gem"></span>' + name;
@@ -29959,6 +30016,19 @@
       // Saturação reforçada dos lutadores (1,50x) — Pedro achou Reed e
       // Killios apagados. Só nos materiais dos modelos dos lutadores e
       // da espada do Reed; cenário, HUD e demais elementos não mudam.
+      // CONTORNO DE LUZ (0.1.63, so qualidade Alta): a luz de borda do
+      // proprio cenario desenha um fio suave na silhueta do lutador,
+      // que se destaca do fundo sem mudar cor, textura nem pose. Sao
+      // poucas contas por pixel do corpo, sem luz nova, sem passada
+      // extra e sem recompilar ao trocar. Media/Baixa: intensidade 0
+      // (imagem igual a de antes). Pra desligar: GX_RIM_STRENGTH = 0.
+      var GX_RIM_STRENGTH = 0.60;
+      var gxRimU = { value: new THREE.Color(0, 0, 0) };
+      function gxRefreshRim() {
+        if (typeof rim === 'undefined' || !rim) return;
+        var on = typeof CFG !== 'undefined' && CFG.quality === 'alta' ? GX_RIM_STRENGTH : 0;
+        gxRimU.value.copy(rim.color).multiplyScalar(on * Math.min(1.2, 0.55 + 0.45 * rim.intensity));
+      }
       function boostFighterSaturation(root, satAmt) {
         var satVal = (satAmt == null ? 1.50 : satAmt);
         if (!root) return;
@@ -29982,6 +30052,7 @@
               function colU(hex) { return { value: new THREE.Color(hex == null ? 0x000000 : hex) }; }
               function numU(v) { return { value: v || 0 }; }
               shader.uniforms.uSkinOn = numU(cfg0 ? cfg0.on : 0);
+              shader.uniforms.uGxRim = gxRimU;
               shader.uniforms.uSkinBody = numU(cfg0 ? cfg0.body : 1);
               shader.uniforms.uSkinDark = colU(cfg0 ? cfg0.dark : 0x111111);
               shader.uniforms.uSkinMid = colU(cfg0 ? cfg0.mid : 0x555555);
@@ -30007,7 +30078,13 @@
                 '#include <begin_vertex>',
                 '#include <begin_vertex>\n vSkinPos = position;'
               );
+              shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>',
+                'float gxRimF = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0);\n' +
+                'gxRimF = gxRimF * gxRimF * gxRimF * smoothstep(-0.55, 0.65, normal.y);\n' +
+                'outgoingLight += uGxRim * gxRimF * (0.35 + diffuseColor.rgb);\n' +
+                '#include <opaque_fragment>');
               shader.fragmentShader =
+                'uniform vec3 uGxRim;\n' +
                 'uniform float uSkinOn; uniform float uSkinBody; uniform float uSkinInvert; uniform float uSkinLumShift; uniform float uSkinLumScale; uniform float uSkinAccAmt;\n' +
                 'uniform vec3 uSkinDark; uniform vec3 uSkinMid; uniform vec3 uSkinLight; uniform vec3 uSkinAccent;\n' +
                 'uniform vec3 uSkinHairD; uniform vec3 uSkinHairL; uniform float uSkinHairY; uniform float uSkinHairBack;\n' +
@@ -30070,7 +30147,7 @@
                 ' }'
               );
             };
-            mat.customProgramCacheKey = function () { return 'fighter-skin-200-sat' + satVal.toFixed(2); };
+            mat.customProgramCacheKey = function () { return 'fighter-skin-201-sat' + satVal.toFixed(2); };
             mat.needsUpdate = true;
           });
         });
@@ -30081,6 +30158,7 @@
         // padrão na abertura; Asif/Eve quando são escolhidos)
         if (!f) return Promise.resolve();
         if (f.ready) return Promise.resolve();
+        if (f._gxSleep) return gxWakeFighter(f); // ja carregado, so texturas guardadas (0.1.63)
         var url = f.name === 'Reed' ? 'assets/reed.glb' : f.name === 'Killios' ? 'assets/killios.glb'
           : f.name === 'Eve' ? 'assets/eve.glb' : f.name === 'Calypsus' ? 'assets/calypsus.glb' : f.name === 'Horus' ? 'assets/horus.glb' : f.name === 'Exel' ? 'assets/exel.glb' : f.name === 'Thanatos' ? 'assets/thanatos.glb' : f.name === 'Uriel' ? 'assets/uriel.glb' : f.name === 'Anubis' ? 'assets/anubis.glb' : f.name === 'Zeus' ? 'assets/zeus.glb' : f.name === 'Odin' ? 'assets/odin.glb?v=leve1' : f.name === 'Sun' ? 'assets/sun.glb' : f.name === 'Poseidon' ? 'assets/poseidon.glb' : f.name === 'Athena' ? 'assets/athena.glb?v=afk2' /* Athena com rig afk.ai proprio (Pedro aprovou a previa ereta, 19/12/2026), fresca no celular */ : f.name === 'Ares' ? 'assets/ares.glb' : f.name === 'Eris' ? 'assets/eris.glb' : f.name === 'Hella' ? 'assets/hella.glb?v=ereto1' /* Hella re-rigada fresca no celular */ : f.name === 'Loki' ? 'assets/loki.glb?v=ereto-mixamo1' /* Loki re-rigado no Mixamo (rig proprio, nao mais o da Hella) + textura reaplicada, fresco no celular */ : f.name === 'Fujin' ? 'assets/fujin.glb?v=fujin1' /* Fujin 20a lutadora, rig afk.ai proprio com textura limpa (so teste) */ : f.name === 'Seth' ? 'assets/seth.glb?v=seth-remodelado1' /* Seth remodelado 21o lutador, rig mixamorig proprio, atlas 4096 limpo, sem bastao (so teste) */ : f.name === 'Mowang' ? 'assets/mowang.glb?v=mowang1' /* Mowang 22a lutadora, rig afk proprio, atlas 4096 limpo, sem cauda (so teste) */ : f.name === 'ReiPorco' ? 'assets/rei-porco.glb?v=reiporco1' /* Rei Porco 23o lutador, rig afk proprio, atlas 4096 limpo, sem arma (so teste) */ : f.name === 'Hades' ? 'assets/hades.glb?v=hadesleve1' /* Hades 24o lutador, rig Mixamo proprio, atlas 4096 limpo, capacete+bidente (so teste) */ : f.name === 'Cerberus' ? 'assets/cerberus.glb?v=cerberus1' : f.name === 'Tricktur' ? 'assets/tricktur.glb?v=tricktur1' : f.name === 'Ymeris' ? 'assets/ymeris.glb?v=ymeris1' : f.name === 'Maegus' ? 'assets/maegus.glb?v=maegus1' : f.name === 'Guardiao' ? 'assets/guardiao-duat.glb?v=guardiao1' /* Guardiao do Duat 29o lutador, rig afk proprio, asas inteiras nas costas, atlas 4096 limpo (so teste) */ : f.name === 'Apollo' ? 'assets/apollo.glb?v=apollo1' /* Apollo 30o lutador, rig Mixamo proprio 65 ossos, oculos azuis fundidos na testa, atlas 4096 limpo (so teste) */ : f.name === 'Tupa' ? 'assets/tupa-base.glb?v=tupa1' /* Tupa 31a lutadora, base rig Mixamo proprio sem asas, maos livres (so teste) */ : 'assets/asif.glb';
         var isLeft = (typeof selectedFighter !== 'undefined' && selectedFighter === f) || f === reed;
@@ -30088,7 +30166,9 @@
       }
       function loadFighter(f, url, startX, facing, prio) {
         f._loadUrl = url; // progresso da previa das skins
+        gxGlbUrlOwner[url] = f.name; // dono do GLB pra memoria por dono (0.1.63)
         if (f.ready) return Promise.resolve();
+        if (f._gxSleep) return gxWakeFighter(f);
         if (f._loadPromise) return f._loadPromise;
         var promise = new Promise(function (resolve, reject) {
           // blindagem: a promessa resolve UMA vez, com timeout de
@@ -64388,7 +64468,25 @@
             f.apolloFx.orbs.forEach(function (o) { o.visible = false; });
           }
           f._apolloEntFly = false; f._apolloEntAdjust = false; f._apolloEntDone = false;
-          if (f.group && !f.group.visible) f.group.visible = true;
+          // Apollo so volta a ficar visivel se ele ja era pra estar
+          // em cena: durante o passeio do cenario (cine), na espera
+          // das entradas ou na entrada do OUTRO lutador, esconder o
+          // FX nao pode revelar o Apollo antes da entrada dele
+          // (Pedro 24/12/2026: Apollo aparecia na intro do cenario
+          // quando escolhido -- a camada dele ligava no passeio e
+          // este visible=true desfazia o setFightersVisible(false))
+          if (f.group && !f.group.visible) {
+            var apolloEmCena = (typeof poseMode !== 'undefined' && poseMode) ||
+              (typeof fightPhase !== 'undefined' &&
+                (fightPhase === 'intro' || fightPhase === 'fight' ||
+                 fightPhase === 'ko' || fightPhase === 'victory' ||
+                 (fightPhase === 'entrance' &&
+                  !(typeof entPending !== 'undefined' && entPending) &&
+                  ((typeof entCur !== 'undefined' && entCur === f) ||
+                   (typeof entGroup !== 'undefined' && entGroup &&
+                    entGroup.members.some(function (m) { return m.f === f; }))))));
+            if (apolloEmCena) f.group.visible = true;
+          }
         });
       }
       // Camada visual do Claude (assets/apollo-animacoes-efeitos.js
@@ -64485,10 +64583,14 @@
               chest: f.bones.Spine2 || f.bones.Spine1 || f.bones.Spine || null
             }
           });
+          var apolloEstavaVisivel = !!(f.group && f.group.visible);
           try { fx.warmup(renderer, camera); } catch (e1) { /* warmup e opcional */ }
           f._apolloLayer = fx;
           f._apolloAnimIdle = true;
           hideApolloFx(f); // duplicados antigos fora
+          // ligar/aquecer a camada atras da intro do cenario nao
+          // revela o Apollo: visibilidade volta ao que era antes
+          if (f.group) f.group.visible = apolloEstavaVisivel;
           if (apolloAnimInstances.indexOf(f) < 0) apolloAnimInstances.push(f);
           console.info('[Apollo animacoes teste] camada ativa (so teste, reversivel; oculos azuis na testa protegidos)');
         } catch (e) { apolloAnimFail(f, e); }
@@ -78330,6 +78432,15 @@
         // visibilidade do corpo é de quem chama (cine/seleção/
         // reset decidem): esconder efeito nunca mostra lutador
         var groupVis = all.map(function (f) { return f.group ? f.group.visible : false; });
+        // Tupa (0.1.63): a limpeza da camada dela tinha ficado ligada
+        // so na falha do Sun; as raizes verdes atravessavam pra luta
+        // seguinte, com outros lutadores. So a camada de efeito: forma,
+        // pose e visibilidade dela nao mudam aqui.
+        all.forEach(function (f) {
+          if (!f || f.name !== 'Tupa' || !f._tupaLayer) return;
+          try { f._tupaLayer.clear(); } catch (e) { /* camada opcional */ }
+          f._tupaFxId = null; f._tupaPromiseId = null;
+        });
         // pools transitórios: projétil/feixe/ultimate/faísca/
         // clarão/parry/Thanatos/estilhaço nenhum atravessa
         if (typeof projectiles !== 'undefined' && projectiles) {
@@ -78884,7 +78995,21 @@
       // rosa sem quadriculado): pré-carrega as três; se alguma falhar,
       // a tela cai para o texto estilizado de antes
       var VICTORY_ART = { Reed: 'assets/victory-reed.png', Killios: 'assets/victory-killios.png', Asif: 'assets/victory-asif.png', Eve: 'assets/victory-eve.png', Calypsus: 'assets/victory-calypsus.png', Horus: 'assets/victory-horus.png', Exel: 'assets/victory-exel.png', Thanatos: 'assets/victory-thanatos.png', Uriel: 'assets/victory-uriel.png', Anubis: 'assets/victory-anubis.png', Zeus: 'assets/victory-zeus.png', Odin: 'assets/victory-odin.png', Sun: 'assets/victory-sun.png', Poseidon: 'assets/victory-poseidon.png', Athena: 'assets/victory-athena.png', Ares: 'assets/victory-ares.png', Eris: 'assets/victory-eris.png?v=artes-exatas-1', Hella: 'assets/victory-hella.png?v=artes-exatas-1', Loki: 'assets/victory-loki.png?v=arte-exata-1', Fujin: 'assets/victory-fujin.png?v=arte-exata-1', Seth: 'assets/victory-seth.png?v=seth1', Mowang: 'assets/victory-mowang.png?v=mowang1', ReiPorco: 'assets/victory-rei-porco.png?v=zubai3', Hades: 'assets/victory-hades.png?v=hades1', Cerberus: 'assets/victory-cerberus.png?v=cerberus1', Tricktur: 'assets/victory-tricktur.png', Ymeris: 'assets/victory-ymeris.png', Maegus: 'assets/victory-maegus.png', Guardiao: 'assets/victory-guardiao.png', Apollo: 'assets/victory-apollo.png', Tupa: 'assets/victory-tupa.png' }; // Guardiao: arte aprovada "Guardiao do Duat venceu!" sem fundo, sem trocar com o nome // Tricktur/Ymeris/Maegus: artes "venceu" aprovadas sem fundo (Pedro 22/12/2026: faltavam neste mapa e a tela caia no texto) // Cerberus: logo exato "Cerberus venceu" de Pedro sem fundo branco (21/12/2026) // Seth: arte exata "Seth venceu!" de Pedro sem fundo branco (19/12/2026) // Fujin: arte exata de Pedro sem fundo branco (19/12/2026) // Loki: arte exata de Pedro sem fundo branco (19/12/2026) // Hella: arte exata de Pedro sem fundo branco (18/12/2026) // Eris: arte exata de Pedro sem fundo branco // Sun: arte oficial de Pedro sem o fundo branco
-      [VICTORY_ART.Reed, VICTORY_ART.Killios, VICTORY_ART.Asif, VICTORY_ART.Eve, VICTORY_ART.Calypsus, VICTORY_ART.Horus, VICTORY_ART.Exel, VICTORY_ART.Thanatos, VICTORY_ART.Uriel, VICTORY_ART.Anubis, VICTORY_ART.Zeus, VICTORY_ART.Odin, VICTORY_ART.Sun, VICTORY_ART.Poseidon, VICTORY_ART.Athena, VICTORY_ART.Ares, VICTORY_ART.Eris, VICTORY_ART.Hella, VICTORY_ART.Loki, VICTORY_ART.Seth, VICTORY_ART.Fujin, VICTORY_ART.Mowang, VICTORY_ART.ReiPorco, VICTORY_ART.Hades, VICTORY_ART.Cerberus, VICTORY_ART.Tricktur, VICTORY_ART.Ymeris, VICTORY_ART.Maegus, VICTORY_ART.Guardiao].forEach(function (s) { var im = new Image(); im.src = s; });
+      // 0.1.63: as 31 artes de vitoria (~12 MB) abriam todas junto da
+      // abertura; agora so as dos lutadores desta luta, no carregamento
+      var gxVictoryWarm = {};
+      function gxWarmVictoryArt() {
+        var list = fighters.slice();
+        if (typeof teamActive !== 'undefined' && teamActive) list = list.concat(teamPlayer, teamOpp);
+        var next = {};
+        list.forEach(function (f) {
+          var src = f && VICTORY_ART[f.name];
+          if (!src) return;
+          next[src] = gxVictoryWarm[src] || new Image();
+          if (!next[src].src) { next[src].decoding = 'async'; next[src].src = src; }
+        });
+        gxVictoryWarm = next;
+      }
       function setVictoryArt(w) {
         if (!VICTORY_ART[w.name]) { // arte exata ainda nao enviada (Loki): texto provisorio
           victoryImgEl.style.display = 'none';
@@ -80593,6 +80718,70 @@
         // devolve o visual de tras do menu, sem disparar download do
         // cenario anterior se ele nunca foi usado (so atras de menu)
         if (prevStage && prevStage.id !== entry.id && stageGroupReady(prevStage.id)) applyStageVisuals(prevStage);
+      }
+      // ---------- Aquecimento DENTRO da tela de carregamento (0.1.63) ----------
+      // Quem confirmava a luta rapido (e toda etapa da Ponte) compilava
+      // shader e subia textura no meio da intro/entrada, na frente do
+      // jogador. A tela de carregamento ja dura 8 s: o trabalho agora
+      // roda atras dela, em fatias curtas (barra e toque respiram),
+      // sem alongar a tela — se nao der tempo, a intro termina o resto
+      // como antes. Pra desligar: GX_LOAD_WARM = false.
+      var GX_LOAD_WARM = true;
+      var gxLoadWarmGen = 0, gxLoadWarmSeen = null;
+      function gxLoadWarmStart() {
+        if (!GX_LOAD_WARM || SOFTWARE_GL || poseMode) return;
+        var gen = ++gxLoadWarmGen;
+        gxLoadWarmSeen = new WeakSet();
+        var el = document.getElementById('stageLoad');
+        var alive = function () { return gen === gxLoadWarmGen && el && el.classList.contains('show') && !stageLoadClosing && !document.hidden; };
+        var jobs = null, passes = 0;
+        var collect = function () {
+          var out = [];
+          scene.children.forEach(function (child) {
+            var fresh = false;
+            var texOf = function (t) {
+              if (t && t.isTexture && !t.isRenderTargetTexture && t.image && !gxLoadWarmSeen.has(t)) {
+                gxLoadWarmSeen.add(t);
+                out.push(function () { renderer.initTexture(t); });
+              }
+            };
+            child.traverse(function (o) {
+              var mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+              mats.forEach(function (m) {
+                if (gxLoadWarmSeen.has(m)) return;
+                gxLoadWarmSeen.add(m); fresh = true;
+                for (var k in m) if (m[k] && m[k].isTexture) texOf(m[k]);
+                if (m.uniforms) for (var u in m.uniforms) texOf(m.uniforms[u] && m.uniforms[u].value);
+              });
+            });
+            if (fresh) out.unshift(function () { renderer.compile(child, camera, scene); });
+          });
+          return out;
+        };
+        var step = function () {
+          if (!alive()) return;
+          var ready = stageLoadReady && currentStage && stageGroupReady(currentStage.id) &&
+            fighters.every(function (f) { return f.ready; });
+          if (!ready) { setTimeout(step, 150); return; }
+          try {
+            if (!jobs) jobs = collect();
+            if (jobs.length) {
+              var t0 = performance.now();
+              while (jobs.length && performance.now() - t0 < 7) jobs.shift()();
+              setTimeout(step, 18);
+              return;
+            }
+            jobs = null;
+            if (++passes === 1) {
+              // uma pintura minuscula de verdade: sobe geometria e sombra
+              if (fighters.some(function (f) { return !fighterWarmed[f.name]; })) stageWarmed[currentStage.id] = false;
+              if (STAGE_LOAD_MIN_MS - stageLoadElapsed() > 900) warmStageNow(currentStage);
+            }
+            // camadas de efeito que nascem depois do modelo: mais uma volta
+            if (STAGE_LOAD_MIN_MS - stageLoadElapsed() > 900) setTimeout(step, 700);
+          } catch (e) { /* aquecer e otimizacao: a intro faz o que faltar */ }
+        };
+        setTimeout(step, 250);
       }
       var cineNameEl = document.getElementById('cineName');
       var skipIntroBtnEl = document.getElementById('skipIntroBtn');
@@ -86060,6 +86249,7 @@
       }
       function startMatch(withCine) {
         entForceProceed = false; // teto duro vale por partida: espera nova, relogio novo
+        gxRatioCap = Math.min(9, gxRatioCap + 1); // luta nova pode tentar um degrau acima (0.1.63)
         lockFightMusic(); // luta comecando: menu nunca toca por cima da animacao/luta
         // CPU vs CPU vale em TODA largada (confirmação, revanche e
         // reinício): nenhum lado do jogador, sem botões, os dois
@@ -86475,37 +86665,6 @@
         getPhase: function () { return fightPhase; },
         forceFight: function () { fightPhase = 'fight'; announceEl.classList.remove('show'); return fightPhase; },
         getRound: function () { return roundNum; },
-        getCfg: function () { return CFG; },
-        getTowerRun: function () { return towerRun; },
-        startTowerRun: function (p) {
-          towerMode = true; storyMode = false; versusMode = false;
-          teamActive = false; cpuView = false;
-          startTowerRun(p);
-        },
-        towerNextAction: towerNextAction,
-        applyControlled: applyControlled,
-        exitTowerToMenu: exitTowerToMenu,
-        setStageById: function (id) {
-          for (var i = 0; i < STAGES.length; i++) {
-            if (STAGES[i].id === id) {
-              selectedStageEntry = STAGES[i]; currentStage = STAGES[i];
-              if (typeof preloadStageEntry === 'function') preloadStageEntry(currentStage);
-              if (currentStage.music) setMusicSrc(bgmEl, currentStage.music, true);
-              try { applyStageVisuals(currentStage); } catch (e) { /* intro tenta de novo */ }
-              return currentStage.id;
-            }
-          }
-          return null;
-        },
-        getCurrentStage: function () { return currentStage && currentStage.id; },
-        getPonteReleaseLog: function () { return ponteReleaseLog; },
-        getRendererInfo: function () {
-          return renderer && renderer.info ? {
-            geometries: renderer.info.memory.geometries,
-            textures: renderer.info.memory.textures,
-            programs: renderer.info.programs ? renderer.info.programs.length : null
-          } : null;
-        },
         getTimer: function () { return roundTimer; },
         getWins: function () { return roundsWon; },
         getAI: function () {
@@ -89789,6 +89948,7 @@
               // proibicao de realocar nessas fases mantinha a intro
               // lagada do comeco ao fim em todos os cenarios (Pedro)
               var drop = avgMs > 24 ? 3 : avgMs > 19 ? 2 : 1;
+              if (fightPhase === 'fight') gxRatioCap = Math.max(0, pixelRatioIdx - 1); // este degrau nao volta nesta luta (0.1.63)
               pixelRatioIdx = Math.max(0, pixelRatioIdx - drop);
               applyPixelRatio();
               adaptLock = 3; goodStreak = 0;
@@ -93731,9 +93891,22 @@
     // pequenos e com prioridade baixa, pra nenhuma tela abrir
     // vazia quando ele navegar.
     (function () {
-      function warmImgs() {
+      // 0.1.63: as fotos da Galeria (~30 MB) so entram quando a
+      // Galeria abre, a partir da carta visivel — antes desciam
+      // todas pra memoria mesmo sem ninguem abrir a tela.
+      var gal = document.getElementById('charsScreen');
+      if (gal && window.MutationObserver) {
+        var galObs = new MutationObserver(function () {
+          if (!gal.classList.contains('show')) return;
+          galObs.disconnect();
+          setTimeout(function () { warmImgs(gal, 160); }, 250);
+        });
+        galObs.observe(gal, { attributes: true, attributeFilter: ['class'] });
+      } else gal = null;
+      function warmImgs(root, gap) {
         var imgs = Array.prototype.slice.call(
-          document.querySelectorAll('img[loading="lazy"]'));
+          (root || document).querySelectorAll('img[loading="lazy"]'));
+        if (!root && gal) imgs = imgs.filter(function (im) { return !gal.contains(im); });
         var i = 0;
         function step() {
           if (document.hidden) { setTimeout(step, 1500); return; }
@@ -93742,12 +93915,12 @@
             var im = imgs[i++];
             if (!im.complete) { im.loading = 'eager'; n++; }
           }
-          if (i < imgs.length) setTimeout(step, 450);
+          if (i < imgs.length) setTimeout(step, gap || 450);
         }
         step();
       }
-      if (document.readyState === 'complete') setTimeout(warmImgs, 3000);
-      else window.addEventListener('load', function () { setTimeout(warmImgs, 3000); });
+      if (document.readyState === 'complete') setTimeout(function () { warmImgs(); }, 3000);
+      else window.addEventListener('load', function () { setTimeout(function () { warmImgs(); }, 3000); });
     })();
     </script>
     <script>

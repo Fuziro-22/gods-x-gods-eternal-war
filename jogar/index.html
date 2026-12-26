@@ -2345,6 +2345,19 @@
       }
       /* previa ao vivo: caixa translucida na largura inteira da
          coluna, a arte respira atras (sem o painel azul fechado) */
+
+      /* CONTROLE (gamepad) nas configuracoes (Carteirinha 26/12/2026):
+         botoes diagramados, brilho so ao clicar/focar, paisagem, sem lag */
+      #cfgScreen .padmap-name { font-size: 12px; opacity: .85; margin: 2px 0 6px; }
+      #cfgScreen .padmap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+      #cfgScreen .padmap-row { display: flex; justify-content: space-between; align-items: center; gap: 6px;
+        background: rgba(10,16,34,.55); border: 1px solid rgba(140,180,255,.35); border-radius: 8px;
+        color: #eaf2ff; padding: 5px 8px; font-size: 12px; cursor: pointer; text-align: left; }
+      #cfgScreen .padmap-row b { color: #ffd34d; font-size: 12px; white-space: nowrap; }
+      #cfgScreen .padmap-row:active, #cfgScreen .padmap-row:focus-visible, #cfgScreen .padmap-row.pad-focus {
+        border-color: #ffd34d; box-shadow: 0 0 12px rgba(255,211,77,.75); outline: none; }
+      #cfgScreen .padmap-row.capturing { border-color: #ff5a3c; box-shadow: 0 0 14px rgba(255,90,60,.85); }
+      #cfgScreen .padmap-hint { font-size: 11px; opacity: .8; margin-top: 6px; line-height: 1.45; }
       #cfgScreen .cfg-preview {
         margin-top: calc(var(--cfg-gap) * 1.6); padding: 10px 12px 12px;
         border-radius: 6px;
@@ -6050,6 +6063,9 @@
         transition: opacity 0.55s ease;
       }
       .story-slide-img.on { opacity: 1; }
+      .story-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; background: #000; }
+      .story-video.on { display: block; }
+      #storySlides.video-mode .story-caption, #storySlides.video-mode .story-slide-shade { display: none; }
       .story-slide-img.zoom { animation: storyZoom 9s ease-out forwards; }
       @keyframes storyZoom { from { transform: scale(1.02); } to { transform: scale(1.10); } }
       .story-slide-shade {
@@ -9613,6 +9629,24 @@
       .tn-view.on { display:flex; }
       @media (max-height:430px) { .tn-ui { top:56px; } .tn-btn { min-height:36px; } .tn-title { font-size:clamp(17px,4.6vh,28px); } }
       html.gkb-open #tourneyScreen .tn-ui { bottom:calc(max(10px, env(safe-area-inset-bottom,0px)) + var(--gkb-h,0px)); }
+      /* parallax em camadas do torneio (Pedro, 26/12/2026): mesmo
+         motor das outras telas — ambient desfocado lento, arte do
+         Uriel em outra velocidade, recorte do Uriel (centro/direita,
+         dissolvendo antes da coluna da esquerda) andando mais, veu
+         e particulas sagradas azuis/douradas na frente mais rapidas;
+         coluna, botoes e VOLTAR firmes. Impulso de entrada/saida
+         pelo PX_ORDER, como nas outras abas. */
+      #tourneyScreen.px-warm { visibility:visible; opacity:0; }
+      .px-char-tourney { object-fit:cover; object-position:62% 38%;
+        -webkit-mask-image:linear-gradient(90deg, transparent 0%, transparent 34%, #000 58%, #000 100%);
+        mask-image:linear-gradient(90deg, transparent 0%, transparent 34%, #000 58%, #000 100%); }
+      .px-particles.px-sacred {
+        background-image:
+          radial-gradient(circle, rgba(160,225,255,0.95) 1.1px, transparent 1.8px),
+          radial-gradient(circle, rgba(80,180,255,0.9) 1px, transparent 1.7px),
+          radial-gradient(circle, rgba(255,220,150,0.9) 1.4px, transparent 2.2px),
+          radial-gradient(circle, rgba(200,240,255,0.8) 0.8px, transparent 1.4px);
+      }
     </style>
     <!-- VERSAO PC: so camada de PC (escala, mouse, dicas de tecla) -->
     <style id="gxpc-css">
@@ -10522,6 +10556,13 @@
                   <button class="cfg-opt on" type="button" data-v="toque">Toque</button>
                   <button class="cfg-opt" type="button" data-v="teclado">Teclado / controle</button>
                 </div></div>
+                <div class="cfg-sec">CONTROLE (GAMEPAD)</div>
+                <div class="padmap-name" id="padMapName">Nenhum controle conectado</div>
+                <div class="padmap-grid" id="padMapGrid"></div>
+                <div class="cfg-row" style="margin-top:6px"><div class="cfg-opts">
+                  <button class="cfg-opt" type="button" id="padMapReset">Voltar ao padrão</button>
+                </div></div>
+                <div class="padmap-hint">Toque numa ação e aperte o botão do controle. Segure o gatilho esquerdo ou direito junto pra combinação (ex.: LT/L2 + X/□). Mover, pular e agachar: direcional ou analógico esquerdo. A configuração fica salva neste aparelho.</div>
               </div>
               <div>
                 <div class="cfg-sec">PERSONALIZAR HUD</div>
@@ -10991,6 +11032,7 @@
             <div class="story-sub">Reviva a saga de Gods X Gods, capítulo por capítulo.</div>
             <nav class="story-chapters" id="storyChapters" aria-label="Capítulos do Modo História">
               <button class="story-chapter" id="storyCap1" type="button"><span class="story-gem l" aria-hidden="true"></span><span>CAPÍTULO 1</span><span class="story-ch-sub">Reed encontra Eve, a reencarnação de Nêmesis — e a fúria Ymeris vem buscá-la.</span><span class="story-gem r" aria-hidden="true"></span></button>
+              <button class="story-chapter" id="storyCap2" type="button"><span class="story-gem l" aria-hidden="true"></span><span>CAPÍTULO 2</span><span class="story-ch-sub">Hórus manda Maegus caçar os caçadores — e Asif espera por ele em Lauren City.</span><span class="story-gem r" aria-hidden="true"></span></button>
             </nav>
           </div>
           <button class="back-btn" id="storyBack" type="button" aria-label="Voltar ao menu principal"><span class="back-gem" aria-hidden="true"></span>&#8249; VOLTAR</button>
@@ -11002,6 +11044,7 @@
         <div id="storySlides" inert role="dialog" aria-label="Capítulo do Modo História">
           <img class="story-slide-img" id="storySlideImgA" alt="" aria-hidden="true">
           <img class="story-slide-img" id="storySlideImgB" alt="" aria-hidden="true">
+          <video class="story-video" id="storyVideo" playsinline preload="metadata"></video>
           <div class="story-slide-shade" aria-hidden="true"></div>
           <div class="story-progress" id="storyProgress" aria-hidden="true"></div>
           <div class="story-caption" id="storyCaption" role="status" aria-live="polite"></div>
@@ -11014,7 +11057,7 @@
              arte do Reed enquanto não houver capítulo 2. -->
         <div id="storyEnd" inert role="dialog" aria-label="Fim do capítulo">
           <div class="story-end-ui">
-            <div class="story-end-title">CAPÍTULO 1 CONCLUÍDO</div>
+            <div class="story-end-title" id="storyEndTitle">CAPÍTULO 1 CONCLUÍDO</div>
             <button class="story-end-btn" id="storyEndBack" type="button"><span class="story-gem l" aria-hidden="true"></span><span>Voltar para menu</span><span class="story-gem r" aria-hidden="true"></span></button>
             <button class="story-end-btn" id="storyEndContinue" type="button"><span class="story-gem l" aria-hidden="true"></span><span>Continuar</span><span class="story-gem r" aria-hidden="true"></span></button>
           </div>
@@ -11243,7 +11286,7 @@
               <p class="char-story">Para Anúbis, morte não é tristeza, é trabalho. E ele faz o dele se divertindo.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.050 HP · 1,80 m · azul forte neon · juiz do Duat</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> Duat Arrow · Infinite Mirror · Final Rift<br><b>Ultimate:</b> Eternal Howl<br><b>Segundo ultimate:</b> Gate of the Eternal<br><b>Agarrão:</b> portal do Duat embaixo, almas seguram o oponente e ele chuta pra longe</p>
-              <div class="char-moves"><h4>ESPECIAIS <span class="mv-cost">(1 barra)</span></h4><ul><li><b>Duat Arrow</b> — feixe poderoso azul forte neon direto no oponente.</li><li><b>Infinite Mirror</b> — dois espelhos de energia azul com runas refletem de volta 50% do dano que o inimigo já causou na partida (defender reduz a 10%).</li><li><b>Final Rift</b> — meia-lua azul forte neon deformada com aura de chamas, lançada no oponente.</li></ul><h4>ULTIMATES <span class="mv-cost">(2 barras · segundo 3 barras)</span></h4><ul><li><b>Eternal Howl</b> — grito de besta que solta uma onda colossal azul forte neon por metade da arena.</li><li><b>Gate of the Eternal</b> — grande portão etéreo azul com runas douradas abre atrás do oponente; linhas de energia dourada agarram, puxam pra dentro e explodem.</li></ul></div>
+              <div class="char-moves"><h4>ESPECIAIS <span class="mv-cost">(1 barra)</span></h4><ul><li><b>Duat Arrow</b> — feixe poderoso azul forte neon direto no oponente.</li><li><b>Infinite Mirror</b> — dois espelhos de energia azul com runas refletem de volta 25% do dano que o inimigo já causou na partida (defender reduz a 5%).</li><li><b>Final Rift</b> — meia-lua azul forte neon deformada com aura de chamas, lançada no oponente.</li></ul><h4>ULTIMATES <span class="mv-cost">(2 barras · segundo 3 barras)</span></h4><ul><li><b>Eternal Howl</b> — grito de besta que solta uma onda colossal azul forte neon por metade da arena.</li><li><b>Gate of the Eternal</b> — grande portão etéreo azul com runas douradas abre atrás do oponente; linhas de energia dourada agarram, puxam pra dentro e explodem.</li></ul></div>
               <div class="char-story-label">HISTÓRIA <span class="char-story-caps">· CAPS. 1–45</span></div>
               <p class="char-lore">Anúbis é o juiz do Duat, do panteão egípcio, divertido e debochado até diante da morte, porque para ele morte não é tristeza, é trabalho, e ele faz o dele se divertindo. Entre os deuses opostos, é conhecido como aquele com o maior controle de mana, e o credo dele é simples: um deus da morte ajuda as almas a passar para a próxima fase na hora certa, não destrói sem sentido. Na invasão, defendeu Tóquio contra Thanatos e Hella, mesmo sabendo que enfrentar tudo sozinho podia custar a vida dele. O peso de Anúbis é julgar os mortos sem perder o sorriso.</p>
             </article>
@@ -11252,7 +11295,7 @@
               <p class="char-story">Superior a todos em tudo, Zeus não quer vencer uma guerra. Quer apagar o universo e começar de novo, limpo.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.150 HP · 1,90 m · azul royal com dourado · triplo da velocidade dos outros lutadores (sobe pra 3,4× abaixo de 30% de HP, passiva King's Limiter)</p>
               <p class="char-ficha char-ficha-extra"><b>Especiais:</b> King's Discharge · King's Wrath · King's Immortality<br><b>Ultimate:</b> Julgamento Celeste<br><b>Segundo ultimate:</b> Killer of Titans<br><b>Agarrão:</b> teleporta pra trás do oponente de qualquer distância (70% de conectar de perto, 40% de longe), segura pelo rosto, levanta, explode raios azuis e teleporta de volta pra onde estava</p>
-              <div class="char-moves"><h4>ESPECIAIS <span class="mv-cost">(1 barra)</span></h4><ul><li><b>King's Discharge</b> — onda de raios azul royal e dourado para a frente que repele e joga o oponente longe.</li><li><b>King's Wrath</b> — onda elétrica no chão que se espalha pela arena inteira — defender evita e pular alto escapa.</li><li><b>King's Immortality</b> — raios pelo corpo regeneram os elétrons dele e curam 200 de HP por uso.</li></ul><h4>ULTIMATES <span class="mv-cost">(2 barras · segundo 3 barras)</span></h4><ul><li><b>Julgamento Celeste</b> — coluna colossal de raios azuis cai sobre a área do oponente.</li><li><b>Killer of Titans</b> — corpo envolto em raios azuis e runas brilhando no braço: onda colossal de raios que arremessa o oponente.</li></ul></div>
+              <div class="char-moves"><h4>ESPECIAIS <span class="mv-cost">(1 barra)</span></h4><ul><li><b>King's Discharge</b> — onda de raios azul royal e dourado para a frente que repele e joga o oponente longe.</li><li><b>King's Wrath</b> — onda elétrica no chão que se espalha pela arena inteira — defender evita e pular alto escapa.</li><li><b>King's Immortality</b> — raios pelo corpo regeneram os elétrons dele e curam 120 de HP por uso.</li></ul><h4>ULTIMATES <span class="mv-cost">(2 barras · segundo 3 barras)</span></h4><ul><li><b>Julgamento Celeste</b> — coluna colossal de raios azuis cai sobre a área do oponente.</li><li><b>Killer of Titans</b> — corpo envolto em raios azuis e runas brilhando no braço: onda colossal de raios que arremessa o oponente.</li></ul></div>
               <div class="char-story-label">HISTÓRIA <span class="char-story-caps">· CAPS. 1–45</span></div>
               <p class="char-lore">Zeus é o rei dos céus, do panteão grego, superior a todos em tudo e o grande vilão da guerra de 5.000 anos. Há milênios ele decidiu que os mortais são uma raça impura e decretou a eutanásia divina: exterminar a humanidade e criar uma raça perfeita no lugar. Para isso, ele caça a Orb de Urano escondida na alma de Nêmesis, e trata os próprios aliados como peças descartáveis, usando todos como armas. Zeus não quer vencer uma guerra: quer apagar o universo e começar de novo, limpo, do jeito dele.</p>
             </article>
@@ -11902,7 +11945,7 @@
     <script src="assets/exel-animacoes-efeitos.js?v=exel-anim1"></script>
     <script src="assets/thanatos-animacoes-efeitos.js?v=thanatos-anim1"></script>
     <script src="assets/uriel-animacoes-efeitos.js?v=uriel-anim1"></script>
-    <script src="assets/anubis-animacoes-efeitos.js?v=anubis-anim1"></script>
+    <script src="assets/anubis-animacoes-efeitos.js?v=anubis-anim2-mirror25"></script>
     <script src="assets/zeus-animacoes-efeitos.js?v=zeus-anim2-rastros"></script>
     <script src="assets/odin-animacoes-efeitos.js?v=odin-anim1"></script>
     <script src="assets/sun-animacoes-efeitos.js?v=sun-anim1"></script>
@@ -16886,6 +16929,16 @@
         { img: 'assets/historia-cap1-p2-slide-02.webp', voz: 'assets/historia-cap1-p2-voz-03.mp3', nome: 'REED', cor: '#ff3c3c', texto: 'Dorme bem, Nêmesis. Você vem comigo.', extra: 1.2 },
         { img: 'assets/historia-cap1-p2-slide-02.webp', voz: '', nome: '', cor: '', texto: '', extra: 3.2 }
       ];
+      // Capítulos do Modo História (Pedro, 26/12/2026): cap. 1
+      // em slides como aprovado; cap. 2 nos vídeos aprovados por
+      // ele (parte 1 → luta Asif x Maegus em Lauren City normal
+      // → vídeo final com a queima do Maegus), falas EN com as
+      // vozes aprovadas e legendas PT já no vídeo.
+      var STORY_CHAPTERS = {
+        1: { player: 'Reed', opp: 'Ymeris', stage: 'night-lauren-city', stageName: 'Night Lauren City', doneKey: 'gx-story-cap1-done', endTitle: 'CAPÍTULO 1 CONCLUÍDO', winText: 'MODO HISTÓRIA · Capítulo 1 — a fúria Ymeris caiu.', loseText: 'MODO HISTÓRIA · Capítulo 1 — Eve ainda precisa de você.' },
+        2: { player: 'Asif', opp: 'Maegus', stage: 'lauren-city', stageName: 'Lauren City', doneKey: 'gx-story-cap2-done', endTitle: 'CAPÍTULO 2 CONCLUÍDO', winText: 'MODO HISTÓRIA · Capítulo 2 — Maegus fugiu pra prestar contas ao Hórus.', loseText: 'MODO HISTÓRIA · Capítulo 2 — a fúria ainda tá solta em Lauren City.', video1: 'assets/historia-cap2-parte1.mp4?v=cap2-1', video2: 'assets/historia-cap2-final.mp4?v=cap2-1' }
+      };
+      function storyChapter() { return STORY_CHAPTERS[(storyRun && storyRun.chapter) || 1] || STORY_CHAPTERS[1]; }
       function fitStoryFrame(force) {
         var scr = document.getElementById('storyScreen');
         var ui = document.getElementById('storyUi');
@@ -16928,14 +16981,21 @@
         ui.style.setProperty('--story-btn-fs', clamp(Math.min(btnH * 0.36, width * 0.052), 13, 23).toFixed(1) + 'px');
       }
       function refreshStoryChapters() {
-        var done = false;
-        try { done = localStorage.getItem('gx-story-cap1-done') === '1'; } catch (e) { /* sem storage: sem marca */ }
+        var done1 = false, done2 = false;
+        try { done1 = localStorage.getItem('gx-story-cap1-done') === '1'; done2 = localStorage.getItem('gx-story-cap2-done') === '1'; } catch (e) { /* sem storage: sem marca */ }
         var btn = document.getElementById('storyCap1');
         if (btn) {
           var sub = btn.querySelector('.story-ch-sub');
-          if (sub) sub.textContent = done
+          if (sub) sub.textContent = done1
             ? 'Capítulo concluído ✓ — Reed protegeu Eve da fúria Ymeris. Toca pra reviver.'
             : 'Reed encontra Eve, a reencarnação de Nêmesis — e a fúria Ymeris vem buscá-la.';
+        }
+        var btn2 = document.getElementById('storyCap2');
+        if (btn2) {
+          var sub2 = btn2.querySelector('.story-ch-sub');
+          if (sub2) sub2.textContent = done2
+            ? 'Capítulo concluído ✓ — Asif enfrentou Maegus e Exel chegou ao templo de Hórus. Toca pra reviver.'
+            : 'Hórus manda Maegus caçar os caçadores — e Asif espera por ele em Lauren City.';
         }
       }
       function storySetShown(id, shown) {
@@ -17001,7 +17061,7 @@
         unlockMenuMusic();
         if (bgmEl && !bgmEl.paused) bgmEl.pause();
         tryStartMenuBgm();
-        if (typeof storyLoadWarmChapter === 'function') storyLoadWarmChapter(1); // arte da luta do capitulo decodificada antes dos slides acabarem
+        if (typeof storyLoadWarmChapter === 'function') { storyLoadWarmChapter(1); storyLoadWarmChapter(2); } // arte da luta do capitulo decodificada antes dos slides acabarem
         var btn = document.getElementById('storyCap1');
         if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
       }
@@ -17027,7 +17087,14 @@
         showMenu();
         setMenuSelection(document.getElementById('menuStory'), true);
       }
+      function storyStopVideo() {
+        var v = document.getElementById('storyVideo');
+        if (v) { try { v.pause(); } catch (e) { /* ja parado */ } v.classList.remove('on'); }
+        var box = document.getElementById('storySlides');
+        if (box) box.classList.remove('video-mode');
+      }
       function storyStopAudio() {
+        storyStopVideo();
         if (!storyRun) return;
         if (storyRun.timer) { clearTimeout(storyRun.timer); storyRun.timer = 0; }
         if (storyRun.voice) { try { storyRun.voice.pause(); } catch (e) { /* ja parado */ } storyRun.voice = null; }
@@ -17045,19 +17112,20 @@
         fightPhase = 'storyEnd';
         stopMenuBgm(); // tela final preta: sem menu nem cenário, trilha do capítulo continua
         if (bgmEl && !bgmEl.paused) bgmEl.pause();
-        startStoryChapterMusic(0.20, null);
+        var titleEl = document.getElementById('storyEndTitle');
+        if (titleEl) titleEl.textContent = storyChapter().endTitle;
+        if (storyRun && storyRun.chapter === 2) stopStoryChapterMusic(); else startStoryChapterMusic(0.20, null);
         storySetShown('storyEnd', true);
         var btn = document.getElementById('storyEndContinue');
         if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { /* foco opcional */ } }
       }
-      function storyEndAction() {
-        // Voltar para menu e Continuar: sem capítulo 2 ainda,
-        // os dois levam à tela de capítulos com a arte do Reed
-        // (Continuar passará ao próximo capítulo quando existir)
+      function storyEndAction(next) {
         if (fightPhase !== 'storyEnd') return;
         playUiClick();
-        storyRun = null;
+        var chapter = (storyRun && storyRun.chapter) || 1;
         storySetShown('storyEnd', false);
+        if (next && STORY_CHAPTERS[chapter + 1]) { storyMode = true; fightPhase = 'story'; storyStartPart(1, chapter + 1); return; }
+        storyRun = null;
         showStoryIntro();
       }
       function storySlides() { return storyRun && storyRun.part === 2 ? STORY_CAP1_P2 : STORY_CAP1_P1; }
@@ -17118,9 +17186,10 @@
         if (storyRun.idx >= storySlides().length) storyFinishPart();
         else storyShowSlide();
       }
-      function storyStartPart(part) {
+      function storyStartPart(part, chapter) {
+        var keepChapter = chapter || (storyRun && storyRun.chapter) || 1;
         storyStopAudio();
-        storyRun = { part: part, idx: 0, timer: 0, voice: null, music: null, flip: false };
+        storyRun = { part: part, chapter: keepChapter, idx: 0, timer: 0, voice: null, music: null, flip: false };
         hideStoryIntro();
         if (typeof victoryEl !== 'undefined' && victoryEl) victoryEl.classList.remove('show');
         if (typeof koOverlayEl !== 'undefined' && koOverlayEl) koOverlayEl.classList.remove('show');
@@ -17132,9 +17201,33 @@
         // do capítulo — parte 1 aos 20s da faixa, como no vídeo;
         // parte 2, voltando da luta, recomeça do trecho calmo.
         if (bgmEl && !bgmEl.paused) bgmEl.pause();
-        startStoryChapterMusic(part === 2 ? 0.20 : 0.16, part === 2 ? 0 : 20);
         storySetShown('storyEnd', false);
         storySetShown('storySlides', true);
+        var cfg = storyChapter();
+        var videoSrc = part === 2 ? cfg.video2 : cfg.video1;
+        if (videoSrc) {
+          // capítulo em vídeo aprovado (cap. 2): trilha e legendas
+          // já vão no vídeo, sem música do capítulo por cima
+          stopStoryChapterMusic(); stopMenuBgm();
+          var box = document.getElementById('storySlides');
+          var vid = document.getElementById('storyVideo');
+          if (box) box.classList.add('video-mode');
+          if (vid) {
+            vid.classList.add('on');
+            vid.muted = !soundOn;
+            if (vid.getAttribute('src') !== videoSrc) vid.src = videoSrc;
+            try { vid.currentTime = 0; } catch (e) { /* comeca do inicio ao carregar */ }
+            vid.onended = function () { if (storyRun && storyRun.part === part) storyFinishPart(); };
+            vid.ontimeupdate = function () {
+              var bar = document.getElementById('storyProgress');
+              if (bar && vid.duration) bar.style.width = (vid.currentTime / vid.duration * 100).toFixed(1) + '%';
+            };
+            var pr = vid.play();
+            if (pr && pr.catch) pr.catch(function () { /* toque na tela retoma */ });
+          }
+          return;
+        }
+        startStoryChapterMusic(part === 2 ? 0.20 : 0.16, part === 2 ? 0 : 20);
         storyShowSlide();
       }
       function storyFinishPart() {
@@ -17145,23 +17238,26 @@
         if (part === 1) {
           storyStartFight();
         } else {
-          try { localStorage.setItem('gx-story-cap1-done', '1'); } catch (e) { /* sem storage */ }
-          storyRun = { part: 'end', idx: 0, timer: 0, voice: null, music: null, flip: false };
+          try { localStorage.setItem(storyChapter().doneKey, '1'); } catch (e) { /* sem storage */ }
+          storyRun = { part: 'end', chapter: (storyRun && storyRun.chapter) || 1, idx: 0, timer: 0, voice: null, music: null, flip: false };
           storyShowEnd(); // tela preta + Voltar para menu / Continuar
         }
       }
       function storyStartFight() {
-        // luta jogável do capítulo: Reed (jogador) x Ymeris (CPU)
-        // em Night Lauren City, dificuldade normal
+        // luta jogável do capítulo fora dos slides/vídeo:
+        // cap. 1 Reed x Ymeris em Night Lauren City; cap. 2
+        // Asif (jogador) x Maegus (CPU) em Lauren City normal
+        var cfg = storyChapter();
+        var chapter = (storyRun && storyRun.chapter) || 1;
         versusMode = false; teamActive = false; cpuView = false; setCpuViewActive(false);
         towerMode = false; towerRun = null;
         currentDifficulty = 'normal';
-        var player = fighterByName('Reed');
-        var opp = fighterByName('Ymeris');
+        var player = fighterByName(cfg.player);
+        var opp = fighterByName(cfg.opp);
         var stageEntry = null;
-        for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === 'night-lauren-city') stageEntry = STAGES[i];
+        for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === cfg.stage) stageEntry = STAGES[i];
         if (!player || !opp || !stageEntry) { storyExitToChapters(); return; }
-        storyRun = { part: 'fight', idx: 0, timer: 0, voice: null, music: null, flip: false };
+        storyRun = { part: 'fight', chapter: chapter, idx: 0, timer: 0, voice: null, music: null, flip: false };
         selectedStageEntry = stageEntry;
         currentStage = stageEntry;
         if (typeof preloadStageEntry === 'function') preloadStageEntry(stageEntry);
@@ -17171,11 +17267,11 @@
         refreshInputAdaptation();
         lockFightMusic();
         tryStartBgm();
-        versusBanner('MODO HISTÓRIA · Capítulo 1 — Reed × Ymeris · Night Lauren City', true);
+        versusBanner('MODO HISTÓRIA · Capítulo ' + chapter + ' — ' + cfg.player + ' × ' + cfg.opp + ' · ' + cfg.stageName, true);
         // tela de carregamento propria da luta do capitulo (Pedro, 23/12/2026):
         // Ymeris em pose foda com as correntes, cosmos roxo, traco Bleach;
         // estrutura por capitulo/luta em STORY_LOAD_ARTS, sem gastar o rodizio comum
-        showStageLoading(typeof storyLoadArtFor === 'function' ? storyLoadArtFor(1) : null);
+        showStageLoading(typeof storyLoadArtFor === 'function' ? storyLoadArtFor(chapter) : null);
         requestAnimationFrame(function () { requestAnimationFrame(function () {
           try { if (typeof applyStageVisuals === 'function') applyStageVisuals(currentStage); } catch (e) { /* intro tenta de novo */ }
           if (typeof stageLoadMarkReady === 'function') stageLoadMarkReady();
@@ -17191,19 +17287,18 @@
       function storyOnVictory(w) {
         // tela de vitória do capítulo: venceu = CONTINUAR pros
         // slides pós-luta; perdeu = tentar de novo a luta
-        var won = w && w.name === 'Reed';
+        var cfg = storyChapter();
+        var won = w && w.name === cfg.player;
         var rematchBtn = document.getElementById('rematchBtn');
         var toSelectBtn = document.getElementById('toSelectBtn');
         if (rematchBtn) rematchBtn.textContent = won ? 'Continuar' : 'Tentar de novo';
         if (toSelectBtn) toSelectBtn.textContent = 'Capítulos';
         var scoreEl = document.getElementById('victoryScore');
-        if (scoreEl) scoreEl.textContent = won
-          ? 'MODO HISTÓRIA · Capítulo 1 — a fúria Ymeris caiu.'
-          : 'MODO HISTÓRIA · Capítulo 1 — Eve ainda precisa de você.';
+        if (scoreEl) scoreEl.textContent = won ? cfg.winText : cfg.loseText;
       }
       function storyRematchAction() {
         // botão principal da vitória dentro do capítulo
-        var won = fighters[0] && fighters[0].name === 'Reed' && (fighters[0].wins || 0) >= ROUNDS_TO_WIN;
+        var won = fighters[0] && fighters[0].name === storyChapter().player && (fighters[0].wins || 0) >= ROUNDS_TO_WIN;
         if (won) storyStartPart(2);
         else storyStartFight();
       }
@@ -17224,11 +17319,12 @@
         refreshInputAdaptation();
         showStoryIntro();
       }
-      function startStoryCap1() {
+      function startStoryCap1() { startStoryChapter(1); }
+      function startStoryChapter(chapter) {
         if (fightPhase !== 'story') return;
         playUiClick();
         storyMode = true;
-        storyStartPart(1);
+        storyStartPart(1, chapter);
       }
       function startTowerRun(player) {
         if (!player) return;
@@ -19006,7 +19102,7 @@
       var pxRaf = 0, pxLast = 0, pxImpulse = 0;
       var pxPtrX = 0, pxPtrY = 0, pxPtrTX = 0, pxPtrTY = 0;
       var pxScreen = '';
-      var PX_ORDER = { title: 0, menuScreen: 1, cfgScreen: 2, charsScreen: 2, onlineScreen: 2, chatScreen: 2, profileScreen: 2, diffScreen: 2, towerScreen: 2, versusScreen: 2, galleryIntroScreen: 2, storyScreen: 2, selectScreen: 3, oppScreen: 4, stageScreen: 5 };
+      var PX_ORDER = { title: 0, menuScreen: 1, cfgScreen: 2, charsScreen: 2, onlineScreen: 2, chatScreen: 2, profileScreen: 2, diffScreen: 2, towerScreen: 2, tourneyScreen: 2, versusScreen: 2, galleryIntroScreen: 2, storyScreen: 2, selectScreen: 3, oppScreen: 4, stageScreen: 5 };
       function pxRegister(el, screen, depth, scale, indiv, clampX, clampY, impMul) {
         if (!el) return;
         pxLayers.push({ el: el, screen: screen, depth: depth, scale: scale || 1, indiv: !!indiv, cx: clampX || 14, cy: clampY || 9, imp: impMul == null ? 1 : impMul });
@@ -19198,6 +19294,19 @@
         pxRegister(storyArtEl, 'storyScreen', 0.45, 1.03, true, 8, 5, 0.4);
         pxClone(storyArtEl, 'px-char px-char-story', 'storyScreen', 1.45, 1.045, 16, 10, 0.8, document.querySelector('#storyScreen .story-veil'));
         pxRegister(document.querySelector('#storyScreen .story-veil'), 'storyScreen', 1.0, 1, true, 16, 10, 0.9);
+        // torneio (Uriel/azul sagrado e dourado): mesmas camadas
+        // das outras telas — ambient desfocado lento, arte em
+        // outra velocidade, Uriel recortado andando mais no meio,
+        // veu e particulas sagradas na frente mais rapidas;
+        // coluna e VOLTAR firmes (Pedro, 26/12/2026)
+        pxInject('tourneyScreen', false, false, 1.1, 2.0, 30, 18);
+        var pxTourneyPt = document.querySelector('#tourneyScreen .px-particles');
+        if (pxTourneyPt) pxTourneyPt.classList.add('px-sacred');
+        pxRegister(document.querySelector('#tourneyScreen .tn-ambient'), 'tourneyScreen', 0.16, 2.16, true, 7, 5, 0.25);
+        var tourneyArtEl = document.querySelector('#tourneyScreen .tn-art');
+        pxRegister(tourneyArtEl, 'tourneyScreen', 0.45, 1.045, true, 8, 5, 0.4);
+        pxClone(tourneyArtEl, 'px-char px-char-tourney', 'tourneyScreen', 1.45, 1.045, 16, 10, 0.8, document.querySelector('#tourneyScreen .tn-veil'));
+        pxRegister(document.querySelector('#tourneyScreen .tn-veil'), 'tourneyScreen', 1.0, 1, true, 16, 10, 0.9);
         pxInject('charsScreen', true, false);
         // configuracoes (Anubis/azul forte neon): camadas
         // separadas — fundo cosmico desfocado derivando devagar,
@@ -19220,7 +19329,7 @@
       var pxScreenEls = null;
       function pxVisibleScreen() {
         if (!pxScreenEls) {
-          pxScreenEls = ['cfgScreen', 'charsScreen', 'chatScreen', 'profileScreen', 'onlineScreen', 'stageScreen', 'oppScreen', 'towerScreen', 'versusScreen', 'galleryIntroScreen', 'storyScreen', 'selectScreen', 'diffScreen']
+          pxScreenEls = ['tourneyScreen', 'cfgScreen', 'charsScreen', 'chatScreen', 'profileScreen', 'onlineScreen', 'stageScreen', 'oppScreen', 'towerScreen', 'versusScreen', 'galleryIntroScreen', 'storyScreen', 'selectScreen', 'diffScreen']
             .map(function (id) { return { id: id, el: document.getElementById(id) }; });
         }
         for (var i = 0; i < pxScreenEls.length; i++) {
@@ -19345,7 +19454,7 @@
         if (key === pxWarmedKey) return;
         pxWarmedKey = key;
         pxWarmDone = false;
-        var ids = ['cfgScreen', 'diffScreen', 'onlineScreen', 'chatScreen', 'profileScreen', 'towerScreen', 'versusScreen', 'galleryIntroScreen', 'storyScreen'], idx = 0;
+        var ids = ['tourneyScreen', 'cfgScreen', 'diffScreen', 'onlineScreen', 'chatScreen', 'profileScreen', 'towerScreen', 'versusScreen', 'galleryIntroScreen', 'storyScreen'], idx = 0;
         function step() {
           if (idx >= ids.length) { pxWarmDone = true; return; }
           var v = pxVisibleScreen();
@@ -19389,7 +19498,7 @@
             pxStop(true); // luta/fora de tela: nada anda nem gasta GPU
           }
         });
-        ['cfgScreen', 'charsScreen', 'chatScreen', 'profileScreen', 'onlineScreen', 'stageScreen', 'oppScreen', 'towerScreen', 'versusScreen', 'galleryIntroScreen', 'storyScreen', 'selectScreen', 'diffScreen', 'menuScreen'].forEach(function (id) {
+        ['tourneyScreen', 'cfgScreen', 'charsScreen', 'chatScreen', 'profileScreen', 'onlineScreen', 'stageScreen', 'oppScreen', 'towerScreen', 'versusScreen', 'galleryIntroScreen', 'storyScreen', 'selectScreen', 'diffScreen', 'menuScreen'].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) pxObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
         });
@@ -19908,12 +20017,15 @@
         applyStoryModeLock(); // teste: normal; publico (chave false): cinza + cadeado
       document.getElementById('storyBack').addEventListener('click', backFromStoryIntro);
       document.getElementById('storyCap1').addEventListener('click', startStoryCap1);
+      document.getElementById('storyCap2').addEventListener('click', function () { startStoryChapter(2); });
       document.getElementById('storySlidesBack').addEventListener('click', function (e) { e.stopPropagation(); playUiClick(); storyExitToChapters(); });
       document.getElementById('storySlidesSkip').addEventListener('click', function (e) { e.stopPropagation(); playUiClick(); storyFinishPart(); });
-      document.getElementById('storyEndBack').addEventListener('click', storyEndAction);
-      document.getElementById('storyEndContinue').addEventListener('click', storyEndAction);
+      document.getElementById('storyEndBack').addEventListener('click', function () { storyEndAction(false); });
+      document.getElementById('storyEndContinue').addEventListener('click', function () { storyEndAction(true); });
       document.getElementById('storySlides').addEventListener('click', function (e) {
         if (e.target && e.target.closest && e.target.closest('button')) return;
+        var vid = document.getElementById('storyVideo');
+        if (vid && vid.classList.contains('on')) { if (vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else vid.pause(); return; }
         storyNextSlide(); // tocar avanca o slide
       });
       document.getElementById('menuGallery').addEventListener('click', openGalleryIntro);
@@ -25871,7 +25983,7 @@
       // Zeus/Odin, metade do cenario visivel do Poseidon, armas
       // sem sumir da mao, Modo Historia cap. 1 e tela da Ymeris
       // so no Modo Historia) so vira 0.1.62-beta no lancamento.
-      var GAME_VERSION = '0.1.68-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
+      var GAME_VERSION = '0.1.69-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
       var UPDATE_DOWNLOAD_URL = 'https://drive.usercontent.google.com/download?id=1eHNlputFkU0IbONbf2qMgX6lPCCGb-33&export=download&confirm=t'; // link DIRETO: baixa na hora, sem redirect nem pagina do Drive
       var UPDATE_TOPIC = 'godsx-ew/v2/versao-atual-7f3k9';
       var updateState = { latest: null, dismissed: false, checking: false, lastCheck: 0, shownFor: '' };
@@ -41893,7 +42005,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
       // (Pedro, 16/12/2026, no lugar do King's Judgment):
       // defender evita (só chip), pular alto escapa;
       // King's Immortality = raios pelo corpo, regeneração de
-      // elétrons, cura 200 HP por uso.
+      // elétrons, cura 120 HP por uso (nerf Pedro 26/12/2026, era 200).
       SPC.Zeus = {
         kingsDischarge: { label: "King's Discharge", type: 'kingsDischarge', dur: 0.95, a0: 0.42, a1: 0.78, spawnU: 0.46, cd: 1.0, push: 7.8, react: 0.46, power: 1.0, reach: 6.8, anchor: 'handR', trailW: 0.15,
           keys: expandKeys([[0, GUARD_Z], [0.36, { armPR: -0.85, foreR: 0.45, armPL: 0.55, foreL: 1.05, spineYaw: 0.42, hipsYaw: 0.24, spinePitch: -0.10, headPitch: -0.10, hipsY: -0.05 }], [0.60, { armPR: 1.58, foreR: 0.04, abdR: 0.10, spineYaw: -0.40, hipsYaw: -0.22, spinePitch: 0.18, thighL: 0.64, kneeL: 0.56, thighR: -0.52, kneeR: 0.32, hipsY: -0.13 }], [1, GUARD_Z]]) },
@@ -42693,6 +42805,21 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             BLEEIM_ULT[form][tier] = d;
           });
         });
+        // Nerf Pedro 26/12/2026: terceiro ultimate do Bleeim 897 -> 700
+        // nas 3 formas (era 299 do arquivo x3). Especiais intactos.
+        ['base', 'cosmic', 'desastre'].forEach(function (form) {
+          var u3 = BLEEIM_ULT[form][2];
+          if (!u3) return;
+          if (u3.hits && u3.hits.length) {
+            var tot = u3.hits.reduce(function (a, b) { return a + b; }, 0) || 1;
+            var acc = 0;
+            u3.hits = u3.hits.map(function (h, i) {
+              if (i === u3.hits.length - 1) return 700 - acc;
+              var v = Math.round(h * 700 / tot); acc += v; return v;
+            });
+          }
+          u3.dmg = 700;
+        });
       })();
       // ULT.Yellow entra logo depois da tabela ULT (definida abaixo)
       // ---------- Dano provisório (teste de ritmo, NÃO é balanceamento final) ----------
@@ -42756,7 +42883,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
       ATK.Zeus.heavy.dmg = ZEUS_DMG.heavy; // raio azul do pesado: dano de básico (86), área do Carmesim Impact
       SPC.Zeus.kingsDischarge.dmg = 158;  // onda de raios que repele e joga longe
       SPC.Zeus.kingsWrath.dmg = 158;      // onda elétrica no chão, arena inteira; defesa evita (chip de 10%)
-      SPC.Zeus.kingsImmortality.dmg = 0;  // cura 200 HP por uso (ficha, sem redução)
+      SPC.Zeus.kingsImmortality.dmg = 0;  // cura 120 HP por uso (nerf Pedro 26/12/2026)
       // Odin nerfado (Pedro, 17/12/2026): HP 1.150, dano -10%
       // sobre os valores anteriores, ultimates no padrão dos
       // outros (260; segundo ultimate 299, sem bônus de chefe).
@@ -42831,7 +42958,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
       SPC.Maegus.blueClawRush.dmg = 130; SPC.Maegus.blueWave.dmg = 130; SPC.Maegus.groundBreak.dmg = 135;
       // Guardiao do Duat: danos provisorios comparaveis aos outros (ficha nao fechou valores; ajustar com Pedro)
       SPC.Guardiao.goldenRoar.dmg = 132; SPC.Guardiao.coreGuard.dmg = 128; SPC.Guardiao.executorsGrasp.dmg = 138;
-      var ULT_DMG = { Reed: 546, Killios: 260, Asif: 260, Eve: 260, Calypsus: 260, Horus: 260, Exel: 260, Thanatos: 260, Uriel: 260, Anubis: 260, Zeus: 260, Odin: 260, Sun: 299, Poseidon: 260, Athena: 260, Ares: 260, Eris: 260, Hella: 260, Loki: 260, Fujin: 260, Seth: 260, Mowang: 260, ReiPorco: 260, Hades: 260, Cerberus: 650, Tricktur: 260, Ymeris: 260, Maegus: 260, Guardiao: 260, Apollo: 260, Tupa: 260, Yellow: 260, Sitriks: 282, Bleeim: 285 }; // Bleeim: ult1 base 285 do arquivo exato; tiers proprios em BLEEIM_ULT // Sitriks: ult1 base 282 do arquivo exato; tiers proprios em SITRIKS_ULT // Yellow: ult1 base 260 do arquivo; tiers proprios em YELLOW_ULT // Guardiao do Duat 260 padrao (provisorio); Mana Core Collapse 299 = 260 + 15% // Cerberus: Hatred Devourer = 2,5x o ultimate padrao (ficha) // Seth 260 padrao (provisorio); Beast's Revenge 299 = 260 + 15% // Fujin 260 padrao (provisorio); Storm of Susanoo 299 = 260 + 15% // Loki 260 padrao (provisorio); The Final Lie 299 = 260 + 15% // Hella 260 padrao (provisorio); Soul Devourer 299 = 260 + 15% // Eris 260 padrão (provisório); Discord Rain 299 = 260 + 15% // Ares 260 padrão (provisório); God of War: Final Sparta 299 = 260 + 15% // Athena 260 padrão (provisório); Celestial Owl Dawn 299 = 260 + 15% // Poseidon 260 padrão (provisório); Absolute Zero 299 = 260 + 15% // Zeus e Odin nerfados (Pedro, 17/12/2026): ultimates no padrão dos outros (260; segundo ultimate 299 = 260 + 15%), sem bônus de chefe; Asif = mesmo dano do Killios (ficha); Sun 15% mais poderoso (Pedro, 16/12/2026): Great Sage Fury 299, Heaven Fall 344 (299 + 15%)
+      var ULT_DMG = { Reed: 546, Killios: 260, Asif: 260, Eve: 260, Calypsus: 260, Horus: 260, Exel: 260, Thanatos: 260, Uriel: 260, Anubis: 260, Zeus: 260, Odin: 260, Sun: 299, Poseidon: 260, Athena: 260, Ares: 260, Eris: 260, Hella: 260, Loki: 260, Fujin: 260, Seth: 260, Mowang: 260, ReiPorco: 260, Hades: 260, Cerberus: 400, Tricktur: 260, Ymeris: 260, Maegus: 260, Guardiao: 260, Apollo: 260, Tupa: 260, Yellow: 260, Sitriks: 282, Bleeim: 285 }; // Bleeim: ult1 base 285 do arquivo exato; tiers proprios em BLEEIM_ULT // Sitriks: ult1 base 282 do arquivo exato; tiers proprios em SITRIKS_ULT // Yellow: ult1 base 260 do arquivo; tiers proprios em YELLOW_ULT // Guardiao do Duat 260 padrao (provisorio); Mana Core Collapse 299 = 260 + 15% // Cerberus: Hatred Devourer 400 (nerf Pedro 26/12/2026, era 650) // Seth 260 padrao (provisorio); Beast's Revenge 299 = 260 + 15% // Fujin 260 padrao (provisorio); Storm of Susanoo 299 = 260 + 15% // Loki 260 padrao (provisorio); The Final Lie 299 = 260 + 15% // Hella 260 padrao (provisorio); Soul Devourer 299 = 260 + 15% // Eris 260 padrão (provisório); Discord Rain 299 = 260 + 15% // Ares 260 padrão (provisório); God of War: Final Sparta 299 = 260 + 15% // Athena 260 padrão (provisório); Celestial Owl Dawn 299 = 260 + 15% // Poseidon 260 padrão (provisório); Absolute Zero 299 = 260 + 15% // Zeus e Odin nerfados (Pedro, 17/12/2026): ultimates no padrão dos outros (260; segundo ultimate 299 = 260 + 15%), sem bônus de chefe; Asif = mesmo dano do Killios (ficha); Sun 15% mais poderoso (Pedro, 16/12/2026): Great Sage Fury 299, Heaven Fall 344 (299 + 15%)
       var ENERGY_MAX = 300, ENERGY_PER_LEVEL = 100, SPC_COST = 100, ULT_COST = 200;
       function startSpecial(f, id) {
         var def = SPC[f.name] && SPC[f.name][id];
@@ -47181,8 +47308,8 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
       }
       // Hatred Devourer (ficha, ultimate, 2 barras): pula no
       // oponente mordendo e rasgando com as garras, explosao
-      // negra joga longe e ele termina nocauteado — 650 de dano
-      // (2,5x o ultimate padrao), provisorio na escala da ficha
+      // negra joga longe e ele termina nocauteado — 400 de dano
+      // (nerf Pedro 26/12/2026, era 650)
       function stepHatredDevourerUltimate(f, foe, dt) {
         var u = f.ult, def = u.def;
         u.t += dt;
@@ -50712,7 +50839,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
       // azul royal/dourado, sem arma, entrada 3,4 s descendo em
       // raios (voz aos 0,30 s, guarda aos 3,15 s), dash com
       // imagens residuais, agarrão teleporte, King's Discharge,
-      // King's Wrath, King's Immortality (cura 200 do index),
+      // King's Wrath, King's Immortality (cura 120 do index),
       // Julgamento Celeste e Killer of Titans. Clipes Mixamo
       // aprovados continuam mandando; corpos, áudio, vozes,
       // tremor de câmera e hitstop ficam. Sem o arquivo ou se a
@@ -55996,7 +56123,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             var stealEl = document.getElementById('cerberusLifeStealBadge');
             if (stealEl) {
               var stealNum = parseInt(String(stealEl.textContent).replace(/[^0-9]/g, ''), 10);
-              if (stealNum > 0) stealDano = stealNum / 0.15;
+              if (stealNum > 0) stealDano = stealNum / 0.10;
             }
             cerberusAnimCall(f, 'tocar', 'lifeSteal', f, foe, { dano: stealDano });
           }
@@ -81039,7 +81166,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           }
         } else if (def.type === 'kingsImmortality') {
           // King's Immortality: raios pelo corpo, regeneração de
-          // elétrons — cura exatamente 200 HP no pico (ficha)
+          // elétrons — cura exatamente 120 HP no pico (nerf Pedro 26/12/2026, era 200)
           if (Math.random() < dt * 46 && !zeusAnimOn(f)) {
             var ia = Math.random() * Math.PI * 2;
             spawnSparks(new THREE.Vector3(f.x + Math.cos(ia) * 0.40,
@@ -81049,7 +81176,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           if (!s.healed && u >= 0.58) {
             s.healed = true;
             if (f.hp > 0 && !f.koDown) {
-              var healAmt = Math.min(200, f.maxHp - f.hp);
+              var healAmt = Math.min(120, f.maxHp - f.hp);
               f.hp += healAmt;
               updateHUD();
               if (!zeusAnimOn(f)) {
@@ -81272,11 +81399,12 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         } else if (def.type === 'infiniteMirror') {
           // Infinite Mirror (regra do Pedro): dois espelhos de
           // energia azul forte neon com runas surgem ao lado dele
-          // e refletem de volta 50% do dano que o inimigo JÁ
-          // causou na partida ao Anúbis — dano real, com feixes
-          // dos dois espelhos e número visível sobre o inimigo.
-          // Defesa do oponente evita/reduz: defendendo, entra só o
-          // chip de 10% do reflexo, igual a especial comum.
+          // e refletem de volta 25% do dano que o inimigo JÁ
+          // causou na partida ao Anúbis (Pedro, 26/12/2026: era
+          // 50%) — dano real, com feixes dos dois espelhos e
+          // número visível sobre o inimigo. Defesa do oponente
+          // evita/reduz: defendendo, entra só o chip de 5% do
+          // reflexo (era 10%).
           var mirrors = ensureAnubisMirrors();
           var anubisMirrorLayer = anubisAnimOn(f); // espelhos da camada; reflexo/dano iguais
           if (u < 0.92 && !anubisMirrorLayer) {
@@ -81301,7 +81429,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           }
           if (!s.hitDone && u >= 0.68) {
             s.hitDone = true;
-            var reflect = Math.round((f.matchDamageTaken || 0) * (0.50 + Math.min(0.25, (f._passiveDealt || 0) / 2000))); // Judgment of the Dead: quanto mais dano ele causou, mais o espelho reflete (50% -> até 75%)
+            var reflect = Math.round((f.matchDamageTaken || 0) * (0.25 + Math.min(0.125, (f._passiveDealt || 0) / 4000))); // Judgment of the Dead: quanto mais dano ele causou, mais o espelho reflete (25% -> até 37,5%; Pedro 26/12/2026, metade do antigo)
             var mdx = foe.x - f.x;
             if (reflect > 0 && foe.grabT <= 0 && foe.ultHoldT <= 0 &&
                 mdx * f.facing > -0.25 && Math.abs(mdx) <= def.reach && foe.y < 1.35) {
@@ -81330,7 +81458,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
               // um com seu numero); parry desvia os dois
               var mres = null;
               for (var mh = 0; mh < 2; mh++) {
-                var mPart = multiHitDef({ dmg: reflect, push: def.push, react: def.react, power: 1.0 }, 2, mh, mh >= 1 ? 1 : 0.35);
+                var mPart = multiHitDef({ dmg: reflect, push: def.push, react: def.react, power: 1.0, pierceBlock: 0.05 }, 2, mh, mh >= 1 ? 1 : 0.35); // defendendo: chip de 5% do reflexo (Pedro 26/12/2026)
                 mres = applySpecialHit(f, foe, mPart, { contact: new THREE.Vector3(foe.x, foe.y + 1.05, 0), color: ANUBIS_C, exact: true, multi: true });
                 if (mres !== 'hit' && mres !== 'blocked') break;
               }
@@ -85252,7 +85380,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         Mowang: ["Queen's Pride", 'Com a vida cheia, o orgulho da rainha faz cada golpe dela bater 20% mais forte.'],
         ReiPorco: ['Royal Appetite', 'Machucado e sem apanhar, ele para pra comer e recupera vida aos poucos (+8 HP a cada 2 s comendo, sem passar do máximo).'],
         Hades: ["Emperor's Presence", 'A presença do imperador drena a energia de quem fica perto dele, devagar, o tempo todo.'],
-        Cerberus: ['Hatred Hunger + Energy Devourer + Life Steal', 'Hatred Hunger: quanto menos vida, mais dano ele causa. Energy Devourer: de tempos em tempos ele consome 2 barras de energia do oponente sem precisar se mexer. Life Steal: básicos e especiais curam 15% do dano causado; ultimates não curam.'],
+        Cerberus: ['Hatred Hunger + Energy Devourer + Life Steal', 'Hatred Hunger: quanto menos vida, mais dano ele causa. Energy Devourer: de tempos em tempos ele consome 2 barras de energia do oponente sem precisar se mexer. Life Steal: básicos e especiais curam 10% do dano causado; ultimates não curam.'],
         Tricktur: ['Cosmic Navigator', 'Ele lê a mana do oponente: o primeiro especial que acertar nele em cada round causa metade do dano.'],
         Ymeris: ['Fury Regeneration', 'A fúria divina se regenera extremamente devagar durante a luta, como no manhwa: só volta se a presa deixar ela respirar.'],
         Maegus: ['Fury Regeneration', 'A fúria substituta se regenera extremamente devagar durante a luta, igual a Ymeris: só volta se a presa deixar ele respirar.'],
@@ -85890,7 +86018,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         if (!parried && dmg > 0 && atk !== def) {
           atk._passiveDealt = (atk._passiveDealt || 0) + Math.min(dmg, def.maxHp);
           // LIFE STEAL do Cerberus (Pedro, 22/12/2026, so no teste):
-          // cura 15% do dano realmente causado (comboDmg = HP que o
+          // cura 10% do dano realmente causado (nerf Pedro 26/12/2026, era 15%) (comboDmg = HP que o
           // oponente perdeu, ja com chip de defesa) nos BASICOS
           // (opts.basic, tryHit) e ESPECIAIS (opts.special,
           // applySpecialHit). Ultimate, agarrão, dano passivo e
@@ -85898,7 +86026,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           // modelo e audio intactos; Hatred Hunger segue igual.
           if (atk.name === 'Cerberus' && (opts.basic || opts.special) && !opts.ult && !opts.passive &&
               comboDmg > 0 && atk.hp > 0 && atk.hp < atk.maxHp) {
-            var stealHeal = Math.min(atk.maxHp - atk.hp, comboDmg * 0.15);
+            var stealHeal = Math.min(atk.maxHp - atk.hp, comboDmg * 0.10);
             if (stealHeal > 0) {
               atk.hp += stealHeal;
               atk._cerbStealBadgeT = 1.1;
@@ -93112,7 +93240,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             if (adx > 1.35 && adx <= 2.8 && r < 0.34 * DP.spcP) { inp.spcBtn = Math.random() < 0.55 ? 'finalRift' : 'duatArrow'; return; }
             if (adx <= 1.45 && r < 0.34 * DP.spcP) { inp.spcBtn = Math.random() < 0.6 ? 'duatArrow' : 'finalRift'; return; }
           } else if (f.name === 'Zeus') {
-            // Zeus: King's Immortality quando a cura de 200 HP
+            // Zeus: King's Immortality quando a cura de 120 HP
             // compensa; King's Wrath de qualquer distância (onda
             // no chão, arena inteira); King's Discharge pra repelir
             if (f.hp <= f.maxHp - (cpuViewActive ? 185 : 260) && adx > 1.6 && r < 0.46 * DP.spcP) { inp.spcBtn = 'kingsImmortality'; return; } // CPU vs CPU: Zeus cura sem vergonha
@@ -95359,6 +95487,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         padTouchOverride = false;
         padActivate();
         refreshInputAdaptation();
+        if (typeof padMapBuildUi === 'function') padMapBuildUi();
       });
       window.addEventListener('gamepaddisconnected', function (e) {
         var at = padApiOrder.indexOf(e.gamepad.index);
@@ -95371,6 +95500,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         pad2Present = padApiOrder.length > 1 || padNativeSeen[1];
         if (!padApiSeen && !padAnyNative() && !padKeyMode) padDeactivate();
         refreshInputAdaptation();
+        if (typeof padMapBuildUi === 'function') padMapBuildUi();
       });
       // tocar na tela devolve a interface de toque normal do celular
       // (até o próximo input do controle, que retoma o combate)
@@ -95675,6 +95805,131 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         if (screen === 'victory' || screen === 'fight') return true;
         return slot === 0; // menu/galeria/config/online: J1 comanda
       }
+
+      // ===== Mapeamento do controle remapeável (Carteirinha, 26/12/2026) =====
+      // Padrão: □ leve · △ médio · ○ pesado · ✕ chute · L1 defesa · R1 dash
+      // L2+□/△/○/✕ especiais 1-4 · R2+□/△/○ ultimates 1-3 · R2+✕ agarrão
+      // (□+✕ agarrão e L2+R2+□/△/○ ultimates antigos continuam valendo)
+      // L3 troca de forma · Create pausa · Options volta.
+      // Cada ação pode ser remapeada nas Configurações e fica salva no aparelho.
+      var PAD_ACTIONS = [
+        ['light','Golpe leve'],['med','Golpe médio'],['heavy','Golpe pesado'],['kick','Chute'],
+        ['block','Defesa (segurar)'],['dash','Dash'],['grab','Agarrão'],
+        ['spc1','Especial 1'],['spc2','Especial 2'],['spc3','Especial 3'],['spc4','Especial 4'],
+        ['ult1','Ultimate 1'],['ult2','Ultimate 2'],['ult3','Ultimate 3'],
+        ['form','Troca de forma'],['pause','Pausa']
+      ];
+      var PAD_MAP_DEFAULT = {
+        light:{b:2,m:0}, med:{b:3,m:0}, heavy:{b:1,m:0}, kick:{b:0,m:0},
+        block:{b:4,m:0}, dash:{b:5,m:0}, grab:{b:0,m:7},
+        spc1:{b:2,m:6}, spc2:{b:3,m:6}, spc3:{b:1,m:6}, spc4:{b:0,m:6},
+        ult1:{b:2,m:7}, ult2:{b:3,m:7}, ult3:{b:1,m:7},
+        form:{b:10,m:0}, pause:{b:8,m:0}
+      };
+      var padMap = JSON.parse(JSON.stringify(PAD_MAP_DEFAULT));
+      try {
+        var savedPadMap = JSON.parse(localStorage.getItem('ewPadMapV1') || 'null');
+        if (savedPadMap) for (var pk in PAD_MAP_DEFAULT) {
+          var sv = savedPadMap[pk];
+          if (sv && typeof sv.b === 'number' && sv.b >= 0 && sv.b <= 15) padMap[pk] = { b: sv.b, m: (sv.m === 6 || sv.m === 7) ? sv.m : 0 };
+        }
+      } catch (e) {}
+      function padMapSave() { try { localStorage.setItem('ewPadMapV1', JSON.stringify(padMap)); } catch (e) {} }
+      // Ações disparadas neste frame (edge do botão, modificador segurado).
+      // Função pura: a prova com controle simulado testa exatamente isto.
+      function padResolveActions(map, btns, prev) {
+        var out = [];
+        for (var i = 0; i < PAD_ACTIONS.length; i++) {
+          var id = PAD_ACTIONS[i][0], bind = map[id];
+          if (!bind) continue;
+          var edge = !!btns[bind.b] && !prev[bind.b];
+          if (!edge) continue;
+          if (bind.m && !btns[bind.m]) continue;
+          if (!bind.m && (btns[6] || btns[7]) && bind.b <= 3) continue; // face com gatilho = especial/ultimate, não básico
+          out.push(id);
+        }
+        // legados que o Pedro já tinha: □+✕ agarrão, L2+R2+face ultimates
+        var sqE = !!btns[2] && !prev[2], trE = !!btns[3] && !prev[3], ciE = !!btns[1] && !prev[1], crE = !!btns[0] && !prev[0];
+        if (btns[6] && btns[7] && sqE && out.indexOf('ult1') < 0) out.push('ult1');
+        if (btns[6] && btns[7] && trE && out.indexOf('ult2') < 0) out.push('ult2');
+        if (btns[6] && btns[7] && ciE && out.indexOf('ult3') < 0) out.push('ult3');
+        if (!btns[6] && !btns[7] && ((sqE && btns[0]) || (crE && btns[2])) && out.indexOf('grab') < 0) out.push('grab');
+        // um aperto = uma ação de combate, na prioridade do toque:
+        // ultimate > especial > agarrão > forma/pausa > dash > básico > defesa
+        var prio = ['ult1','ult2','ult3','spc1','spc2','spc3','spc4','grab','form','pause','dash','light','med','heavy','kick','block'];
+        for (var pi = 0; pi < prio.length; pi++) if (out.indexOf(prio[pi]) >= 0) return [prio[pi]];
+        return out;
+      }
+      function padBtnName(slot, b, m) {
+        var L = padLabels(slot || 0);
+        var names = [L.kick, L.heavy, L.light, L.med, L.block, L.dash, L.lt, L.rt, L.create, L.start, L.assist, L.swap, '✚↑', '✚↓', '✚←', '✚→'];
+        var base = names[b] || ('Botão ' + b);
+        return m ? ((m === 6 ? L.lt : L.rt) + ' + ' + base) : base;
+      }
+      var padCapture = null; // ação esperando aperto na tela de configurações
+      function padMapBuildUi() {
+        var grid = document.getElementById('padMapGrid');
+        if (!grid) return;
+        var nameEl = document.getElementById('padMapName');
+        if (nameEl) {
+          var id0 = padApiOrder.length ? padApiIds[padApiOrder[0]] : '';
+          nameEl.textContent = (padApiOrder.length || padAnyNative() || padKeyMode)
+            ? ('Conectado: ' + (id0 ? String(id0).slice(0, 60) : padLabels(0).name))
+            : 'Nenhum controle conectado — conecte e aperte qualquer botão';
+        }
+        grid.innerHTML = '';
+        PAD_ACTIONS.forEach(function (a) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'padmap-row' + (padCapture === a[0] ? ' capturing' : '');
+          btn.innerHTML = '<span>' + a[1] + '</span><b>' +
+            (padCapture === a[0] ? 'aperte um botão…' : padBtnName(0, padMap[a[0]].b, padMap[a[0]].m)) + '</b>';
+          btn.addEventListener('click', function () { padCapture = a[0]; padMapBuildUi(); });
+          grid.appendChild(btn);
+        });
+      }
+      (function () {
+        var reset = document.getElementById('padMapReset');
+        if (reset) reset.addEventListener('click', function () {
+          padMap = JSON.parse(JSON.stringify(PAD_MAP_DEFAULT));
+          padCapture = null; padMapSave(); padMapBuildUi();
+        });
+        padMapBuildUi();
+      })();
+      // Captura do remapeamento: vale o aperto com L2/R2 segurado como
+      // combinação; gatilho sozinho captura ao soltar sem outro botão.
+      function padCaptureFrame(btns, prev) {
+        if (!padCapture) return false;
+        for (var b = 0; b <= 15; b++) {
+          if (b === 6 || b === 7) continue;
+          if (btns[b] && !prev[b]) {
+            padMap[padCapture] = { b: b, m: btns[6] ? 6 : btns[7] ? 7 : 0 };
+            padCapture = null; padMapSave(); padMapBuildUi();
+            return true;
+          }
+        }
+        for (var t = 6; t <= 7; t++) {
+          if (!btns[t] && prev[t]) { // soltou o gatilho sozinho
+            padMap[padCapture] = { b: t, m: 0 };
+            padCapture = null; padMapSave(); padMapBuildUi();
+            return true;
+          }
+        }
+        return false;
+      }
+      // Troca de forma pelo controle: clica o próximo botão de forma do
+      // lutador (mesmo caminho do toque, custo/cooldown iguais).
+      function padCycleForm(fighter) {
+        if (!fighter) return;
+        var groups = { Yellow: 'yellowForms', Sitriks: 'sitriksForms', Bleeim: 'bleeimForms', Tupa: 'tupaForms', Hades: 'hadesModes', Odin: 'odinWeapons' };
+        var el = document.getElementById(groups[fighter.name] || '');
+        if (!el) return;
+        var btns = el.querySelectorAll('button');
+        if (!btns.length) return;
+        var cur = 0;
+        for (var i = 0; i < btns.length; i++) if (btns[i].classList.contains('on')) cur = i;
+        btns[(cur + 1) % btns.length].click();
+      }
       var padSegurava = [false, false];
       function processPadFrame(states, now) {
         // states[slot] = { btns, ax, ay } ou null (sem controle)
@@ -95698,6 +95953,12 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           padActivate();
         }
         var screen = padScreenId();
+        if (padCapture && screen === 'cfg' && states[0]) {
+          padCaptureFrame(states[0].btns, padPrev[0] || []);
+          padPrev[0] = states[0].btns.slice();
+          padStickPrev[0] = { x: 0, y: 0 };
+          return;
+        }
         var inFight = screen === 'fight' && fightPhase === 'fight';
         // sem dicas de botões na tela (mobile, Pedro): menu e luta limpos.
         // Troca de tela limpa o destaque antigo pra não vazar foco.
@@ -95751,37 +96012,38 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             var inp = fighter.input;
             // VERSAO PC: controle parado nao apaga o que o teclado
             // esta segurando (controle ligado e jogando no teclado)
-            var padUso = left || right || down || padBtn(btns, 4);
+            var padBlock = !!btns[padMap.block.b] && (!padMap.block.m || !!btns[padMap.block.m]);
+            var padUso = left || right || down || padBlock;
             if (padUso || padSegurava[s]) {
               inp.left = left; inp.right = right; inp.down = down;
-              inp.block = padBtn(btns, 4); // L1 segurado defende
+              inp.block = padBlock; // defesa segurada (remapeável)
             }
             padSegurava[s] = padUso;
             var upEdge = (padEdge(btns, 12, s) || (stickY < 0 && padStickPrev[s].y >= 0));
             if (upEdge) inp.jumpQueued = true;
-            var l2 = padBtn(btns, 6), r2 = padBtn(btns, 7);
-            var sq = padBtn(btns, 2), tr = padBtn(btns, 3), ci = padBtn(btns, 1), cr = padBtn(btns, 0);
-            var sqE = padEdge(btns, 2, s), trE = padEdge(btns, 3, s), ciE = padEdge(btns, 1, s), crE = padEdge(btns, 0, s);
-            var order = (typeof SPC_ORDER !== 'undefined' && SPC_ORDER[fighter.name]) || [];
-            if (l2 && r2 && sqE) inp.ultBtn = true;                                           // L2+R2+□: primeiro ultimate (2 barras)
-            else if (l2 && r2 && trE) inp.secretBtn = true;                                   // L2+R2+△: segundo ultimate (3 barras)
-            else if (l2 && r2 && ciE) inp.fenrirBtn = true;                                   // L2+R2+○: terceiro ultimate secreto (provisório)
-            else if (l2 && !r2 && (sqE || trE || ciE)) {                                      // L2+□/△/○: especiais 1/2/3
-              var idx = sqE ? 0 : trE ? 1 : 2;
-              if (order[idx]) inp.spcBtn = order[idx];
-            } else if (!l2 && !r2 && ((sqE && cr) || (crE && sq))) inp.grabBtn = true;        // □+✕: agarrão (uma vez por aperto)
-            else if (!l2 && !r2) {
-              if (sqE) inp.atkBtn = 'light';                                                  // □ leve
-              else if (trE) inp.atkBtn = 'med';                                               // △ médio
-              else if (ciE) inp.atkBtn = 'heavy';                                             // ○ pesado
-              else if (crE) inp.atkBtn = 'kick';                                              // ✕ chute
-            }
-            if (padEdge(btns, 5, s)) inp.dashQueued = resolveDashDir(fighter);                // R1: dash (uma vez por aperto)
+            var order = (typeof spcOrderFor === 'function') ? spcOrderFor(fighter)
+              : ((typeof SPC_ORDER !== 'undefined' && SPC_ORDER[fighter.name]) || []);
+            var acts = padResolveActions(padMap, btns, padPrev[s] || []);
+            // prioridade igual ao toque: ultimate > especial > agarrão > básico
+            if (acts.indexOf('ult1') >= 0) inp.ultBtn = true;
+            else if (acts.indexOf('ult2') >= 0) inp.secretBtn = true;
+            else if (acts.indexOf('ult3') >= 0) inp.fenrirBtn = true;
+            else if (acts.indexOf('spc1') >= 0 && order[0]) inp.spcBtn = order[0];
+            else if (acts.indexOf('spc2') >= 0 && order[1]) inp.spcBtn = order[1];
+            else if (acts.indexOf('spc3') >= 0 && order[2]) inp.spcBtn = order[2];
+            else if (acts.indexOf('spc4') >= 0 && order[3]) inp.spcBtn = order[3];
+            else if (acts.indexOf('grab') >= 0) inp.grabBtn = true;
+            else if (acts.indexOf('light') >= 0) inp.atkBtn = 'light';
+            else if (acts.indexOf('med') >= 0) inp.atkBtn = 'med';
+            else if (acts.indexOf('heavy') >= 0) inp.atkBtn = 'heavy';
+            else if (acts.indexOf('kick') >= 0) inp.atkBtn = 'kick';
+            if (acts.indexOf('dash') >= 0) inp.dashQueued = resolveDashDir(fighter);
+            if (acts.indexOf('form') >= 0 && !(s === 0 && typeof teamActive !== 'undefined' && teamActive)) padCycleForm(fighter);
             if (s === 0 && typeof teamActive !== 'undefined' && teamActive) {
               if (padEdge(btns, 11, s)) teamSwapTap(null);                                   // R3: trocar de lutador (equipes)
               if (padEdge(btns, 10, s)) teamAssistTap(null);                                 // L3: assistência (equipes)
             }
-            if (padEdge(btns, 8, s) && typeof setFightPaused === 'function') setFightPaused(true); // Create/View/-: pausar
+            if (acts.indexOf('pause') >= 0 && typeof setFightPaused === 'function') setFightPaused(true);
           } else {
             padClearHeld(s);
             // navegação de menus/seleções/galeria/configurações/online:
@@ -96202,7 +96464,9 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         sources: function () { return { api: padApiSeen, native: padNativeSeen.slice(), keys: padKeyMode }; },
         slots: function () { return { present: padSlotPresent.slice(), apiOrder: padApiOrder.slice(), pad2: pad2Present }; },
         versus: function () { return { active: versusMode, phase: fightPhase, pad2: pad2Present, assignment: versusAssignment() }; },
-        labels: function () { return [padLabels(0), padLabels(1)]; }
+        labels: function () { return [padLabels(0), padLabels(1)]; },
+        map: function () { return JSON.parse(JSON.stringify(padMap)); },
+        resolve: padResolveActions
       };
 
       var _sceneSyncFrame = 0;

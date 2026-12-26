@@ -10964,6 +10964,7 @@
             <nav class="story-chapters" id="storyChapters" aria-label="Capítulos do Modo História">
               <button class="story-chapter" id="storyCap1" type="button"><span class="story-gem l" aria-hidden="true"></span><span>CAPÍTULO 1</span><span class="story-ch-sub">Reed encontra Eve, a reencarnação de Nêmesis — e a fúria Ymeris vem buscá-la.</span><span class="story-gem r" aria-hidden="true"></span></button>
               <button class="story-chapter" id="storyCap2" type="button"><span class="story-gem l" aria-hidden="true"></span><span>CAPÍTULO 2</span><span class="story-ch-sub">Hórus manda Maegus caçar os caçadores — e Asif espera por ele em Lauren City.</span><span class="story-gem r" aria-hidden="true"></span></button>
+              <button class="story-chapter" id="storyCap3" type="button"><span class="story-gem l" aria-hidden="true"></span><span>CAPÍTULO 3</span><span class="story-ch-sub">Reed, Killios e Asif encaram o Guardião do Duat em Lauren City — três contra um.</span><span class="story-gem r" aria-hidden="true"></span></button>
             </nav>
           </div>
           <button class="back-btn" id="storyBack" type="button" aria-label="Voltar ao menu principal"><span class="back-gem" aria-hidden="true"></span>&#8249; VOLTAR</button>
@@ -14002,6 +14003,14 @@
           // cenário por cima da trilha do capítulo
           stopMenuBgm();
           if (bgmEl && !bgmEl.paused) bgmEl.pause();
+          // Capítulo em vídeo (cap. 2/3): vozes, legendas e trilha
+          // já vão no arquivo — a trilha do capítulo NÃO entra por
+          // cima, nem no toque nem no watchdog. Na tela final de
+          // capítulo em vídeo também fica silêncio até voltar.
+          if (typeof storyVideoActive === 'function' && storyVideoActive()) {
+            if (typeof stopStoryChapterMusic === 'function') stopStoryChapterMusic();
+            return;
+          }
           // só a trilha estabelecida do capítulo (Pedro,
           // 22/12/2026); toque/watchdog religam ela, nunca menu/cenário
           if (soundOn && typeof startStoryChapterMusic === 'function') startStoryChapterMusic();
@@ -14087,6 +14096,9 @@
             if (tEl && tEl !== allowedLoop && !tEl.paused) tEl.pause();
           });
           if (bgmEl && bgmEl !== allowedLoop && !bgmEl.paused) bgmEl.pause(); // cenario nunca no menu
+          if (typeof storySilentMusicPhase === 'function' && storySilentMusicPhase() &&
+              typeof storyVideoActive === 'function' && storyVideoActive() &&
+              typeof stopStoryChapterMusic === 'function') stopStoryChapterMusic(); // vídeo do capítulo toca sozinho, sem trilha por cima
           if (menuBgmEl && menuBgmEl !== allowedLoop && !menuBgmEl.paused && !(typeof _menuFadeTimer !== 'undefined' && _menuFadeTimer)) menuBgmEl.pause(); // menu nunca na luta nem sobre o tema (fade curto de saida e a unica excecao)
           extraLoopAudio.forEach(function (reg) {
             var ok = soundOn && reg.allowed && reg.allowed();
@@ -15578,8 +15590,10 @@
         return f.x === targetX;
       }
       function teamBannerFight() {
-        versusBanner(teamModeLabel(cpuViewActive) + arcadeTeamSize + 'x' + arcadeTeamSize +
-          ' · ' + fighters[0].name + ' × ' + fighters[1].name +
+        var storyTeam = typeof storyMode !== 'undefined' && storyMode;
+        var sizeLabel = teamPlayer.length + 'x' + teamOpp.length;
+        versusBanner((storyTeam ? 'MODO HISTÓRIA ' : teamModeLabel(cpuViewActive)) + sizeLabel +
+          ' · ' + fighters[0].name + ' × ' + (fighters[1].name === 'Guardiao' ? 'Guardião do Duat' : fighters[1].name) +
           ' · restam ' + teamAliveCount(0) + ' × ' + teamAliveCount(1), true);
       }
       function canTeamSwap(side) {
@@ -16912,12 +16926,76 @@
       // em slides como aprovado; cap. 2 nos vídeos aprovados por
       // ele (parte 1 → luta Asif x Maegus em Lauren City normal
       // → vídeo final com a queima do Maegus), falas EN com as
-      // vozes aprovadas e legendas PT já no vídeo.
+      // vozes aprovadas e legendas PT já no vídeo. Cap. 3 junta
+      // os caps. 3+4 do manhwa: vídeos corrigidos aprovados
+      // (espada oficial do Reed, arco do Asif só energia etérea
+      // rosa choque em chamas, roupas oficiais de Uriel/Anúbis)
+      // e luta jogável 3x1 Reed/Killios/Asif, com troca e
+      // assistência, contra o Guardião do Duat chefão em
+      // Lauren City de dia. HP do chefão: 3000 (3x a ficha de
+      // 1000; o trio soma 3100) — valor a confirmar no celular.
       var STORY_CHAPTERS = {
         1: { player: 'Reed', opp: 'Ymeris', stage: 'night-lauren-city', stageName: 'Night Lauren City', doneKey: 'gx-story-cap1-done', endTitle: 'CAPÍTULO 1 CONCLUÍDO', winText: 'MODO HISTÓRIA · Capítulo 1 — a fúria Ymeris caiu.', loseText: 'MODO HISTÓRIA · Capítulo 1 — Eve ainda precisa de você.' },
-        2: { player: 'Asif', opp: 'Maegus', stage: 'lauren-city', stageName: 'Lauren City', doneKey: 'gx-story-cap2-done', endTitle: 'CAPÍTULO 2 CONCLUÍDO', winText: 'MODO HISTÓRIA · Capítulo 2 — Maegus fugiu pra prestar contas ao Hórus.', loseText: 'MODO HISTÓRIA · Capítulo 2 — a fúria ainda tá solta em Lauren City.', video1: 'assets/historia-cap2-parte1.mp4?v=cap2-1', video2: 'assets/historia-cap2-final.mp4?v=cap2-1' }
+        2: { player: 'Asif', opp: 'Maegus', stage: 'lauren-city', stageName: 'Lauren City', doneKey: 'gx-story-cap2-done', endTitle: 'CAPÍTULO 2 CONCLUÍDO', winText: 'MODO HISTÓRIA · Capítulo 2 — Maegus fugiu pra prestar contas ao Hórus.', loseText: 'MODO HISTÓRIA · Capítulo 2 — a fúria ainda tá solta em Lauren City.', video1: 'assets/historia-cap2-parte1.mp4?v=cap2-1', video2: 'assets/historia-cap2-final.mp4?v=cap2-1' },
+        3: { player: 'Reed', team: ['Reed', 'Killios', 'Asif'], opp: 'Guardiao', bossHp: 3000, stage: 'lauren-city', stageName: 'Lauren City', doneKey: 'gx-story-cap3-done', endTitle: 'CAPÍTULO 3 CONCLUÍDO', winText: 'MODO HISTÓRIA · Capítulo 3 — Reed, Killios e Asif derrubaram o Guardião do Duat.', loseText: 'MODO HISTÓRIA · Capítulo 3 — o Guardião do Duat ainda guarda Lauren City.', video1: 'assets/historia-cap3-parte1.mp4?v=cap3-1', video2: 'assets/historia-cap3-final.mp4?v=cap3-1' }
       };
       function storyChapter() { return STORY_CHAPTERS[(storyRun && storyRun.chapter) || 1] || STORY_CHAPTERS[1]; }
+      function storyVideoActive() {
+        // true enquanto um capítulo em vídeo está na parte 1, no
+        // final pós-luta ou na tela preta de fim dele: nesses
+        // momentos quem toca é só o áudio do próprio vídeo (e, no
+        // fim, silêncio até voltar) — nunca menu, cenário ou a
+        // trilha do capítulo por cima.
+        if (typeof storyRun === 'undefined' || !storyRun || typeof STORY_CHAPTERS === 'undefined') return false;
+        var cfg = STORY_CHAPTERS[storyRun.chapter] || null;
+        if (!cfg) return false;
+        if (storyRun.part === 1) return !!cfg.video1;
+        if (storyRun.part === 2 || storyRun.part === 'end') return !!cfg.video2;
+        return false;
+      }
+      function storyWon(w) {
+        // capítulo em equipe (cap. 3): venceu se o LADO do trio
+        // venceu — Killios ou Asif podem fechar a luta, não só o
+        // Reed; uma vitória da equipe basta, sem melhor de rounds.
+        var cfg = storyChapter();
+        if (cfg.team) return typeof teamWinnerSide !== 'undefined' && teamWinnerSide === 0;
+        if (w) return w.name === cfg.player;
+        return !!(typeof fighters !== 'undefined' && fighters && fighters[0] &&
+          fighters[0].name === cfg.player && (fighters[0].wins || 0) >= ROUNDS_TO_WIN);
+      }
+      function storyRestoreBoss() {
+        // HP de chefão do cap. 3 nunca vaza: fora da luta do
+        // capítulo o Guardião volta à ficha (1000) e o estado de
+        // equipe da história (banco, botões, troca/assistência)
+        // fecha inteiro — Arcade, Ponte e Versus intactos.
+        if (typeof rosterAll !== 'undefined' && rosterAll && rosterAll.length &&
+            typeof fighterByName === 'function') {
+          var boss = fighterByName('Guardiao');
+          if (boss) { boss.maxHp = 1000; boss.hp = 1000; }
+        }
+        if (typeof teamPlayer !== 'undefined' && teamPlayer && typeof teamOpp !== 'undefined' && teamOpp) {
+          teamPlayer.concat(teamOpp).forEach(function (f) {
+            if (!f) return;
+            if (f.group) f.group.visible = false; // banco fora de cena
+            if (typeof teamHideFx === 'function') teamHideFx(f);
+          });
+        }
+        if (typeof teamActive !== 'undefined') teamActive = false;
+        if (typeof teamPlayer !== 'undefined') teamPlayer = [];
+        if (typeof teamOpp !== 'undefined') teamOpp = [];
+        if (typeof teamIdx !== 'undefined') teamIdx = [0, 0];
+        if (typeof teamWinnerSide !== 'undefined') teamWinnerSide = -1;
+        if (typeof teamSwap !== 'undefined') teamSwap = null;
+        if (typeof teamAssist !== 'undefined') teamAssist = [null, null];
+        if (typeof teamAssistUsed !== 'undefined') teamAssistUsed = [false, false];
+        if (typeof teamSwapCdUntil !== 'undefined') teamSwapCdUntil = [0, 0];
+        if (typeof teamPendingSwapUntil !== 'undefined') teamPendingSwapUntil = 0;
+        if (typeof teamPendingAssistUntil !== 'undefined') teamPendingAssistUntil = 0;
+        if (typeof teamCpuWantAssist !== 'undefined') teamCpuWantAssist = [false, false];
+        if (typeof teamCpuWantSwap !== 'undefined') teamCpuWantSwap = [false, false];
+        if (typeof hideTeamButtons === 'function') hideTeamButtons();
+        if (typeof syncSceneMembership === 'function') syncSceneMembership();
+      }
       function fitStoryFrame(force) {
         var scr = document.getElementById('storyScreen');
         var ui = document.getElementById('storyUi');
@@ -16952,16 +17030,16 @@
         var backEl = document.getElementById('storyBack');
         if (backEl) backEl.style.right = Math.max(rightM, w - (left + width)).toFixed(1) + 'px';
         function clamp(v, lo, hi) { return Math.max(lo, Math.min(v, hi)); }
-        var btnH = clamp(h * 0.135, 44, 62);
-        ui.style.setProperty('--story-gap', clamp(h * 0.032, 10, 18).toFixed(1) + 'px');
+        var btnH = clamp(h * 0.115, 44, 56); // 3 capítulos na lista: placas cabem em paisagem sem esconder o cap. 3
+        ui.style.setProperty('--story-gap', clamp(h * 0.026, 8, 14).toFixed(1) + 'px');
         ui.style.setProperty('--story-btn-h', btnH.toFixed(1) + 'px');
         ui.style.setProperty('--story-title-fs', clamp(Math.min(h * 0.10, width * 0.082), 24, 46).toFixed(1) + 'px');
         ui.style.setProperty('--story-sub-fs', clamp(Math.min(h * 0.042, width * 0.04), 13, 18).toFixed(1) + 'px');
         ui.style.setProperty('--story-btn-fs', clamp(Math.min(btnH * 0.36, width * 0.052), 13, 23).toFixed(1) + 'px');
       }
       function refreshStoryChapters() {
-        var done1 = false, done2 = false;
-        try { done1 = localStorage.getItem('gx-story-cap1-done') === '1'; done2 = localStorage.getItem('gx-story-cap2-done') === '1'; } catch (e) { /* sem storage: sem marca */ }
+        var done1 = false, done2 = false, done3 = false;
+        try { done1 = localStorage.getItem('gx-story-cap1-done') === '1'; done2 = localStorage.getItem('gx-story-cap2-done') === '1'; done3 = localStorage.getItem('gx-story-cap3-done') === '1'; } catch (e) { /* sem storage: sem marca */ }
         var btn = document.getElementById('storyCap1');
         if (btn) {
           var sub = btn.querySelector('.story-ch-sub');
@@ -16975,6 +17053,13 @@
           if (sub2) sub2.textContent = done2
             ? 'Capítulo concluído ✓ — Asif enfrentou Maegus e Exel chegou ao templo de Hórus. Toca pra reviver.'
             : 'Hórus manda Maegus caçar os caçadores — e Asif espera por ele em Lauren City.';
+        }
+        var btn3 = document.getElementById('storyCap3');
+        if (btn3) {
+          var sub3 = btn3.querySelector('.story-ch-sub');
+          if (sub3) sub3.textContent = done3
+            ? 'Capítulo concluído ✓ — o trio derrubou o Guardião do Duat em Lauren City. Toca pra reviver.'
+            : 'Reed, Killios e Asif encaram o Guardião do Duat em Lauren City — três contra um.';
         }
       }
       function storySetShown(id, shown) {
@@ -17040,7 +17125,7 @@
         unlockMenuMusic();
         if (bgmEl && !bgmEl.paused) bgmEl.pause();
         tryStartMenuBgm();
-        if (typeof storyLoadWarmChapter === 'function') { storyLoadWarmChapter(1); storyLoadWarmChapter(2); } // arte da luta do capitulo decodificada antes dos slides acabarem
+        if (typeof storyLoadWarmChapter === 'function') { storyLoadWarmChapter(1); storyLoadWarmChapter(2); storyLoadWarmChapter(3); } // arte da luta do capitulo decodificada antes dos slides acabarem
         var btn = document.getElementById('storyCap1');
         if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
       }
@@ -17052,6 +17137,7 @@
         if (fightPhase !== 'menu') return;
         playUiClick();
         versusMode = false; teamActive = false; cpuView = false; setCpuViewActive(false);
+        if (typeof storyRestoreBoss === 'function') storyRestoreBoss(); // Guardião na ficha e sem banco da história vazado
         towerMode = false; towerRun = null;
         storyMode = true;
         refreshInputAdaptation();
@@ -17093,7 +17179,7 @@
         if (bgmEl && !bgmEl.paused) bgmEl.pause();
         var titleEl = document.getElementById('storyEndTitle');
         if (titleEl) titleEl.textContent = storyChapter().endTitle;
-        if (storyRun && storyRun.chapter === 2) stopStoryChapterMusic(); else startStoryChapterMusic(0.20, null);
+        if (storyChapter().video2) stopStoryChapterMusic(); else startStoryChapterMusic(0.20, null); // capítulo em vídeo: fim em silêncio, menu só ao voltar
         storySetShown('storyEnd', true);
         var btn = document.getElementById('storyEndContinue');
         if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { /* foco opcional */ } }
@@ -17167,6 +17253,7 @@
       }
       function storyStartPart(part, chapter) {
         var keepChapter = chapter || (storyRun && storyRun.chapter) || 1;
+        if (part === 2 && typeof storyRestoreBoss === 'function') storyRestoreBoss(); // venceu: HP de chefão e banco não seguem pro final
         storyStopAudio();
         storyRun = { part: part, chapter: keepChapter, idx: 0, timer: 0, voice: null, music: null, flip: false };
         hideStoryIntro();
@@ -17225,28 +17312,54 @@
       function storyStartFight() {
         // luta jogável do capítulo fora dos slides/vídeo:
         // cap. 1 Reed x Ymeris em Night Lauren City; cap. 2
-        // Asif (jogador) x Maegus (CPU) em Lauren City normal
+        // Asif (jogador) x Maegus (CPU) em Lauren City normal;
+        // cap. 3 trio Reed/Killios/Asif (começa no Reed, troca
+        // com espera de 5 s e assistência de 2 barras, iguais ao
+        // Arcade em equipe) contra o Guardião do Duat chefão,
+        // sozinho, em Lauren City de dia — câmera ampla dele já
+        // é automática. arcadeTeamSize NÃO muda: o 3x1 é só da
+        // história e não vaza pro Arcade.
         var cfg = storyChapter();
         var chapter = (storyRun && storyRun.chapter) || 1;
-        versusMode = false; teamActive = false; cpuView = false; setCpuViewActive(false);
+        versusMode = false; cpuView = false; setCpuViewActive(false);
         towerMode = false; towerRun = null;
         currentDifficulty = 'normal';
-        var player = fighterByName(cfg.player);
+        var team = cfg.team ? cfg.team.map(function (nm) { return fighterByName(nm); }).filter(function (f) { return !!f; }) : [];
+        var player = team.length ? team[0] : fighterByName(cfg.player);
         var opp = fighterByName(cfg.opp);
         var stageEntry = null;
         for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === cfg.stage) stageEntry = STAGES[i];
-        if (!player || !opp || !stageEntry) { storyExitToChapters(); return; }
+        if (!player || !opp || !stageEntry || (cfg.team && team.length !== cfg.team.length)) { storyExitToChapters(); return; }
         storyRun = { part: 'fight', chapter: chapter, idx: 0, timer: 0, voice: null, music: null, flip: false };
         selectedStageEntry = stageEntry;
         currentStage = stageEntry;
         if (typeof preloadStageEntry === 'function') preloadStageEntry(stageEntry);
         if (bgmEl && currentStage.music) setMusicSrc(bgmEl, currentStage.music, true);
         stopStoryChapterMusic(); // fora dos slides manda a música própria do cenário
+        if (team.length) {
+          teamPlayer = team.slice();
+          teamOpp = [opp];
+          teamIdx = [0, 0]; teamWinnerSide = -1;
+          teamSwap = null; teamAssist = [null, null];
+          teamAssistUsed = [false, false]; teamSwapCdUntil = [0, 0];
+          teamPendingSwapUntil = 0; teamPendingAssistUntil = 0;
+          teamCpuWantAssist = [false, false]; teamCpuWantSwap = [false, false];
+          opp.maxHp = opp.hp = cfg.bossHp || 3000; // chefão reforçado só nesta luta (restaurado ao sair/vencer)
+          teamPlayer.forEach(function (f) { f.hp = f.maxHp; f.energy = 0; });
+          teamActive = true; // antes do applyControlled: banco protegido na varredura de memória
+          if (typeof ensureFighterLoaded === 'function') {
+            teamPlayer.concat(teamOpp).forEach(function (f) { ensureFighterLoaded(f); }); // os 4 modelos a caminho já
+          }
+        } else {
+          storyRestoreBoss(); // capítulo 1x1: nenhum resto do 3x1
+        }
         applyControlled(player, opp);
         refreshInputAdaptation();
         lockFightMusic();
         tryStartBgm();
-        versusBanner('MODO HISTÓRIA · Capítulo ' + chapter + ' — ' + cfg.player + ' × ' + cfg.opp + ' · ' + cfg.stageName, true);
+        versusBanner(team.length
+          ? 'MODO HISTÓRIA · Capítulo ' + chapter + ' — ' + teamNames(teamPlayer) + ' × Guardião do Duat · ' + cfg.stageName + ' · 3x1'
+          : 'MODO HISTÓRIA · Capítulo ' + chapter + ' — ' + cfg.player + ' × ' + cfg.opp + ' · ' + cfg.stageName, true);
         // tela de carregamento propria da luta do capitulo (Pedro, 23/12/2026):
         // Ymeris em pose foda com as correntes, cosmos roxo, traco Bleach;
         // estrutura por capitulo/luta em STORY_LOAD_ARTS, sem gastar o rodizio comum
@@ -17267,7 +17380,7 @@
         // tela de vitória do capítulo: venceu = CONTINUAR pros
         // slides pós-luta; perdeu = tentar de novo a luta
         var cfg = storyChapter();
-        var won = w && w.name === cfg.player;
+        var won = storyWon(w); // cap. 3: qualquer herói do trio fechando conta
         var rematchBtn = document.getElementById('rematchBtn');
         var toSelectBtn = document.getElementById('toSelectBtn');
         if (rematchBtn) rematchBtn.textContent = won ? 'Continuar' : 'Tentar de novo';
@@ -17276,9 +17389,11 @@
         if (scoreEl) scoreEl.textContent = won ? cfg.winText : cfg.loseText;
       }
       function storyRematchAction() {
-        // botão principal da vitória dentro do capítulo
-        var won = fighters[0] && fighters[0].name === storyChapter().player && (fighters[0].wins || 0) >= ROUNDS_TO_WIN;
-        if (won) storyStartPart(2);
+        // botão principal da vitória dentro do capítulo:
+        // venceu = Continuar pro final; perdeu (no cap. 3, trio
+        // inteiro caído) = tentar de novo com equipe e chefão
+        // restaurados do zero pelo storyStartFight
+        if (storyWon(null)) storyStartPart(2);
         else storyStartFight();
       }
       function storyExitToChapters() {
@@ -17287,6 +17402,7 @@
         storyStopAudio();
         storyHideSlides();
         storySetShown('storyEnd', false);
+        storyRestoreBoss(); // sair no meio: Guardião volta a 1000 e o banco fecha
         storyRun = null;
         if (typeof silenceFightAudio === 'function') silenceFightAudio();
         if (typeof setFightPaused === 'function' && fightPaused) setFightPaused(false);
@@ -18342,6 +18458,11 @@
         tryStartMenuBgm();
       }
       function showOpponent() {
+        // TORNEIO (Pedro, 26/12/2026): escolhendo o lutador da
+        // sala, a selecao de OPONENTE nunca abre — confirmar
+        // volta pra sala do torneio (camada do torneio), por
+        // qualquer caminho que chegue aqui.
+        if (window.__tourney && window.__tourney.picking) return;
         unlockMenuMusic();
         setCpuViewActive(false);
         syncCpuPickUi();
@@ -18642,6 +18763,9 @@
       })();
 
       function beginFightFromSelect() {
+        // TORNEIO: escolhendo lutador pra sala, LUTAR confirma e
+        // volta pra sala (camada do torneio); nunca oponente aqui.
+        if (window.__tourney && window.__tourney.picking) return;
         // LUTAR da seleção de lutador -> seleção de OPONENTE
         if (fightPhase !== 'select' && selectScreenEl && selectScreenEl.classList.contains('show')) fightPhase = 'select';
         if (fightPhase !== 'select' || !selectedFighter) return;
@@ -19765,7 +19889,7 @@
         silenceFightAudio(); // menu: nenhuma frase/voz/efeito de lutador repetindo por cima (Pedro)
         if (typeof hideTeamButtons === 'function') hideTeamButtons(); // botões de equipe só na luta 2x2/3x3
         if (typeof NET !== 'undefined' && NET && NET.active && typeof netTeardown === 'function') netTeardown();
-        versusMode = false; towerMode = false; towerRun = null; storyMode = false; if (typeof storyStopAudio === 'function') storyStopAudio(); if (typeof stopStoryChapterMusic === 'function') stopStoryChapterMusic(); storyRun = null; teamActive = false; cpuView = false; setCpuViewActive(false); versusBanner(null); refreshTeamSizeUi(); refreshInputAdaptation(); // menu é a raiz: VERSUS/TORRE/CPU vs CPU só entram pelas fileiras/botões deles
+        versusMode = false; towerMode = false; towerRun = null; storyMode = false; if (typeof storyStopAudio === 'function') storyStopAudio(); if (typeof stopStoryChapterMusic === 'function') stopStoryChapterMusic(); storyRun = null; if (typeof storyRestoreBoss === 'function') storyRestoreBoss(); teamActive = false; cpuView = false; setCpuViewActive(false); versusBanner(null); refreshTeamSizeUi(); refreshInputAdaptation(); // menu é a raiz: VERSUS/TORRE/CPU vs CPU só entram pelas fileiras/botões deles
         if (typeof cancelCineWatchdog === 'function') cancelCineWatchdog(); // voltar ao menu invalida o vigia da intro
         fightPhase = 'menu';
         if (typeof refreshHadesModeUi === 'function') refreshHadesModeUi(); // modos do Hades nunca no menu (Pedro 20/12/2026)
@@ -19989,6 +20113,7 @@
       document.getElementById('storyBack').addEventListener('click', backFromStoryIntro);
       document.getElementById('storyCap1').addEventListener('click', startStoryCap1);
       document.getElementById('storyCap2').addEventListener('click', function () { startStoryChapter(2); });
+      document.getElementById('storyCap3').addEventListener('click', function () { startStoryChapter(3); });
       document.getElementById('storySlidesBack').addEventListener('click', function (e) { e.stopPropagation(); playUiClick(); storyExitToChapters(); });
       document.getElementById('storySlidesSkip').addEventListener('click', function (e) { e.stopPropagation(); playUiClick(); storyFinishPart(); });
       document.getElementById('storyEndBack').addEventListener('click', function () { storyEndAction(false); });
@@ -25951,7 +26076,7 @@
       // Zeus/Odin, metade do cenario visivel do Poseidon, armas
       // sem sumir da mao, Modo Historia cap. 1 e tela da Ymeris
       // so no Modo Historia) so vira 0.1.62-beta no lancamento.
-      var GAME_VERSION = '0.1.69-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
+      var GAME_VERSION = '0.1.70-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
       var UPDATE_DOWNLOAD_URL = 'https://drive.usercontent.google.com/download?id=1eHNlputFkU0IbONbf2qMgX6lPCCGb-33&export=download&confirm=t'; // link DIRETO: baixa na hora, sem redirect nem pagina do Drive
       var UPDATE_TOPIC = 'godsx-ew/v2/versao-atual-7f3k9';
       var updateState = { latest: null, dismissed: false, checking: false, lastCheck: 0, shownFor: '' };
@@ -91899,7 +92024,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         // variáveis moram AQUI — estavam dentro de resetPositions e
         // a entrada quebrava com erro antes de começar.
         var entTeam = (typeof teamActive !== 'undefined' && teamActive &&
-          teamPlayer.length > 1 && teamOpp.length > 1);
+          (teamPlayer.length > 1 || teamOpp.length > 1)); // 3x1 da história: trio entra junto, chefão entra na vez dele
         // So o par ativo segura a entrada: o banco carrega em
         // paralelo e aparece do lado assim que chega. Esperar os
         // 4/6 modelos fazia o toque de pular matar a entrada em
@@ -100788,7 +100913,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
 
       var T = {
         active: false, isHost: false, code: '', myId: '', name: '', char: '', ready: false,
-        limit: 6, view: 'entry', picking: false, channels: [], seen: {}, seq: 0, stateSeq: 0,
+        limit: 6, view: 'entry', picking: false, pickGuardUntil: 0, channels: [], seen: {}, seq: 0, stateSeq: 0,
         state: null, heartbeat: 0, watchdog: 0, lastStateAt: 0, joinDeadline: 0,
         currentMatchId: '', launchedMatchId: '', resultSentFor: '', returnTimer: 0, launchAt: 0, launchRetries: 0, retryMatchId: '',
         backArmUntil: 0, exitArmUntil: 0, autoTimer: 0, pendingResult: null
@@ -101598,16 +101723,41 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
       }
       // intercepta LUTAR/VOLTAR da selecao so durante a escolha do
       // torneio; fora dela, nada muda no fluxo normal.
-      ['pointerdown', 'click'].forEach(function (ev) {
+      // Bug do Pedro (26/12/2026): no celular o toque no LUTAR
+      // dispara pointerdown E touchstart; o bindInstantBtn do jogo
+      // ouve touchstart e chamava beginFightFromSelect (selecao de
+      // OPONENTE), porque a interceptacao antiga so pegava
+      // pointerdown/click. Agora pega os tres, confirma no primeiro
+      // encostar e engole o eco do mesmo toque por 900ms, pra nunca
+      // cair no fluxo de oponente/luta avulsa.
+      ['pointerdown', 'touchstart', 'click'].forEach(function (ev) {
         document.addEventListener(ev, function (e) {
-          if (!T.picking) return;
+          var guard = T.pickGuardUntil && Date.now() < T.pickGuardUntil;
+          if (!T.picking && !guard) return;
           var t = e.target;
           var fight = t && t.closest ? t.closest('#selFight') : null;
           var back = t && t.closest ? t.closest('#selectBack, #selectLogo') : null;
-          if (fight) { e.preventDefault(); e.stopPropagation(); if (ev === 'click') confirmPick(); }
-          else if (back) { e.preventDefault(); e.stopPropagation(); if (ev === 'click') cancelPick(); }
+          if (!fight && !back) return;
+          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+          if (!T.picking) return; // so eco do toque que ja confirmou
+          T.pickGuardUntil = Date.now() + 900;
+          if (fight) confirmPick(); else cancelPick();
         }, true);
       });
+      // teclado: Enter/Espaco confirma o lutador do torneio,
+      // Esc volta pra sala; nunca selecao de oponente.
+      document.addEventListener('keydown', function (e) {
+        if (!T.picking) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+          T.pickGuardUntil = Date.now() + 900;
+          confirmPick();
+        } else if (e.key === 'Escape') {
+          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+          T.pickGuardUntil = Date.now() + 900;
+          cancelPick();
+        }
+      }, true);
       // na vitoria do confronto, os botoes voltam pra tabela do
       // torneio (sem revanche nem troca de lutador).
       ['pointerdown', 'click'].forEach(function (ev) {

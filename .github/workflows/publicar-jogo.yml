@@ -14,11 +14,11 @@ jobs:
       - name: Baixar pacote PC do Drive
         run: |
           curl -L --fail -o /tmp/pc.zip "https://drive.usercontent.google.com/download?id=1yQ4cZ15Krok4TM5l9OZK7lIrQ1TY-uOM&export=download&confirm=t"
-          echo "f23c0ea6e15f4c423c117d0e9d2e9d19  /tmp/pc.zip" | md5sum -c -
+          echo "43785fa0ba2e3e4890c63c2382c5a08e  /tmp/pc.zip" | md5sum -c -
       - name: Baixar pacote mobile atualizado do Drive
         run: |
           curl -L --fail -o /tmp/mobile.zip "https://drive.usercontent.google.com/download?id=16nUuG0M5lm8M7oyoO-my_N-EX9rEfsGL&export=download&confirm=t"
-          echo "6a138ec31aec8cd84f2051572547a14d  /tmp/mobile.zip" | md5sum -c -
+          echo "34f3b3b71cb0d9e54047df9921ddb05e  /tmp/mobile.zip" | md5sum -c -
       - name: Extrair PC para jogar/ e mobile para jogar-mobile/
         run: |
           rm -rf /tmp/pc jogar jogar-mobile
@@ -36,5 +36,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add jogar jogar-mobile
-          git commit -m "Publicar Gods X Gods Eternal War 0.1.68-beta jogavel PC e mobile"
+          git commit -m "Publicar Gods X Gods Eternal War 0.1.69-beta jogavel PC e mobile"
           git push

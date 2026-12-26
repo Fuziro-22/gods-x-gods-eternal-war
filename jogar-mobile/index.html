@@ -2370,6 +2370,58 @@
       #cfgScreen .pv-portrait { width: 30px; height: 35px; }
       #cfgScreen .pv-name { height: 16px; }
       #cfgScreen .pv-timer { font-size: 21px; }
+      /* Previa em TELA CHEIA (Vanderlei, 26/12/2026): a telinha
+         pequena distorcia a posicao — arrastava num tamanho e na
+         luta os botoes ficavam fora do lugar. Em tela cheia a
+         previa ocupa a caixa inteira do jogo (fixed dentro do
+         #app girado no retrato = a mesma caixa da luta) e cada
+         elemento usa a geometria real do botao, entao a posicao
+         arrastada e exatamente a posicao no jogo. Salvamento e
+         presets intactos. */
+      #pvFullBtn {
+        float: right; border: 1px solid rgba(216,178,74,0.65); cursor: pointer;
+        background: linear-gradient(160deg, #ffd977, #e09a2e); color: #2a1a05;
+        font-weight: 800; font-size: 11px; letter-spacing: 0.08em;
+        padding: 5px 12px; border-radius: 8px; min-height: 30px;
+      }
+      #pvFullBtn:active { filter: brightness(1.25); }
+      .pv-fullbar { display: none; }
+      #cfgScreen .cfg-preview.pv-full {
+        position: fixed; inset: 0; z-index: 60; margin: 0; padding: 0;
+        border: none; border-radius: 0; background: #05060f;
+      }
+      #cfgScreen .cfg-preview.pv-full .pv-label { display: none; }
+      #cfgScreen .cfg-preview.pv-full .pv-stage {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        aspect-ratio: auto; min-height: 0; border-radius: 0;
+      }
+      #cfgScreen .cfg-preview.pv-full .pv-el { font-size: 12.5px; padding: 3px; }
+      #cfgScreen .cfg-preview.pv-full .pv-el.spc { font-size: 10.5px; }
+      #cfgScreen .cfg-preview.pv-full .pv-el.ult { font-size: 12px; }
+      #cfgScreen .cfg-preview.pv-full .pv-portrait { width: 42px; height: 49px; }
+      #cfgScreen .cfg-preview.pv-full .pv-name { height: 20px; }
+      #cfgScreen .cfg-preview.pv-full .pv-timer { font-size: 26px; }
+      #cfgScreen .cfg-preview.pv-full .pv-fullbar {
+        display: flex; align-items: center; gap: 8px;
+        position: absolute; left: 50%; transform: translateX(-50%);
+        top: calc(60px + env(safe-area-inset-top, 0px));
+        z-index: 8; padding: 6px 8px; border-radius: 12px;
+        background: rgba(4,10,28,0.72); border: 1px solid rgba(216,178,74,0.45);
+        max-width: calc(100% - 16px);
+      }
+      .pv-full-hint { color: #dfe8ff; font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #pvFullSave, #pvFullClose {
+        border: none; cursor: pointer; flex: none; min-height: 38px;
+        padding: 8px 16px; border-radius: 9px; font-weight: 800; font-size: 12.5px; letter-spacing: 0.06em;
+      }
+      #pvFullSave { background: linear-gradient(160deg, #ffd977, #e09a2e); color: #2a1a05; }
+      #pvFullClose { background: rgba(70,90,180,0.45); color: #eef2ff; }
+      #pvFullSave:active, #pvFullClose:active { filter: brightness(1.35); }
+      /* Previa cheia limpa: some o resto das Configuracoes e a
+         legenda de teclado do PC por cima dela (FECHAR volta) */
+      #app.pv-full-on #cfgScreen .cfg-frame, #app.pv-full-on #cfgScreen .cfg-head,
+      #app.pv-full-on #cfgScreen .cfg-grid, #app.pv-full-on #cfgScreen #cfgClose,
+      #app.pv-full-on #pcHint, #app.pv-full-on #pcFsBtn { display: none !important; }
       /* VOLTAR no canto seguro, mesmo design das outras abas,
          brilhando so ao clicar */
       #cfgScreen .back-btn {
@@ -2796,6 +2848,12 @@
       .bleeim-form.on[data-form="cosmic"] { border-color: #ff2211; background: rgba(64,8,2,.92); box-shadow: 0 0 16px rgba(255,60,20,.9); }
       .bleeim-form.on[data-form="desastre"] { border-color: #aa33ff; background: rgba(24,2,40,.95); box-shadow: 0 0 16px rgba(170,51,255,.9); }
       .bleeim-form:active { filter: brightness(1.5); }
+      /* Regras de forma dos Defensores (Pedro, 26/12/2026): botao
+         sem barra/espera apaga e nao aceita toque; custo no rotulo. */
+      .yellow-form:disabled, .sitriks-form:disabled, .bleeim-form:disabled {
+        opacity: 0.38; filter: grayscale(0.85); cursor: default;
+      }
+      .yellow-form:disabled:active, .sitriks-form:disabled:active, .bleeim-form:disabled:active { filter: grayscale(0.85); }
       /* Passiva Emperor's Presence: aviso transparente discreto */
       #hadesPresenceBadge { position: absolute; left: 50%; top: 12.5%; transform: translateX(-50%) translateY(-6px); display: none; align-items: center; gap: 0.55em; padding: 0.34em 0.9em; border-radius: 999px; background: rgba(40,2,2,.5); border: 1px solid rgba(255,90,60,.6); color: #ffc4a8; font-size: clamp(10px, 2.4vmin, 14px); font-weight: 800; letter-spacing: .14em; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 40; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
       #hadesPresenceBadge.show { display: flex; opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -10224,18 +10282,18 @@
         </div>
         <div id="yellowForms" role="group" aria-label="Formas do Yellow">
           <button class="yellow-form on" type="button" data-form="base" aria-label="Forma base do Yellow (amarelo trovão)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3 L10 28 L22 28 L18 45 L38 18 L25 18 Z" fill="#ffc400" stroke="#ff2a1a" stroke-width="2" stroke-linejoin="round"/></svg><span>BASE</span></button>
-          <button class="yellow-form" type="button" data-form="wolf" aria-label="Forma Wolf do Yellow (azul ciano)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 6 L17 14 L31 14 L39 6 L37 24 C37 34 31 41 24 41 C17 41 11 34 11 24 Z" fill="#0a3a4d" stroke="#00c8ff" stroke-width="2"/><circle cx="18" cy="25" r="2.6" fill="#bff1ff"/><circle cx="30" cy="25" r="2.6" fill="#bff1ff"/><path d="M19 35 L21 31 L24 35 L27 31 L29 35" stroke="#00c8ff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>WOLF</span></button>
-          <button class="yellow-form" type="button" data-form="dragon" aria-label="Forma Dragon do Yellow (vermelho inferno)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 16 C16 6 5 3 2 5 C8 11 10 18 12 25 L24 21 L36 25 C38 18 40 11 46 5 C43 3 32 6 24 16 Z" fill="#4d0d04" stroke="#ff2200" stroke-width="2"/><path d="M24 20 L19 33 L24 44 L29 33 Z" fill="#ff2200"/><circle cx="24" cy="15" r="3" fill="#ffd34d"/></svg><span>DRAGON</span></button>
+          <button class="yellow-form" type="button" data-form="wolf" aria-label="Forma Wolf do Yellow, custa 2 barras (azul ciano)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 6 L17 14 L31 14 L39 6 L37 24 C37 34 31 41 24 41 C17 41 11 34 11 24 Z" fill="#0a3a4d" stroke="#00c8ff" stroke-width="2"/><circle cx="18" cy="25" r="2.6" fill="#bff1ff"/><circle cx="30" cy="25" r="2.6" fill="#bff1ff"/><path d="M19 35 L21 31 L24 35 L27 31 L29 35" stroke="#00c8ff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>WOLF · 2◆</span></button>
+          <button class="yellow-form" type="button" data-form="dragon" aria-label="Forma Dragon do Yellow, custa 3 barras (vermelho inferno)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 16 C16 6 5 3 2 5 C8 11 10 18 12 25 L24 21 L36 25 C38 18 40 11 46 5 C43 3 32 6 24 16 Z" fill="#4d0d04" stroke="#ff2200" stroke-width="2"/><path d="M24 20 L19 33 L24 44 L29 33 Z" fill="#ff2200"/><circle cx="24" cy="15" r="3" fill="#ffd34d"/></svg><span>DRAGON · 3◆</span></button>
         </div>
         <div id="sitriksForms" role="group" aria-label="Formas do Sitriks">
           <button class="sitriks-form on" type="button" data-form="base" aria-label="Forma base do Sitriks (guitarra-machado do Oliver)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 34 C8 30 8 20 15 18 L20 14 L34 6 L38 10 L27 20 L30 26 C32 33 27 40 20 39 C17 39 15 37 14 34 Z" fill="#c40f24" stroke="#ff5a3c" stroke-width="2" stroke-linejoin="round"/><path d="M20 30 L34 12" stroke="#0a0a12" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="9" r="3" fill="#00e5ff"/></svg><span>BASE</span></button>
-          <button class="sitriks-form" type="button" data-form="beta" aria-label="Forma Beta Sincro do Sitriks (aura azul neon cosmica)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#00aaff" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#063a8f" stroke="#b3ecff" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="#00e5ff"/><path d="M24 3 L27 12 L24 9 L21 12 Z M24 45 L27 36 L24 39 L21 36 Z M3 24 L12 21 L9 24 L12 27 Z M45 24 L36 21 L39 24 L36 27 Z" fill="#00e5ff"/></svg><span>BETA</span></button>
-          <button class="sitriks-form" type="button" data-form="entidade0" aria-label="Forma Entidade 0 do Sitriks (Oliver assume tudo)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8 L17 14 L31 14 L38 8 L36 25 C36 35 30 42 24 42 C18 42 12 35 12 25 Z" fill="#050508" stroke="#8fb7ff" stroke-width="2"/><circle cx="18" cy="22" r="3" fill="#ffffff"/><circle cx="30" cy="22" r="3" fill="#ffffff"/><path d="M17 34 L20 30 L23 34 L26 30 L29 34 L31 30" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>ENT. 0</span></button>
+          <button class="sitriks-form" type="button" data-form="beta" aria-label="Forma Beta Sincro do Sitriks, custa 2 barras (aura azul neon cosmica)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#00aaff" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#063a8f" stroke="#b3ecff" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="#00e5ff"/><path d="M24 3 L27 12 L24 9 L21 12 Z M24 45 L27 36 L24 39 L21 36 Z M3 24 L12 21 L9 24 L12 27 Z M45 24 L36 21 L39 24 L36 27 Z" fill="#00e5ff"/></svg><span>BETA · 2◆</span></button>
+          <button class="sitriks-form" type="button" data-form="entidade0" aria-label="Forma Entidade 0 do Sitriks, custa 3 barras (Oliver assume tudo)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8 L17 14 L31 14 L38 8 L36 25 C36 35 30 42 24 42 C18 42 12 35 12 25 Z" fill="#050508" stroke="#8fb7ff" stroke-width="2"/><circle cx="18" cy="22" r="3" fill="#ffffff"/><circle cx="30" cy="22" r="3" fill="#ffffff"/><path d="M17 34 L20 30 L23 34 L26 30 L29 34 L31 30" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>ENT. 0 · 3◆</span></button>
         </div>
         <div id="bleeimForms" role="group" aria-label="Formas do Bleeim">
           <button class="bleeim-form on" type="button" data-form="base" aria-label="Forma base do Bleeim (amarelo cosmico)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="#ffcc00" stroke="#fff3a6" stroke-width="2"/><path d="M24 2 L27 13 L24 10 L21 13 Z M24 46 L27 35 L24 38 L21 35 Z M2 24 L13 21 L10 24 L13 27 Z M46 24 L35 21 L38 24 L35 27 Z" fill="#ffd700"/></svg><span>BASE</span></button>
-          <button class="bleeim-form" type="button" data-form="cosmic" aria-label="Forma Cosmic Bleeim (vermelho e dourado cosmico)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 C30 13 38 19 38 30 a14 14 0 1 1 -28 0 C10 19 18 13 24 3 Z" fill="#ff2211" stroke="#ffd700" stroke-width="2"/><circle cx="24" cy="30" r="6" fill="#ffd700"/></svg><span>COSMIC</span></button>
-          <button class="bleeim-form" type="button" data-form="desastre" aria-label="Forma Desastre do Bleeim (preto e roxo cosmico)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L30 16 L43 12 L35 23 L45 31 L32 33 L36 45 L24 37 L12 45 L16 33 L3 31 L13 23 L5 12 L18 16 Z" fill="#12001f" stroke="#aa33ff" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="25" r="2.6" fill="#ff2d95"/><circle cx="30" cy="25" r="2.6" fill="#ff2d95"/></svg><span>DESASTRE</span></button>
+          <button class="bleeim-form" type="button" data-form="cosmic" aria-label="Forma Cosmic Bleeim, custa 2 barras (vermelho e dourado cosmico)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 C30 13 38 19 38 30 a14 14 0 1 1 -28 0 C10 19 18 13 24 3 Z" fill="#ff2211" stroke="#ffd700" stroke-width="2"/><circle cx="24" cy="30" r="6" fill="#ffd700"/></svg><span>COSMIC · 2◆</span></button>
+          <button class="bleeim-form" type="button" data-form="desastre" aria-label="Forma Desastre do Bleeim, custa 3 barras (preto e roxo cosmico)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L30 16 L43 12 L35 23 L45 31 L32 33 L36 45 L24 37 L12 45 L16 33 L3 31 L13 23 L5 12 L18 16 Z" fill="#12001f" stroke="#aa33ff" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="25" r="2.6" fill="#ff2d95"/><circle cx="30" cy="25" r="2.6" fill="#ff2d95"/></svg><span>DESASTRE · 3◆</span></button>
         </div>
         <div id="trainingBar" aria-label="Treinamento">
           <button class="back-btn" id="trainingBack" type="button" aria-label="Sair do treinamento e voltar à seleção"><span class="back-gem" aria-hidden="true"></span>&#8249; VOLTAR</button>
@@ -10350,9 +10408,15 @@
                 <div class="hud-hint">Toque num botão da prévia pra selecionar e arraste pra onde quiser na tela. Opacidade e tamanho valem só pro elemento selecionado. SALVAR guarda tudo no preset escolhido — trocar de preset carrega o layout salvo dele.</div>
               </div>
             </div>
-            <div class="cfg-preview" aria-label="Prévia ao vivo do HUD">
-              <div class="pv-label">PRÉVIA AO VIVO — ARRASTE CADA BOTÃO PRA ONDE QUISER</div>
+            <div class="cfg-preview" id="cfgPreview" aria-label="Prévia ao vivo do HUD">
+              <div class="pv-label">PRÉVIA AO VIVO — ARRASTE CADA BOTÃO PRA ONDE QUISER
+                <button id="pvFullBtn" type="button">TELA CHEIA</button></div>
               <div class="pv-stage" id="pvStage"></div>
+              <div class="pv-fullbar" id="pvFullBar">
+                <span class="pv-full-hint">Arraste cada botão pra onde quiser — é o tamanho exato da luta</span>
+                <button id="pvFullSave" type="button">SALVAR</button>
+                <button id="pvFullClose" type="button">FECHAR</button>
+              </div>
             </div>
             </div>
           </div>
@@ -11137,7 +11201,7 @@
               <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-yellow" src="assets/galeria-yellow.webp" alt="Yellow Kaminari"><img loading="lazy" fetchpriority="low" decoding="async" class="char-name" src="assets/name-yellow.png" alt="Yellow"><div class="char-title">Yellow Kaminari, o elemental mais rápido</div></div>
               <p class="char-story">Bobão, alegre, inteligente e imprevisível. Primo do Bleeim e pilar dos Defensores.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.150 HP · 1,45 m · amarelo trovão · velocidade 3,5x</p>
-              <p class="char-ficha char-ficha-extra"><b>Formas:</b> base · Raiju Wolf · Raiju Dragon<br><b>Especiais:</b> Thunder Rush · Raiju Break · Timeline Step · Yellow Spin Dash</p>
+              <p class="char-ficha char-ficha-extra"><b>Formas:</b> base · Raiju Wolf (2 barras, 20 s) · Raiju Dragon (3 barras, 15 s); acabou o tempo volta pra base e espera 5 s pra transformar de novo<br><b>Especiais:</b> Thunder Rush · Raiju Break · Timeline Step · Yellow Spin Dash<br><b>Passiva — Vontade do Monarca:</b> de tempos em tempos solta o comando “PARE” com eco cósmico e o oponente trava um instante curto, aberto pra apanhar<br><b>Passiva — Rebobinar:</b> ao levar K.O., 1 vez por partida, pode rebobinar e levantar na forma base, com as barras zeradas e 1/3 da vida</p>
               <div class="char-story-label">HISTÓRIA</div>
               <p class="char-lore">Elemental elétrico e o mais rápido do Fuziroverso, Yellow luta zoando, mas é um dos pilares dos Defensores ao lado do primo Bleeim e do Sitriks.</p>
             </article>
@@ -11145,7 +11209,7 @@
               <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-sitriks" fetchpriority="low" src="assets/galeria-sitriks.webp?v=artes-aprovadas1" alt="Sitriks sentado flutuando tocando a guitarra-machado do Oliver e rindo, ondas sônicas azul neon em volta"><img loading="lazy" decoding="async" class="char-name" src="assets/name-sitriks.png" alt="Sitriks"><div class="char-title">Sitriks Striker, o Defensor da neutralização</div><img loading="lazy" decoding="async" class="char-victory" src="assets/victory-sitriks.png" alt="Sitriks venceu"></div>
               <p class="char-story">Bobo, rebelde e implacável: magia nenhuma funciona nele, e a guitarra dele morde de volta.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.150 HP · 1,80 m · azul forte neon · velocidade 1,5x · guitarra-machado do Oliver sempre na mão</p>
-              <p class="char-ficha char-ficha-extra"><b>3 formas:</b> Base (guitarra-machado do Oliver) · Beta Sincro (aura azul neon cósmica) · Entidade 0 (Oliver assume tudo: silhueta preta deforme, bocas pelo corpo, olhos brancos sem pupila). Troca de forma na luta pelo seletor<br><b>Passiva — Neutralização:</b> imune a ataque mágico, especial e ultimate de energia causam dano reduzido nele</p>
+              <p class="char-ficha char-ficha-extra"><b>3 formas:</b> Base (guitarra-machado do Oliver) · Beta Sincro (aura azul neon cósmica) · Entidade 0 (Oliver assume tudo: silhueta preta deforme, bocas pelo corpo, olhos brancos sem pupila). Beta custa 2 barras por 20 s, Entidade 0 custa 3 barras por 15 s; acabou o tempo volta pra base e espera 5 s pra transformar de novo<br><b>Passiva — Neutralização:</b> especial de magia contra ele faz metade do dano; básico, agarrão, especial físico e ultimate não reduzem</p>
               <div class="char-moves"><h4>ESPECIAIS — BASE <span class="mv-cost">(1 barra)</span></h4><ul><li><b>Sonic Rift</b> — onda sônica azul neon em forma de lâmina pelo chão.</li><li><b>Null Chord</b> — esfera de negação que devora projétil e energia no caminho.</li><li><b>Axe Solo</b> — gira a guitarra-machado três vezes avançando.</li><li><b>Oliver's Bite</b> — a guitarra ganha vida e morde o oponente.</li></ul><h4>ULTIMATES — BASE</h4><ul><li><b>Absolute Destruction Wave</b> — onda de destruição absoluta cobrindo metade do cenário.</li><li><b>Oliver Unleashed</b> — o Oliver devora o cenário em mordidas em sequência.</li><li><b>Inexistence Stain</b> — a mancha que apaga matéria, energia e informação.</li></ul></div>
               <div class="char-story-label">HISTÓRIA</div>
               <p class="char-lore">Sitriks Striker é um dos Defensores do Multiverso, meta-humano com poder da neutralização e imune a qualquer ataque mágico. A arma dele é a Entidade 0, Arma Primordial que representa o Corpo de Oblivion, incorporada na guitarra dele — Sitriks deu a ela o apelido de Oliver, e quem tem a personalidade boba é ele, não a Entidade. Pesadelo pra inimigo que depende de magia, ele luta rindo e zoando, com ondas sônicas e destruição absoluta saindo da guitarra.</p>
@@ -11154,7 +11218,7 @@
               <div class="char-card"><span class="cc-gem tr" aria-hidden="true"></span><span class="cc-gem bl" aria-hidden="true"></span><div class="cc-stars" aria-hidden="true">★★★★★</div><img loading="lazy" decoding="async" class="char-photo char-photo-full char-photo-bleeim" fetchpriority="low" src="assets/galeria-bleeim.webp" alt="Bleeim meditando flutuando com a roda budista dourada atrás e clones de luz ao fundo"><img loading="lazy" decoding="async" class="char-name" src="assets/name-bleeim.png" alt="Bleeim"><div class="char-title">Bleeim Triggers, líder dos Defensores</div><img loading="lazy" decoding="async" class="char-victory" src="assets/victory-bleeim.png" alt="Bleeim venceu"></div>
               <p class="char-story">Coração grande e símbolo de esperança: carrega peso demais sem virar amargura.</p>
               <p class="char-ficha"><b>Ficha:</b> 1.300 HP · 1,80 m · amarelo cósmico · velocidade 2,5x · mãos livres, luz e poder cósmico</p>
-              <p class="char-ficha char-ficha-extra"><b>3 formas:</b> Base (amarelo cósmico) · Cosmic Bleeim (vermelho e dourado cósmico) · Desastre (preto e roxo cósmico). Troca de forma na luta pelo seletor<br><b>Passiva — Vontade do Monarca:</b> de tempos em tempos solta um comando com eco cósmico e o oponente trava um instante curto, aberto pra apanhar</p>
+              <p class="char-ficha char-ficha-extra"><b>3 formas:</b> Base (amarelo cósmico) · Cosmic Bleeim (vermelho e dourado cósmico) · Desastre (preto e roxo cósmico). Cosmic custa 2 barras por 20 s, Desastre custa 3 barras por 15 s; acabou o tempo volta pra base e espera 5 s pra transformar de novo<br><b>Passiva — Vontade do Monarca:</b> de tempos em tempos solta um comando com eco cósmico e o oponente trava um instante curto, aberto pra apanhar<br><b>Vantagem — Energia Cósmica:</b> a barra dele enche 30% mais rápido e, ao acertar um especial limpo, ele recupera 10 de vida (1 vez por especial, no máximo a cada 1,2 s; defendido/parry não cura)</p>
               <div class="char-moves"><h4>ESPECIAIS — BASE <span class="mv-cost">(1 barra)</span></h4><ul><li><b>Cosmic Light Wave</b> — onda de luz cósmica amarela pelo chão atravessando o cenário.</li><li><b>Room Shift Strike</b> — Mudança de Sala: some e reaparece atrás do oponente já socando.</li><li><b>Cosmic Clones</b> — clones de luz cósmica avançam em sequência, cada um contando no dano.</li><li><b>Light Absorption</b> — absorve energia e solta onda em círculo empurrando e atordoando perto.</li></ul><h4>ULTIMATES — BASE</h4><ul><li><b>Cosmic Sun</b> — vira energia amarela cósmica como um sol e explode em onda de luz.</li><li><b>Reality Crack</b> — soca rachando a realidade, fendas de luz acertando em sequência.</li><li><b>Nirvana</b> — surge de uma colossal roda budista antes de explodir em runa amarela.</li></ul></div>
               <div class="char-story-label">HISTÓRIA</div>
               <p class="char-lore">Bleeim Triggers é híbrido de humano e Vontade Cósmica, filho de Joshua Triggers com Realy, a Vontade Cósmica da Vida e Criação, e primo do Yellow. Líder dos Defensores do Multiverso, ele é a Mente de Oblivion na tríade com Yellow e Sitriks. Corajoso e altruísta, é o símbolo de esperança da equipe: protege quem ama sem hesitar, e não recua diante de ameaça irreversível.</p>
@@ -12342,26 +12406,32 @@
       // selecionado e SALVAR guardando no preset. x/y sao fracoes
       // da tela (vale em qualquer aparelho), s = tamanho, o =
       // opacidade. Preferencia da sessao, aplicada ao vivo na luta.
+      // Posicoes-base = geometria EXATA dos botoes da luta
+      // (#app.ls-on: cantos em px, fileiras da direita com a
+      // mesma largura/gap/altura e safe-area). A previa em tela
+      // cheia tem o tamanho da caixa do jogo, entao o lugar
+      // arrastado nela e o lugar na luta (Vanderlei, 26/12/2026:
+      // na telinha pequena a posicao saia bugada no jogo).
       var HUD_ELEMENTS = [
-        { key: 'hudL', v: 'hl', name: 'Barra da esquerda', type: 'hud', pos: 'left:6px;top:5px;width:32%', origin: 'left top' },
-        { key: 'timer', v: 'tm', name: 'Timer', type: 'hud', pos: 'left:50%;top:6px;width:56px;margin-left:-28px', origin: 'top center' },
-        { key: 'hudR', v: 'hr', name: 'Barra da direita', type: 'hud', pos: 'right:6px;top:5px;width:32%', origin: 'right top' },
-        { key: 'left', v: 'lft', name: 'Mover para a esquerda', label: '\u25C0', pos: 'left:1%;bottom:3%;width:7%', origin: 'left bottom' },
-        { key: 'down', v: 'dwn', name: 'Agachar', label: '\u25BC', pos: 'left:8.6%;bottom:3%;width:7%', origin: 'left bottom' },
-        { key: 'right', v: 'rgt', name: 'Mover para a direita', label: '\u25B6', pos: 'left:16.2%;bottom:3%;width:7%', origin: 'left bottom' },
-        { key: 'dash', v: 'dsh', name: 'Dash', label: 'Dash', pos: 'left:1%;bottom:22%;width:7%', origin: 'left bottom' },
-        { key: 'jump', v: 'jmp', name: 'Pular', label: 'Pular', pos: 'left:8.6%;bottom:22%;width:7%', origin: 'left bottom' },
-        { key: 'block', v: 'blk', name: 'Defender', label: 'Defender', pos: 'right:0.8%;bottom:2%;width:32.4%', origin: 'right bottom' },
-        { key: 'light', v: 'lt', name: 'Leve', label: 'Leve', pos: 'right:29.8%;bottom:17%;width:6.8%', origin: 'center' },
-        { key: 'med', v: 'md', name: 'M\u00E9dio', label: 'M\u00E9dio', pos: 'right:22.6%;bottom:17%;width:6.8%', origin: 'center' },
-        { key: 'heavy', v: 'hv', name: 'Pesado', label: 'Pesado', pos: 'right:15.4%;bottom:17%;width:6.8%', origin: 'center' },
-        { key: 'kick', v: 'kk', name: 'Chute', label: 'Chute', pos: 'right:8.2%;bottom:17%;width:6.8%', origin: 'center' },
-        { key: 'grab', v: 'gr', name: 'Agarr\u00E3o', label: 'Agarr\u00E3o', pos: 'right:1%;bottom:17%;width:6.8%', origin: 'center' },
-        { key: 'spc1', v: 'sp1', name: 'Especial 1', label: 'Especial 1', type: 'spc', pos: 'right:25%;bottom:31%;width:11.4%', origin: 'center' },
-        { key: 'spc2', v: 'sp2', name: 'Especial 2', label: 'Especial 2', type: 'spc', pos: 'right:13%;bottom:31%;width:11.4%', origin: 'center' },
-        { key: 'spc3', v: 'sp3', name: 'Especial 3', label: 'Especial 3', type: 'spc', pos: 'right:1%;bottom:31%;width:11.4%', origin: 'center' },
-        { key: 'ult', v: 'ul1', name: 'Ultimate', label: 'ULTIMATE', type: 'ult', pos: 'right:19.5%;bottom:45%;width:17.9%', origin: 'center' },
-        { key: 'ult2', v: 'ul2', name: 'Segundo ultimate', label: 'ULTIMATE 2', type: 'ult', pos: 'right:1%;bottom:45%;width:17.9%', origin: 'center' }
+        { key: 'hudL', v: 'hl', name: 'Barra da esquerda', type: 'hud', pos: 'left:7px;top:3px;width:calc(50% - 42px)', origin: 'left top' },
+        { key: 'timer', v: 'tm', name: 'Timer', type: 'hud', pos: 'left:50%;top:3px;width:64px;margin-left:-32px', origin: 'top center' },
+        { key: 'hudR', v: 'hr', name: 'Barra da direita', type: 'hud', pos: 'right:7px;top:3px;width:calc(50% - 42px)', origin: 'right top' },
+        { key: 'left', v: 'lft', name: 'Mover para a esquerda', label: '\u25C0', pos: 'left:calc(6px + env(safe-area-inset-left, 0px));bottom:calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:52px;height:38px', origin: 'left bottom' },
+        { key: 'down', v: 'dwn', name: 'Agachar', label: '\u25BC', pos: 'left:calc(64px + env(safe-area-inset-left, 0px));bottom:calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:52px;height:38px', origin: 'left bottom' },
+        { key: 'right', v: 'rgt', name: 'Mover para a direita', label: '\u25B6', pos: 'left:calc(122px + env(safe-area-inset-left, 0px));bottom:calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:52px;height:38px', origin: 'left bottom' },
+        { key: 'dash', v: 'dsh', name: 'Dash', label: 'Dash', pos: 'left:calc(6px + env(safe-area-inset-left, 0px));bottom:calc(50px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:52px;height:38px', origin: 'left bottom' },
+        { key: 'jump', v: 'jmp', name: 'Pular', label: 'Pular', pos: 'left:calc(64px + env(safe-area-inset-left, 0px));bottom:calc(50px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:52px;height:38px', origin: 'left bottom' },
+        { key: 'block', v: 'blk', name: 'Defender', label: 'Defender', pos: 'right:calc(6px + env(safe-area-inset-right, 0px));bottom:calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:min(33%, 290px);min-width:92px;height:38px', origin: 'right bottom' },
+        { key: 'light', v: 'lt', name: 'Leve', label: 'Leve', pos: 'right:calc(6px + env(safe-area-inset-right, 0px) + 4 * ((min(36%, 320px) - 20px) / 5 + 5px));bottom:calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(36%, 320px) - 20px) / 5);height:38px', origin: 'center' },
+        { key: 'med', v: 'md', name: 'M\u00E9dio', label: 'M\u00E9dio', pos: 'right:calc(6px + env(safe-area-inset-right, 0px) + 3 * ((min(36%, 320px) - 20px) / 5 + 5px));bottom:calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(36%, 320px) - 20px) / 5);height:38px', origin: 'center' },
+        { key: 'heavy', v: 'hv', name: 'Pesado', label: 'Pesado', pos: 'right:calc(6px + env(safe-area-inset-right, 0px) + 2 * ((min(36%, 320px) - 20px) / 5 + 5px));bottom:calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(36%, 320px) - 20px) / 5);height:38px', origin: 'center' },
+        { key: 'kick', v: 'kk', name: 'Chute', label: 'Chute', pos: 'right:calc(6px + env(safe-area-inset-right, 0px) + ((min(36%, 320px) - 20px) / 5 + 5px));bottom:calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(36%, 320px) - 20px) / 5);height:38px', origin: 'center' },
+        { key: 'grab', v: 'gr', name: 'Agarr\u00E3o', label: 'Agarr\u00E3o', pos: 'right:calc(6px + env(safe-area-inset-right, 0px));bottom:calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(36%, 320px) - 20px) / 5);height:38px', origin: 'center' },
+        { key: 'spc1', v: 'sp1', name: 'Especial 1', label: 'Especial 1', type: 'spc', pos: 'right:calc(6px + env(safe-area-inset-right, 0px) + 2 * ((min(33%, 290px) - 10px) / 3 + 5px));bottom:calc(90px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(33%, 290px) - 10px) / 3);height:34px', origin: 'center' },
+        { key: 'spc2', v: 'sp2', name: 'Especial 2', label: 'Especial 2', type: 'spc', pos: 'right:calc(6px + env(safe-area-inset-right, 0px) + ((min(33%, 290px) - 10px) / 3 + 5px));bottom:calc(90px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(33%, 290px) - 10px) / 3);height:34px', origin: 'center' },
+        { key: 'spc3', v: 'sp3', name: 'Especial 3', label: 'Especial 3', type: 'spc', pos: 'right:calc(6px + env(safe-area-inset-right, 0px));bottom:calc(90px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(33%, 290px) - 10px) / 3);height:34px', origin: 'center' },
+        { key: 'ult', v: 'ul1', name: 'Ultimate', label: 'ULTIMATE', type: 'ult', pos: 'right:calc(6px + env(safe-area-inset-right, 0px) + ((min(33%, 290px) - 5px) / 2 + 5px));bottom:calc(132px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(33%, 290px) - 5px) / 2);height:38px', origin: 'center' },
+        { key: 'ult2', v: 'ul2', name: 'Segundo ultimate', label: 'ULTIMATE 2', type: 'ult', pos: 'right:calc(6px + env(safe-area-inset-right, 0px));bottom:calc(132px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));width:calc((min(33%, 290px) - 5px) / 2);height:38px', origin: 'center' }
       ];
       function hudLayoutDefaults() {
         var out = {};
@@ -14370,6 +14440,72 @@
           if (bar) bar.value = 100;
           if (barVal) barVal.textContent = '100%';
           applyCfg(); pvSelect(pvSelKey);
+        });
+        // Previa em tela cheia: mesma caixa da luta, arrasto 1:1.
+        var cfgPreviewEl = document.getElementById('cfgPreview');
+        // Espelha a geometria REAL dos botoes da luta (fileiras
+        // flex nao batem 100% com formula): mostra HUD/rodape um
+        // instante invisivel, mede cada botao e copia posicao/
+        // tamanho pra previa, descontando o deslocamento ja
+        // salvo (o transform da previa soma ele de novo). No
+        // retrato girado mantem a geometria por formula.
+        var PV_REAL = { left: 'btnLeft', down: 'btnDown', right: 'btnRight', dash: 'btnDash',
+          jump: 'btnJump', block: 'btnBlock', light: 'btnLight', med: 'btnMed', heavy: 'btnHeavy',
+          kick: 'btnKick', grab: 'btnGrab', spc1: 'btnSpc1', spc2: 'btnSpc2', spc3: 'btnSpc3',
+          ult: 'btnUlt', ult2: 'btnSecret', timer: 'timerBox' };
+        function pvSyncRealGeometry() {
+          if (!pvStageEl || !cfgPreviewEl || !cfgPreviewEl.classList.contains('pv-full')) return;
+          if (window.matchMedia('(orientation: portrait) and (max-width: 900px)').matches) return;
+          var app = document.getElementById('app');
+          if (!app) return;
+          var hideCls = ['splash-active', 'menu-active', 'select-active', 'opp-active',
+            'stage-active', 'diff-active', 'cine-active', 'device-pc', 'cfg-no-touch'];
+          var had = hideCls.filter(function (c) { return app.classList.contains(c); });
+          hideCls.forEach(function (c) { app.classList.remove(c); });
+          var hadTouch = app.classList.contains('cfg-touch');
+          app.classList.add('cfg-touch');
+          var appR = app.getBoundingClientRect();
+          var appW = app.clientWidth || appR.width, appH = app.clientHeight || appR.height;
+          function place(key, realEl) {
+            if (!realEl) return;
+            var r = realEl.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            var el = pvStageEl.querySelector('[data-el="' + key + '"]');
+            var lay = CFG.hudLayout[key];
+            if (!el || !lay) return;
+            el.style.left = Math.round(r.left - appR.left - lay.x * appW) + 'px';
+            el.style.top = Math.round(r.top - appR.top - lay.y * appH) + 'px';
+            el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.marginLeft = '0';
+            el.style.width = Math.round(r.width / (lay.s || 1)) + 'px';
+            el.style.height = Math.round(r.height / (lay.s || 1)) + 'px';
+          }
+          Object.keys(PV_REAL).forEach(function (k) { place(k, document.getElementById(PV_REAL[k])); });
+          var sides = app.querySelectorAll('#hud .side');
+          var vis = [];
+          sides.forEach(function (sd) { var r = sd.getBoundingClientRect(); if (r.width > 0) vis.push(sd); });
+          if (vis[0]) place('hudL', vis[0]);
+          if (vis[1]) place('hudR', vis[1]);
+          had.forEach(function (c) { app.classList.add(c); });
+          if (!hadTouch) app.classList.remove('cfg-touch');
+        }
+        function pvSetFull(on) {
+          if (!cfgPreviewEl) return;
+          cfgPreviewEl.classList.toggle('pv-full', !!on);
+          var appEl = document.getElementById('app');
+          if (appEl) appEl.classList.toggle('pv-full-on', !!on);
+          if (on) pvSyncRealGeometry();
+          applyHudLayout(); // palco mudou de tamanho: reposiciona na hora
+          pvSelect(pvSelKey);
+        }
+        var pvFullBtnEl = document.getElementById('pvFullBtn');
+        if (pvFullBtnEl) pvFullBtnEl.addEventListener('click', function () { playUiClick(); pvSetFull(true); });
+        var pvFullCloseEl = document.getElementById('pvFullClose');
+        if (pvFullCloseEl) pvFullCloseEl.addEventListener('click', function () { playUiClick(); pvSetFull(false); });
+        var pvFullSaveEl = document.getElementById('pvFullSave');
+        if (pvFullSaveEl) pvFullSaveEl.addEventListener('click', function () {
+          saveHudPreset(); applyCfg(); playUiClick();
+          pvFullSaveEl.textContent = 'SALVO \u2713';
+          setTimeout(function () { pvFullSaveEl.textContent = 'SALVAR'; }, 1400);
         });
         pvSelect('hudL');
         applyHudLayout();
@@ -22825,7 +22961,7 @@
         else if (a === 'grabBtn') f.input.grabBtn = true;
         else if (a === 'jumpQueued') f.input.jumpQueued = true;
         else if (a === 'dashQueued' && (v === -1 || v === 1)) f.input.dashQueued = v;
-        else if (a === 'weaponBtn' && (v === 'axe' || v === 'sword' || v === 'halberd' || v === 'base' || v === 'helm' || v === 'bident' || v === 'gaviao' || v === 'onca' || v === 'wolf' || v === 'dragon' || v === 'beta' || v === 'entidade0')) f.input.weaponBtn = v; // Yellow: formas viajam igual // Tupa: formas viajam igual Hades/Odin, sem dessincronizar
+        else if (a === 'weaponBtn' && (v === 'axe' || v === 'sword' || v === 'halberd' || v === 'base' || v === 'helm' || v === 'bident' || v === 'gaviao' || v === 'onca' || v === 'wolf' || v === 'dragon' || v === 'beta' || v === 'entidade0' || v === 'cosmic' || v === 'desastre')) f.input.weaponBtn = v; // Defensores: formas viajam igual (Yellow/Sitriks/Bleeim, com a mesma regra de barras dos dois lados) // Tupa: formas viajam igual Hades/Odin, sem dessincronizar
       }
 
       // Golpe em rede diferente (17/12/2026, ping ~157 ms): antes
@@ -25472,7 +25608,7 @@
       // Zeus/Odin, metade do cenario visivel do Poseidon, armas
       // sem sumir da mao, Modo Historia cap. 1 e tela da Ymeris
       // so no Modo Historia) so vira 0.1.62-beta no lancamento.
-      var GAME_VERSION = '0.1.66-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
+      var GAME_VERSION = '0.1.67-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
       var UPDATE_DOWNLOAD_URL = 'https://drive.usercontent.google.com/download?id=1eHNlputFkU0IbONbf2qMgX6lPCCGb-33&export=download&confirm=t'; // link DIRETO: baixa na hora, sem redirect nem pagina do Drive
       var UPDATE_TOPIC = 'godsx-ew/v2/versao-atual-7f3k9';
       var updateState = { latest: null, dismissed: false, checking: false, lastCheck: 0, shownFor: '' };
@@ -42451,6 +42587,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         // de perto o agarrao pelos ombros; fora do alcance (ou
         // oponente no ar), lanca a bola de fogo roxa com uma mao
         if (id === 'tartaro' && foeS && (Math.abs(foeS.x - f.x) > def.grabRange || foeS.y > 0.35)) def = SPC.Reed.tartaroBall;
+        def._spcKey = f.name + ':' + id; // chave do especial p/ passivas (Neutralizacao do Sitriks)
         f.spc = { id: id, def: def, t: 0, hitDone: false, spawned: false, grabbed: false, released: false, frozen: false, air: !f.grounded,
           // preparo minimo de 0,26 s antes do golpe sair (animacao de
           // preparo respeitada; da pra reagir/defender/desviar)
@@ -61387,7 +61524,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         var total = Math.round(def.dmg || 0);
         var base = Math.floor(total / parts);
         var dmg = base + (idx < total - base * parts ? 1 : 0);
-        return { type: def.type, dmg: dmg,
+        return { type: def.type, id: def.id, label: def.label, _spcKey: def._spcKey, dmg: dmg,
           push: (def.push || 0) * (pushScale != null ? pushScale : (idx >= parts - 1 ? 1 : 0.35)),
           react: def.react, power: def.power,
           pierceBlock: def.pierceBlock || 0,
@@ -61412,15 +61549,15 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           else if (f.name === 'Athena') { if (!athenaAnimOn(f)) { for (var ab1 = 0; ab1 < 6; ab1++) spawnAthenaFeather(f, contact.x, contact.y, 0.16, hitDir * (0.6 + Math.random()), 0.4 - Math.random() * 0.8, 0.42); } } // camada ativa: impacto dela
           else if (!opts.reedFx && !opts.killiosFx && !opts.eveFx && !opts.calypsusFx && !opts.horusFx && !opts.thanatosFx && !opts.zeusFx && !opts.odinFx && !opts.sunFx && !opts.poseidonFx && !opts.aresFx && !opts.hellaFx) { if (!opts.noSpark) spawnSparks(contact, opts.color || f.fxColor, 12, 1.9, f.name === 'Hades');
           spawnFlash(contact, opts.color || f.fxColor, 0.6, f.name === 'Hades'); } // reedFx: impacto novo do Reed substitui
-          var dmgOpts = { blocked: true, exact: !!opts.exact, pierce: def.pierceBlock || 0, special: !opts.grab, multi: !!opts.multi };
+          var dmgOpts = { blocked: true, exact: !!opts.exact, pierce: def.pierceBlock || 0, special: !opts.grab, multi: !!opts.multi, spcKey: opts.spcKey || def._spcKey || (f.spc ? f.name + ':' + f.spc.id : f.name + ':' + (def.id || def.type || '')) };
           dealDamage(f, foe, def.dmg || 0, dmgOpts);
           return dmgOpts.parried ? 'parried' : 'blocked'; // parry: sem dano/empurrão, atacante aberto
         }
         foe.reactT = foe.reactDur = def.react;
         foe.pushVel = hitDir * def.push;
         foe.atk = null; foe.spc = null; foe.dash = null;
-        dealDamage(f, foe, def.dmg || 0, { full: !!opts.grab || !!opts.full, noEnergy: !!opts.noEnergy, exact: !!opts.exact, special: !opts.grab, multi: !!opts.multi });
-        if (def.burn && foe.hp > 0) { foe.burnT = 3.0; foe.burnTick = 0; foe.burnTicks = 6; foe.burnBy = f; } // End of Impurity queima por 3 s (6 ticks de 3)
+        dealDamage(f, foe, def.dmg || 0, { full: !!opts.grab || !!opts.full, noEnergy: !!opts.noEnergy, exact: !!opts.exact, special: !opts.grab, multi: !!opts.multi, spcKey: opts.spcKey || def._spcKey || (f.spc ? f.name + ':' + f.spc.id : f.name + ':' + (def.id || def.type || '')) });
+        if (def.burn && foe.hp > 0) { foe.burnT = 3.0; foe.burnTick = 0; foe.burnTicks = 6; foe.burnBy = f; foe._burnSpcKey = def._spcKey || null; } // End of Impurity queima por 3 s (6 ticks de 3)
         // especial NAO derruba (Pedro): com HP acima de zero o alvo
         // so reage em pe — cancela qualquer resto de queda/agarrão
         // anterior pra nao ficar deitado como nocauteado. Cair de
@@ -62812,7 +62949,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             f.x + (Math.random() - 0.5) * 0.7, 0.25 + Math.random() * 1.6, 0.08), ODIN_MAGENTA_C, 3, 1.5);
           if (f.garmTick <= 0 && f.garmBy && f.hp > 0) {
             f.garmTick = 0.5;
-            dealDamage(f.garmBy, f, 9, { exact: true, noEnergy: true, noCombo: true, noReflect: true }); // apodrecendo (nerf -10%)
+            dealDamage(f.garmBy, f, 9, { exact: true, noEnergy: true, noCombo: true, noReflect: true, magicSpcKey: 'Odin:garm' }); // apodrecendo (nerf -10%); tick magico: metade no Sitriks
             if (!odinFxOn) spawnFlash(new THREE.Vector3(f.x, f.y + 1.0, 0.08), ODIN_MAGENTA_C, 0.7);
           }
           if (f.garmT <= 0) f.garmBy = null;
@@ -67471,7 +67608,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             f.group.rotation.y = prevRot; f.group.position.copy(prevPos);
             f['_yellowFormFails_' + form] = 0;
             applyYellowFormVisual(f);
-            if (f._yellowPendingForm === form) { f._yellowPendingForm = null; setYellowForm(f, form, 'jogador'); }
+            if (f._yellowPendingForm === form) setYellowForm(f, form, 'jogador'); // pendente so limpa ao entrar (setter/tick)
           } catch (e) {
             // erro montando a forma NUNCA bagunca a forma ativa
             // nem deixa modelo duplicado no grupo
@@ -67508,27 +67645,211 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         if (typeof refreshUltButton === 'function') refreshUltButton();
         if (typeof refreshUlt3Button === 'function') refreshUlt3Button();
       }
+
+      // ===== Regras de forma dos 3 Defensores (Pedro, 26/12/2026) =====
+      // Segunda forma custa 2 barras e dura 20 s; terceira custa
+      // 3 barras e dura 15 s. O custo vira o combustivel da forma e
+      // drena devagar (2a: 10/s; 3a: 20/s); zerou, volta pra base
+      // sozinho. Depois de voltar (sozinho ou na mao) espera 5 s pra
+      // transformar de novo. Da terceira NAO desce direto pra
+      // segunda passeando: ou volta pra base, ou fica. Da segunda
+      // pode subir pra terceira pagando as 3 barras inteiras.
+      // Jogador, teclado e CPU passam pelas mesmas set*Form, entao
+      // a regra vale igual pra todo mundo. Reset/entrada/poseMode
+      // (conferencia de pose) nao pagam nem drenam.
+      var DEF_FORM_TIER = {
+        Yellow: { base: 0, wolf: 1, dragon: 2 },
+        Sitriks: { base: 0, beta: 1, entidade0: 2 },
+        Bleeim: { base: 0, cosmic: 1, desastre: 2 }
+      };
+      var DEF_FORM_COST = [0, 200, 300];       // 0 / 2 barras / 3 barras
+      var DEF_FORM_SECONDS = [0, 20, 15];      // duracao de cada forma
+      var DEF_FORM_COOLDOWN = 5;               // espera apos voltar pra base
+      function defFormOf(f) {
+        if (!f) return 'base';
+        if (f.name === 'Yellow') return yellowFormOf(f);
+        if (f.name === 'Sitriks') return sitriksFormOf(f);
+        if (f.name === 'Bleeim') return bleeimFormOf(f);
+        return 'base';
+      }
+      function defFormTier(f, form) {
+        var t = f && DEF_FORM_TIER[f.name];
+        return t && t[form] !== undefined ? t[form] : 0;
+      }
+      function defFormFree(origem) {
+        return origem === 'reset' || origem === 'entrada' ||
+          (typeof poseMode !== 'undefined' && poseMode);
+      }
+      // Pode trocar? Nao consome nada aqui: o custo so sai quando a
+      // forma realmente entra (modelo carregado), nunca no pedido.
+      function defFormCheck(f, form, origem) {
+        var cur = defFormTier(f, defFormOf(f));
+        var tgt = defFormTier(f, form);
+        var out = { ok: true, cost: 0, reason: '' };
+        if (defFormFree(origem) || origem === 'dreno') return out;
+        if (tgt === 0) return out; // voltar pra base e sempre gratis
+        if (cur === 2 && tgt === 1) { out.ok = false; out.reason = 'descer'; return out; }
+        out.cost = DEF_FORM_COST[tgt];
+        if ((f._defFormCd || 0) > 0) { out.ok = false; out.reason = 'espera'; return out; }
+        if ((f.energy || 0) < out.cost) { out.ok = false; out.reason = 'energia'; return out; }
+        return out;
+      }
+      // Aplica custo/combustivel/espera no instante da troca.
+      function defFormApply(f, form, origem) {
+        var cur = defFormTier(f, defFormOf(f));
+        var tgt = defFormTier(f, form);
+        if (defFormFree(origem)) {
+          f._defFormFuel = 0; f._defFormFuelMax = 0; f._defFormCd = 0;
+          return;
+        }
+        if (tgt > 0) {
+          var cost = DEF_FORM_COST[tgt];
+          f.energy = Math.max(0, (f.energy || 0) - cost);
+          f._defFormFuel = cost; f._defFormFuelMax = cost;
+          f._defFormCd = 0;
+        } else {
+          f._defFormFuel = 0; f._defFormFuelMax = 0;
+          if (cur > 0) f._defFormCd = DEF_FORM_COOLDOWN;
+        }
+        if (typeof updateHUD === 'function') updateHUD();
+      }
+      function defFormSecondsLeft(f) {
+        var tier = defFormTier(f, defFormOf(f));
+        if (tier === 0 || !f._defFormFuelMax) return 0;
+        return Math.max(0, (f._defFormFuel || 0) / (f._defFormFuelMax / DEF_FORM_SECONDS[tier]));
+      }
+      // Dreno + espera, uma vez por frame de luta de cada Defensor.
+      function defFormTick(f, dt, setter) {
+        if (!f || defFormFree('jogador')) return;
+        if (fightPhase !== 'fight') return; // intro/KO/vitoria nao drenam
+        if ((f._defFormCd || 0) > 0) f._defFormCd = Math.max(0, f._defFormCd - dt);
+        var tier = defFormTier(f, defFormOf(f));
+        if (tier === 0) return;
+        if (!f._defFormFuelMax) { // forma herdada sem combustivel: comeca cheia
+          f._defFormFuelMax = DEF_FORM_COST[tier]; f._defFormFuel = f._defFormFuelMax;
+        }
+        f._defFormFuel = Math.max(0, (f._defFormFuel || 0) -
+          (f._defFormFuelMax / DEF_FORM_SECONDS[tier]) * dt);
+        if (f._defFormFuel > 0) return;
+        // Zerou: volta pra base. Se estiver no meio de ultimate/
+        // agarrao/especial/basico, espera o golpe terminar pra nao
+        // quebrar a animacao no meio; volta logo em seguida.
+        if (f.ult || f.spc || f.atk || f.grabAtk || f.grabT > 0 || f.ultHoldT > 0) return;
+        if (f.hp <= 0) return;
+        setter(f, 'base', 'dreno');
+      }
+      // Pedido de forma pendente (modelo ainda baixando ou troca
+      // recusada num instante ocupado: ultimate/agarrao/recuperacao
+      // da troca anterior/entrada). Antes o pedido se perdia em
+      // silencio quando o modelo chegava num instante ocupado, ou
+      // disparava depois mesmo com o jogador tendo apertado BASE.
+      // Agora: pedido novo substitui o antigo, BASE cancela, e o
+      // pendente e tentado de novo a cada frame ate entrar — mas
+      // so enquanto a regra permitir (sem barra/na espera/descendo
+      // da 3a pra 2a o pedido cai, sem cobrar nada) e com teto de
+      // 30 s esperando modelo / 3 s com modelo pronto e ocupado.
+      function defFormPendingOf(f) {
+        if (!f) return null;
+        if (f.name === 'Yellow') return f._yellowPendingForm || null;
+        if (f.name === 'Sitriks') return f._sitriksPendingForm || null;
+        if (f.name === 'Bleeim') return f._bleeimPendingForm || null;
+        return null;
+      }
+      function defFormPendingTick(f, dt, setter, pendingKey, rigKey) {
+        var form = f && f[pendingKey];
+        if (!form) return;
+        if (fightPhase === 'ko' || fightPhase === 'victory' || f.hp <= 0) {
+          f[pendingKey] = null; f._defFormPendingT = 0; return;
+        }
+        f._defFormPendingT = (f._defFormPendingT || 0) + dt;
+        var rigPronto = !!(f[rigKey] && f[rigKey][form]);
+        if (f._defFormPendingT > (rigPronto ? 3 : 30)) {
+          f[pendingKey] = null; f._defFormPendingT = 0; return;
+        }
+        if (!rigPronto) return; // load*Forms ja esta baixando na fila
+        if (!defFormCheck(f, form, 'jogador').ok) {
+          f[pendingKey] = null; f._defFormPendingT = 0; return;
+        }
+        if (setter(f, form, 'jogador')) { f[pendingKey] = null; f._defFormPendingT = 0; }
+      }
+      // Botao de forma: custo no rotulo, apagado sem barra/na espera,
+      // contagem regressiva na forma ativa e na espera.
+      function defFormUi(el, tf, btnClass) {
+        if (!el || !tf) return;
+        var form = defFormOf(tf);
+        el.querySelectorAll('.' + btnClass).forEach(function (b) {
+          var bf = b.getAttribute('data-form');
+          var tier = defFormTier(tf, bf);
+          var on = bf === form;
+          b.classList.toggle('on', on);
+          b.classList.toggle('active', on);
+          var span = b.querySelector('span');
+          if (span && !b._defLabel) b._defLabel = span.textContent;
+          var check = on ? { ok: true } : defFormCheck(tf, bf, 'jogador');
+          b.disabled = !on && !check.ok;
+          b.classList.toggle('noenergy', b.disabled);
+          if (span) {
+            if (!on && tier > 0 && defFormPendingOf(tf) === bf)
+              span.textContent = b._defLabel.split(' · ')[0] + ' · …';
+            else if (on && tier > 0 && !defFormFree('jogador'))
+              span.textContent = b._defLabel.split(' · ')[0] + ' · ' + Math.ceil(defFormSecondsLeft(tf)) + 's';
+            else if (!on && tier > 0 && (tf._defFormCd || 0) > 0 && !defFormFree('jogador'))
+              span.textContent = b._defLabel.split(' · ')[0] + ' · ' + Math.ceil(tf._defFormCd) + 's';
+            else span.textContent = b._defLabel;
+          }
+        });
+      }
+      // CPU: mesma regra, sem desperdicar o turno pedindo forma que
+      // nao pode pagar. Na forma superior fica (ou sobe pra terceira
+      // com 3 barras); de vez em quando volta pra base por vontade.
+      function defCpuFormChoice(f, forms) {
+        var cur = defFormTier(f, defFormOf(f));
+        if (cur === 2) return Math.random() < 0.18 ? 'base' : null;
+        if (cur === 1) {
+          if (defFormCheck(f, forms[2], 'jogador').ok && Math.random() < 0.45) return forms[2];
+          return Math.random() < 0.12 ? 'base' : null;
+        }
+        if ((f._defFormCd || 0) > 0) return null;
+        if (defFormCheck(f, forms[2], 'jogador').ok)
+          return Math.random() < 0.55 ? forms[2] : forms[1];
+        if (defFormCheck(f, forms[1], 'jogador').ok) return forms[1];
+        return null; // sem barra: guarda e luta na base
+      }
       function setYellowForm(f, form, origem) {
         if (!f || f.name !== 'Yellow') return false;
         if (form !== 'base' && form !== 'wolf' && form !== 'dragon') return false;
         ensureYellowFx(f);
+        if (form === 'base') { f._yellowPendingForm = null; f._defFormPendingT = 0; } // BASE cancela pedido pendente
         if (origem !== 'reset' && origem !== 'entrada') {
-          if (fightPhase === 'ko' || fightPhase === 'victory') return false;
-          if (f.ult || f.grabAtk || f.grabT > 0 || f.ultHoldT > 0) return false;
-          if (f.entGuard || f.entWalk) return false;
-          if (f._yellowSwitchT > 0) return false;
+          if (fightPhase === 'ko' || fightPhase === 'victory') { f._yellowPendingForm = null; f._defFormPendingT = 0; return false; }
+          if (f.ult || f.grabAtk || f.grabT > 0 || f.ultHoldT > 0 || f.entGuard || f.entWalk || f._yellowSwitchT > 0) {
+            // instante ocupado: enfileira em vez de perder o pedido;
+            // defFormPendingTick tenta de novo e so cobra ao entrar
+            if (form !== 'base' && origem === 'jogador' && form !== yellowFormOf(f)) {
+              if (f._yellowPendingForm !== form) { f._yellowPendingForm = form; f._defFormPendingT = 0; }
+            }
+            return false;
+          }
         }
         if (form === yellowFormOf(f) && origem === 'jogador') return false;
+        var yCheck = defFormCheck(f, form, origem);
+        if (!yCheck.ok) {
+          if (origem === 'jogador' && yCheck.reason === 'energia' && typeof showNoEnergy === 'function')
+            showNoEnergy(f, 'forma ' + form.toUpperCase() + ' (' + (yCheck.cost / 100) + ' barras)');
+          return false;
+        }
         if (form !== 'base' && !(f._yellowRig && f._yellowRig[form])) {
-          f._yellowPendingForm = form; // troca sozinho quando baixar
+          f._yellowPendingForm = form; f._defFormPendingT = 0; // troca sozinho quando baixar
           f['_yellowFormFails_' + form] = 0; // pedido novo: tenta de novo do zero
           loadYellowForms(f);
           if (origem === 'jogador') versusBanner('Yellow: forma ' + form.toUpperCase() + ' ainda carregando…');
           return false;
         }
+        defFormApply(f, form, origem); // custo sai so com a forma entrando
+        if (f._yellowPendingForm === form) { f._yellowPendingForm = null; f._defFormPendingT = 0; }
         f.yellowForm = form;
         applyYellowFormVisual(f);
-        if (origem === 'jogador') {
+        if (origem === 'jogador' || origem === 'dreno') {
           // troca sem invencibilidade nova, recuperacao curta
           f.atk = null; f.spc = null; f.dash = null;
           f._yellowSwitchT = 0.45; f.recoverT = Math.max(f.recoverT || 0, 0.45);
@@ -67551,10 +67872,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           !(typeof cpuViewActive !== 'undefined' && cpuViewActive);
         el.classList.toggle('show', !!show);
         if (show) {
-          var form = yellowFormOf(tf);
-          el.querySelectorAll('.yellow-form').forEach(function (b) {
-            b.classList.toggle('active', b.getAttribute('data-form') === form);
-          });
+          defFormUi(el, tf, 'yellow-form');
         }
       }
       function yellowSpinBall(f, x, y, z, form, r, dt) {
@@ -67611,7 +67929,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             var ov = document.getElementById('yellowRewind');
             if (ov) ov.classList.remove('show');
           }
-          f.yellowForm = 'base'; applyYellowFormVisual(f); hideYellowFx(f);
+          f.yellowForm = 'base'; f._yellowPendingForm = null; f._defFormPendingT = 0; f._defFormFuel = 0; f._defFormFuelMax = 0; f._defFormCd = 0; applyYellowFormVisual(f); hideYellowFx(f);
         }
         var i = yellowAnimInstances.indexOf(f);
         if (i >= 0) yellowAnimInstances.splice(i, 1);
@@ -67621,7 +67939,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         opts = opts || {};
         var hits = def.hits && def.hits.length ? def.hits : [def.dmg];
         var dmg = hits[Math.min(idx, hits.length - 1)];
-        var clone = { dmg: dmg, push: def.push, react: def.react, power: def.power, type: def.type, h: def.h, label: def.label };
+        var clone = { dmg: dmg, push: def.push, react: def.react, power: def.power, type: def.type, h: def.h, label: def.label, id: def.id, _spcKey: def._spcKey };
         var o = { multi: hits.length > 1, color: new THREE.Color(yellowFormDef(f).colorLight) };
         for (var k in opts) o[k] = opts[k];
         var hitRes = applySpecialHit(f, foe, clone, o); // cada acerto conta no dano, com numero proprio
@@ -68061,7 +68379,14 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           var winner = rw.winner;
           yellowRewind = null;
           if (fx) { fx.clock.visible = false; fx.dark.visible = false; fx.dark.material.opacity = 0.72; }
+          // Rebobinar (Pedro, 26/12/2026, so teste): levanta na
+          // forma BASE, com as barras ZERADAS e 1/3 da vida.
+          // 'reset' = troca livre, sem custo/espera/combustivel.
+          f._yellowPendingForm = null;
+          setYellowForm(f, 'base', 'reset');
+          f.energy = 0; f._defFormFuel = 0; f._defFormFuelMax = 0; f._defFormCd = 0;
           f.hp = Math.round(f.maxHp / 3); // levanta com 1/3 da vida
+          if (typeof updateHUD === 'function') updateHUD();
           f.y = 0; f.grounded = true; f.vy = 0; f.pushVel = 0;
           f.reactT = 0; f.downT = 0; f.downKo = false; f.thrownT = 0;
           if (typeof ultKoFallClear === 'function') ultKoFallClear(f); // Rebobinar levanta limpo, sem queda pendente
@@ -68108,6 +68433,8 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           ensureYellowFx(f);
           loadYellowForms(f); // Wolf/Dragon baixam com prioridade+retry; guardado se ja tem/baixando
           if (f._yellowSwitchT > 0) f._yellowSwitchT -= dt;
+          defFormTick(f, dt, setYellowForm);
+          defFormPendingTick(f, dt, setYellowForm, '_yellowPendingForm', '_yellowRig');
           // CLIPES tail_wing_* EM CAMADA (modelos atualizados):
           // idle parado, guard defendendo, move andando/dash/golpe
           var yRig = f._yellowRig && f._yellowRig[yellowFormOf(f)];
@@ -68590,7 +68917,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             f.group.rotation.y = prevRot; f.group.position.copy(prevPos);
             f['_sitriksFormFails_' + form] = 0;
             applySitriksFormVisual(f);
-            if (f._sitriksPendingForm === form) { f._sitriksPendingForm = null; setSitriksForm(f, form, 'jogador'); }
+            if (f._sitriksPendingForm === form) setSitriksForm(f, form, 'jogador'); // pendente so limpa ao entrar (setter/tick)
           } catch (e) {
             if (prev) { sitriksApplyRig(f, prev); f.group.rotation.y = prevRot; if (prevPos) f.group.position.copy(prevPos); }
             if (model.parent) model.parent.remove(model);
@@ -68737,20 +69064,34 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         if (!f || f.name !== 'Sitriks') return false;
         if (form !== 'base' && form !== 'beta' && form !== 'entidade0') return false;
         ensureSitriksFx(f);
+        if (form === 'base') { f._sitriksPendingForm = null; f._defFormPendingT = 0; } // BASE cancela pedido pendente
         if (origem !== 'reset' && origem !== 'entrada') {
-          if (fightPhase === 'ko' || fightPhase === 'victory') return false;
-          if (f.ult || f.grabAtk || f.grabT > 0 || f.ultHoldT > 0) return false;
-          if (f.entGuard || f.entWalk) return false;
-          if (f._sitriksSwitchT > 0) return false;
+          if (fightPhase === 'ko' || fightPhase === 'victory') { f._sitriksPendingForm = null; f._defFormPendingT = 0; return false; }
+          if (f.ult || f.grabAtk || f.grabT > 0 || f.ultHoldT > 0 || f.entGuard || f.entWalk || f._sitriksSwitchT > 0) {
+            // instante ocupado: enfileira em vez de perder o pedido;
+            // defFormPendingTick tenta de novo e so cobra ao entrar
+            if (form !== 'base' && origem === 'jogador' && form !== sitriksFormOf(f)) {
+              if (f._sitriksPendingForm !== form) { f._sitriksPendingForm = form; f._defFormPendingT = 0; }
+            }
+            return false;
+          }
         }
         if (form === sitriksFormOf(f) && origem === 'jogador') return false;
+        var sCheck = defFormCheck(f, form, origem);
+        if (!sCheck.ok) {
+          if (origem === 'jogador' && sCheck.reason === 'energia' && typeof showNoEnergy === 'function')
+            showNoEnergy(f, 'forma ' + (form === 'beta' ? 'BETA SINCRO (2 barras)' : 'ENTIDADE 0 (3 barras)'));
+          return false;
+        }
         if (form !== 'base' && !(f._sitriksRig && f._sitriksRig[form])) {
-          f._sitriksPendingForm = form; // troca sozinho quando baixar
+          f._sitriksPendingForm = form; f._defFormPendingT = 0; // troca sozinho quando baixar
           f['_sitriksFormFails_' + form] = 0;
           loadSitriksForms(f);
           if (origem === 'jogador') versusBanner('Sitriks: forma ' + (form === 'beta' ? 'BETA SINCRO' : 'ENTIDADE 0') + ' ainda carregando…');
           return false;
         }
+        defFormApply(f, form, origem); // custo sai so com a forma entrando
+        if (f._sitriksPendingForm === form) { f._sitriksPendingForm = null; f._defFormPendingT = 0; }
         f.sitriksForm = form;
         f._sitriksHidden = false;
         hideSitriksFx(f);
@@ -68758,7 +69099,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         // nomes estilizados dos ultimates da forma nova decodificados
         // ja na troca, pra nao chegarem atrasados no banner
         if (typeof prewarmUltNameImgs === 'function') { try { prewarmUltNameImgs(); } catch (e) { /* banner carrega na hora */ } }
-        if (origem === 'jogador') {
+        if (origem === 'jogador' || origem === 'dreno') {
           // troca sem invencibilidade nova, recuperacao curta
           f.atk = null; f.spc = null; f.dash = null;
           f._sitriksSwitchT = 0.45; f.recoverT = Math.max(f.recoverT || 0, 0.45);
@@ -68781,10 +69122,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           !(typeof cpuViewActive !== 'undefined' && cpuViewActive);
         el.classList.toggle('show', !!show);
         if (show) {
-          var form = sitriksFormOf(tf);
-          el.querySelectorAll('.sitriks-form').forEach(function (b) {
-            b.classList.toggle('on', b.getAttribute('data-form') === form);
-          });
+          defFormUi(el, tf, 'sitriks-form');
         }
       }
       function hideSitriksFx(f) {
@@ -68816,7 +69154,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         if (!f) return;
         hideSitriksFx(f);
         if (f.name === 'Sitriks') {
-          f.sitriksForm = 'base'; f._sitriksHidden = false;
+          f.sitriksForm = 'base'; f._sitriksHidden = false; f._sitriksPendingForm = null; f._defFormPendingT = 0; f._defFormFuel = 0; f._defFormFuelMax = 0; f._defFormCd = 0;
           applySitriksFormVisual(f);
           if (f._sitriksFx) {
             f._sitriksFx.aura.visible = false;
@@ -68850,7 +69188,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         opts = opts || {};
         var hits = def.hits && def.hits.length ? def.hits : [def.dmg];
         var dmg = hits[Math.min(idx, hits.length - 1)];
-        var clone = { dmg: dmg, push: def.push, react: def.react, power: def.power, type: def.type, h: def.h, label: def.label };
+        var clone = { dmg: dmg, push: def.push, react: def.react, power: def.power, type: def.type, h: def.h, label: def.label, id: def.id, _spcKey: def._spcKey };
         var form = sitriksFormOf(f);
         var o = { multi: hits.length > 1, color: new THREE.Color(form === 'entidade0' ? 0xffffff : sitriksFormDef(f).colorLight) };
         for (var k in opts) o[k] = opts[k];
@@ -69300,6 +69638,8 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           loadSitriksForms(f); // Beta/Entidade baixam com prioridade+retry
           if (sitriksFormOf(f) !== 'entidade0') attachSitriksGuitar(f); // retry ate prender na mao da forma atual (base/Beta)
           if (f._sitriksSwitchT > 0) f._sitriksSwitchT -= dt;
+          defFormTick(f, dt, setSitriksForm);
+          defFormPendingTick(f, dt, setSitriksForm, '_sitriksPendingForm', '_sitriksRig');
           // Efeitos/animacao do arquivo do Claude nas 3 formas:
           // presenca (aura Beta/Entidade 100% do tempo, olho da
           // guitarra na base, olhos brancos na Entidade 0),
@@ -69756,7 +70096,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             f['_bleeimFormFails_' + form] = 0;
             applyBleeimFormVisual(f);
             bleeimWarmForm(f, form); // GPU pronta antes do toque: trocar nao congela
-            if (f._bleeimPendingForm === form) { f._bleeimPendingForm = null; setBleeimForm(f, form, 'jogador'); }
+            if (f._bleeimPendingForm === form) setBleeimForm(f, form, 'jogador'); // pendente so limpa ao entrar (setter/tick)
           } catch (e) {
             if (prev) { bleeimApplyRig(f, prev); f.group.rotation.y = prevRot; if (prevPos) f.group.position.copy(prevPos); }
             if (model.parent) model.parent.remove(model);
@@ -69801,20 +70141,34 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         if (!f || f.name !== 'Bleeim') return false;
         if (form !== 'base' && form !== 'cosmic' && form !== 'desastre') return false;
         ensureBleeimFx(f);
+        if (form === 'base') { f._bleeimPendingForm = null; f._defFormPendingT = 0; } // BASE cancela pedido pendente
         if (origem !== 'reset' && origem !== 'entrada') {
-          if (fightPhase === 'ko' || fightPhase === 'victory') return false;
-          if (f.ult || f.grabAtk || f.grabT > 0 || f.ultHoldT > 0) return false;
-          if (f.entGuard || f.entWalk) return false;
-          if (f._bleeimSwitchT > 0) return false;
+          if (fightPhase === 'ko' || fightPhase === 'victory') { f._bleeimPendingForm = null; f._defFormPendingT = 0; return false; }
+          if (f.ult || f.grabAtk || f.grabT > 0 || f.ultHoldT > 0 || f.entGuard || f.entWalk || f._bleeimSwitchT > 0) {
+            // instante ocupado: enfileira em vez de perder o pedido;
+            // defFormPendingTick tenta de novo e so cobra ao entrar
+            if (form !== 'base' && origem === 'jogador' && form !== bleeimFormOf(f)) {
+              if (f._bleeimPendingForm !== form) { f._bleeimPendingForm = form; f._defFormPendingT = 0; }
+            }
+            return false;
+          }
         }
         if (form === bleeimFormOf(f) && origem === 'jogador') return false;
+        var bCheck = defFormCheck(f, form, origem);
+        if (!bCheck.ok) {
+          if (origem === 'jogador' && bCheck.reason === 'energia' && typeof showNoEnergy === 'function')
+            showNoEnergy(f, 'forma ' + (form === 'cosmic' ? 'COSMIC (2 barras)' : 'DESASTRE (3 barras)'));
+          return false;
+        }
         if (form !== 'base' && !(f._bleeimRig && f._bleeimRig[form])) {
-          f._bleeimPendingForm = form; // troca sozinho quando baixar
+          f._bleeimPendingForm = form; f._defFormPendingT = 0; // troca sozinho quando baixar
           f['_bleeimFormFails_' + form] = 0;
           loadBleeimForms(f);
           if (origem === 'jogador') versusBanner('Bleeim: forma ' + (form === 'cosmic' ? 'COSMIC' : 'DESASTRE') + ' ainda carregando…');
           return false;
         }
+        defFormApply(f, form, origem); // custo sai so com a forma entrando
+        if (f._bleeimPendingForm === form) { f._bleeimPendingForm = null; f._defFormPendingT = 0; }
         f.bleeimForm = form;
         f._bleeimHidden = false;
         hideBleeimFx(f);
@@ -69822,7 +70176,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         // nomes estilizados dos ultimates da forma nova decodificados
         // ja na troca, pra nao chegarem atrasados no banner
         if (typeof prewarmUltNameImgs === 'function') { try { prewarmUltNameImgs(); } catch (e) { /* banner carrega na hora */ } }
-        if (origem === 'jogador') {
+        if (origem === 'jogador' || origem === 'dreno') {
           // troca sem invencibilidade nova, recuperacao curta
           f.atk = null; f.spc = null; f.dash = null;
           f._bleeimSwitchT = 0.45; f.recoverT = Math.max(f.recoverT || 0, 0.45);
@@ -69847,10 +70201,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           !(typeof cpuViewActive !== 'undefined' && cpuViewActive);
         el.classList.toggle('show', !!show);
         if (show) {
-          var form = bleeimFormOf(tf);
-          el.querySelectorAll('.bleeim-form').forEach(function (b) {
-            b.classList.toggle('on', b.getAttribute('data-form') === form);
-          });
+          defFormUi(el, tf, 'bleeim-form');
         }
       }
       function hideBleeimFx(f) {
@@ -69865,7 +70216,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         if (!f) return;
         hideBleeimFx(f);
         if (f.name === 'Bleeim') {
-          f.bleeimForm = 'base'; f._bleeimHidden = false;
+          f.bleeimForm = 'base'; f._bleeimHidden = false; f._bleeimPendingForm = null; f._defFormPendingT = 0; f._defFormFuel = 0; f._defFormFuelMax = 0; f._defFormCd = 0;
           f._bleeimMonarcaFxT = 0;
           applyBleeimFormVisual(f);
           if (f._bleeimFx && f._bleeimFx.claude) { f._bleeimFx.claude.clear(); f._bleeimFx._key = null; }
@@ -69879,7 +70230,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         opts = opts || {};
         var hits = def.hits && def.hits.length ? def.hits : [def.dmg];
         var dmg = hits[Math.min(idx, hits.length - 1)];
-        var clone = { dmg: dmg, push: def.push, react: def.react, power: def.power, type: def.type, h: def.h, label: def.label };
+        var clone = { dmg: dmg, push: def.push, react: def.react, power: def.power, type: def.type, h: def.h, label: def.label, id: def.id, _spcKey: def._spcKey };
         var form = bleeimFormOf(f);
         var o = { multi: hits.length > 1, color: new THREE.Color(form === 'desastre' ? 0xdd99ff : bleeimFormDef(f).colorLight) };
         for (var k in opts) o[k] = opts[k];
@@ -70105,6 +70456,8 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           ensureBleeimFx(f);
           loadBleeimForms(f); // Cosmic/Desastre baixam com prioridade+retry
           if (f._bleeimSwitchT > 0) f._bleeimSwitchT -= dt;
+          defFormTick(f, dt, setBleeimForm);
+          defFormPendingTick(f, dt, setBleeimForm, '_bleeimPendingForm', '_bleeimRig');
           if (f._bleeimMonarcaFxT > 0) f._bleeimMonarcaFxT -= dt;
           // PASSIVA Vontade do Monarca (arquivo: 14 s, trava 0,80 s):
           // comando com eco cosmico na cor da forma, sem voz inventada
@@ -73076,13 +73429,13 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             spawnSparks(contact, f.fxColor, 12, 1.9);
             spawnFlash(contact, f.fxColor, 0.6);
           }
-          dealDamage(f, foe, pr.dmg || 0, { blocked: true, arrow: true });
+          dealDamage(f, foe, pr.dmg || 0, { blocked: true, arrow: true, special: !!pr.shotKind, spcKey: pr.shotKind ? 'Asif:' + pr.shotKind : null }); // especial magico da Asif: chave p/ Neutralizacao do Sitriks
           return;
         }
         foe.reactT = foe.reactDur = def.react || 0.25;
         foe.pushVel = f.facing * (def.push || 2);
         foe.atk = null; foe.spc = null; foe.dash = null;
-        dealDamage(f, foe, pr.dmg || 0, { arrow: true });
+        dealDamage(f, foe, pr.dmg || 0, { arrow: true, special: !!pr.shotKind, spcKey: pr.shotKind ? 'Asif:' + pr.shotKind : null }); // idem, acerto limpo
         // básico aéreo de projétil (flecha/tiro diagonal): pra cima
         if (def.h === 'air' && !pr.shotKind && foe.hp > 0 && fightPhase === 'fight') launchFoeUp(foe, f.facing, def.power);
         if (pr.effect === 'paralyse' && foe.hp > 0) {
@@ -73093,7 +73446,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           if (!asifHitFx) spawnFlash(new THREE.Vector3(foe.x, foe.y + 1.0, 0), f.fxColor, 1.25);
         }
         if (pr.effect === 'burning' && foe.hp > 0) {
-          foe.burnT = 3.0; foe.burnTick = 0; foe.burnTicks = 6; foe.burnBy = f; // Lótus: Burning queima por 3 segundos (6 ticks de 3)
+          foe.burnT = 3.0; foe.burnTick = 0; foe.burnTicks = 6; foe.burnBy = f; foe._burnSpcKey = 'Asif:burning'; // Lótus: Burning queima por 3 segundos (6 ticks de 3)
           if (!asifHitFx) spawnFlash(new THREE.Vector3(foe.x, foe.y + 1.0, 0), f.fxColor, 1.1);
         }
         if (asifHitFx) asifAnimArrowHit(pr, contact.x, pr.y, false); // burst + status (paralyse/burning) da camada
@@ -74470,7 +74823,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
                 pr._reedHit = bres;
                 // acertou limpo: as chamas do Tartaro seguem queimando
                 // 4 s (mesma queimadura da soltura do agarrao)
-                if (bres === 'hit' && foe.hp > 0) { foe.burnT = 4.0; foe.burnTick = 0; foe.burnTicks = 8; foe.burnBy = pr.owner; if (foe.tartaroFx) foe.tartaroFx.burst = 0.85; }
+                if (bres === 'hit' && foe.hp > 0) { foe.burnT = 4.0; foe.burnTick = 0; foe.burnTicks = 8; foe.burnBy = pr.owner; foe._burnSpcKey = 'Reed:tartaro'; if (foe.tartaroFx) foe.tartaroFx.burst = 0.85; }
                 playTartaroFlames();
                 if (!pr._reedTrack) {
                   spawnSparks(bcontact, TARTARO_COLOR, 34, 3.8);
@@ -77760,10 +78113,10 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         // lançaria o mesmo TypeError que travava a tela no fim do round
         var sdef = f.spc.def;
         // agarrão ignora a defesa: dano cheio ao soltar
-        dealDamage(f, foe, SPC.Reed.tartaro.dmg, { full: true });
+        dealDamage(f, foe, SPC.Reed.tartaro.dmg, { full: true, special: true, spcKey: 'Reed:tartaro' }); // especial magico: Neutralizacao do Sitriks
         // queimadura continua (Pedro): as chamas do Tartaro seguem
         // queimando por 4 s depois de soltar (8 ticks de 3 = 24)
-        if (foe.hp > 0) { foe.burnT = 4.0; foe.burnTick = 0; foe.burnTicks = 8; foe.burnBy = f; }
+        if (foe.hp > 0) { foe.burnT = 4.0; foe.burnTick = 0; foe.burnTicks = 8; foe.burnBy = f; foe._burnSpcKey = 'Reed:tartaro'; }
         foe.grabT = 0; foe.grabBy = null;
         if (foe.hp > 0 && !foe.koDown) { // soltou vivo: reage em pe, sem queda de K.O.
           foe.downT = 0; foe.downDur = 0; foe.downLying = false; foe.downKo = false; foe.fallAng = 0;
@@ -84017,6 +84370,10 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
       });
       var energyMsgEl = document.getElementById('energyMsg');
       function gainEnergy(f, amt) {
+        // Vantagem do Bleeim (Pedro, 26/12/2026, so teste):
+        // a barra dele enche 30% mais rapido que o normal em
+        // todo ganho de energia (batendo, apanhando, defendendo).
+        if (f && f.name === 'Bleeim' && amt > 0) amt = amt * 1.30;
         f.energy = Math.max(0, Math.min(ENERGY_MAX, f.energy + amt));
       }
       // HUD com cache (performance): updateHUD roda todo frame, mas
@@ -84794,7 +85151,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           if (Math.random() < dt * 18) passiveSparks(f, 0x76ff03, 3);
           while (f._lokiVenomTick >= 0.5 && f.hp > 0) {
             f._lokiVenomTick -= 0.5;
-            if (f._lokiVenomBy) dealDamage(f._lokiVenomBy, f, 4, { full: true, exact: true, noEnergy: true, noReflect: true, noCombo: true, passive: true });
+            if (f._lokiVenomBy) dealDamage(f._lokiVenomBy, f, 4, { full: true, exact: true, noEnergy: true, noReflect: true, noCombo: true, passive: true, magicSpcKey: 'Loki:venomLie' }); // tick do Venom Lie: metade no Sitriks
             if (fightPhase !== 'fight') return;
           }
           if (f._lokiVenomT <= 0) f._lokiVenomBy = null;
@@ -85043,6 +85400,53 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         f.fallAng = 0; f.koFloorY = 0; f.action = 'down';
         return true;
       }
+      // Especiais de MAGIA pra Neutralizacao do Sitriks (Pedro,
+      // 26/12/2026, so teste): energia/mana/elemento/sobrenatural
+      // (projetil, onda, feixe, chama, raio, escuridao, luz,
+      // portal/ilusao, clone de energia, agua/vortice, vento,
+      // raiz runica, cristal, alma). Fora da lista = fisico:
+      // contato de corpo/arma, arma arremessada, dash cortando,
+      // mordida, pancada, giro de arma, investida, pisada.
+      var MAGIC_SPECIAL_KEYS = {
+        'Reed:antares': 1, 'Reed:impacto': 1, 'Reed:tartaro': 1,
+        'Killios:brachius': 1,
+        'Asif:paralyse': 1, 'Asif:burning': 1, 'Asif:destroyer': 1,
+        'Eve:cannon': 1, 'Eve:repulsion': 1, 'Eve:seal': 1,
+        'Calypsus:espada': 1, 'Calypsus:pistola': 1, 'Calypsus:esmeralda': 1,
+        'Horus:eternal': 1, 'Horus:extinction': 1, 'Horus:solar': 1,
+        'Exel:hands': 1, 'Exel:scythe': 1, 'Exel:arm': 1,
+        'Thanatos:soulReap': 1, 'Thanatos:execution': 1,
+        'Uriel:purification': 1, 'Uriel:sacredFlame': 1, 'Uriel:endImpurity': 1,
+        'Anubis:duatArrow': 1, 'Anubis:infiniteMirror': 1, 'Anubis:finalRift': 1,
+        'Zeus:kingsDischarge': 1, 'Zeus:kingsWrath': 1,
+        'Odin:goldenWave': 1, 'Odin:ravenSword': 1, 'Odin:huginSlash': 1, 'Odin:garm': 1, 'Odin:hrungnir': 1, 'Odin:ragnarok': 1,
+        'Sun:monkeyClones': 1,
+        'Poseidon:oceanWave': 1, 'Poseidon:abyssVortex': 1,
+        'Athena:goldenSlash': 1, 'Athena:firmamentFall': 1, 'Athena:aegisStorm': 1,
+        'Eris:discordSpheres': 1, 'Eris:goldenApple': 1,
+        'Hella:helheimChains': 1, 'Hella:deadQueenBlade': 1, 'Hella:furyOfHelheim': 1,
+        'Loki:liarsMirage': 1, 'Loki:venomLie': 1, 'Loki:falseGod': 1,
+        'Fujin:danceOfAThousandCuts': 1, 'Fujin:stormTornado': 1, 'Fujin:windBlade': 1,
+        'Seth:manaBlock': 1, 'Seth:crimsonWave': 1,
+        'Mowang:homeRunAzul': 1,
+        'Hades:hellfireWave': 1, 'Hades:hellImpact': 1, 'Hades:soulBurn': 1, 'Hades:tartarusImpact': 1, 'Hades:tartarusPhantom': 1, 'Hades:azureHellThrust': 1, 'Hades:tartarusImpactV2': 1, 'Hades:soulImpale': 1,
+        'Cerberus:hatredHowl': 1,
+        'Ymeris:purpleChains': 1,
+        'Maegus:blueWave': 1,
+        'Guardiao:goldenRoar': 1, 'Guardiao:coreGuard': 1,
+        'Apollo:solarAegis': 1, 'Apollo:solarOrbs': 1,
+        'Tupa:stormLightning': 1, 'Tupa:mothersRoots': 1, 'Tupa:skullCollector': 1, 'Tupa:songOfTheSky': 1, 'Tupa:stormWings': 1, 'Tupa:blueFlamePounce': 1, 'Tupa:jaguarRoar': 1, 'Tupa:amazonClaws': 1,
+        'Yellow:thunderRush': 1, 'Yellow:raijuBreak': 1, 'Yellow:cyanHowl': 1, 'Yellow:packLightning': 1, 'Yellow:dragonBreath': 1, 'Yellow:wingStorm': 1,
+        'Sitriks:sonicRift': 1, 'Sitriks:nullChord': 1, 'Sitriks:oliversBite': 1, 'Sitriks:cosmicNullWave': 1, 'Sitriks:syncroRush': 1, 'Sitriks:syncroNova': 1, 'Sitriks:voidDevour': 1, 'Sitriks:cosmicVacuum': 1, 'Sitriks:existenceErasure': 1,
+        'Bleeim:cosmicLightWave': 1, 'Bleeim:cosmicClones': 1, 'Bleeim:lightAbsorption': 1, 'Bleeim:cosmicBeam': 1, 'Bleeim:spacetimeRush': 1, 'Bleeim:cosmicNova': 1, 'Bleeim:cosmicSphere': 1, 'Bleeim:disasterWave': 1, 'Bleeim:disasterRush': 1, 'Bleeim:schrodingerEscape': 1, 'Bleeim:cosmicHeartPulse': 1
+      };
+      function isMagicSpecialHit(atk, opts) {
+        opts = opts || {};
+        if (!atk || opts.ult || opts.basic || opts.grab) return false;
+        if (opts.passive && !opts.magicSpcKey) return false; // tick de especial magico (queimadura/veneno/apodrecimento) conta; passiva pura nao
+        var key = opts.spcKey || opts.magicSpcKey || (atk.spc ? atk.name + ':' + atk.spc.id : null);
+        return !!(key && MAGIC_SPECIAL_KEYS[key]);
+      }
       function dealDamage(atk, def, raw, opts) {
         opts = opts || {};
         if (!raw || fightPhase !== 'fight' || poseMode) return 0;
@@ -85059,13 +85463,14 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         if (atk.odinStealT > 0) raw = raw * 1.5;
         // PASSIVAS de dano (nunca em dano passivo/continuo)
         var passiveClean = !opts.passive && !opts.noCombo && atk !== def;
-        // PASSIVA do Sitriks — Neutralizacao (ficha/arquivo):
-        // especial/ultimate de energia/magia causa 35% menos nele
-        // (provisorio do arquivo) e a energia se desfaz em faisca
-        // azul neon; basico, agarrao e golpe fisico nao anulam.
-        if (passiveClean && def.name === 'Sitriks' && !opts.basic && !opts.grab &&
-            (opts.special || opts.ult || atk.spc || atk.ult)) {
-          raw = raw * 0.65;
+        // PASSIVA do Sitriks — Neutralizacao (Pedro, 26/12/2026,
+        // so teste; substitui o provisorio amplo de -35% em
+        // especial/ultimate de energia): especial de MAGIA
+        // (lista MAGIC_SPECIAL_KEYS) contra ele faz METADE do
+        // dano, inclusive o chip defendido. Basico, agarrao,
+        // especial fisico e ultimate NAO reduzem.
+        if ((passiveClean || opts.magicSpcKey) && atk !== def && def.name === 'Sitriks' && isMagicSpecialHit(atk, opts)) {
+          raw = raw * 0.5;
           if (typeof passiveSparks === 'function') passiveSparks(def, 0x00e5ff, 14);
           if (typeof sitriksClaudeFx === 'function' && typeof ensureSitriksFx === 'function' &&
               !(def._sitNeutralFxT > 0)) {
@@ -85236,6 +85641,17 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
               if (stealEl) { stealEl.textContent = 'LIFE STEAL +' + Math.max(1, Math.round(stealHeal)); stealEl.classList.add('show'); }
               passiveSparks(atk, 0xff2a1a, 6); // aviso discreto, sem som novo
             }
+          }
+          // Vantagem do Bleeim (Pedro, 26/12/2026, so teste):
+          // acertou especial limpo, recupera 10 de vida, 1 vez
+          // por especial (multi-acerto nao empilha: trava de
+          // 1,2 s). Defendido/parry nao cura.
+          if (!blocked && passiveClean && atk.name === 'Bleeim' && opts.special &&
+              comboDmg > 0 && atk.hp > 0 && atk.hp < atk.maxHp &&
+              perfT >= (atk._bleeimHealUntil || 0)) {
+            atk._bleeimHealUntil = perfT + 1.2;
+            atk.hp = Math.min(atk.maxHp, atk.hp + 10);
+            passiveSparks(atk, 0xffcc00, 8); // aviso discreto, sem som novo
           }
           if (!blocked && passiveClean) {
             if (atk.name === 'Asif' && opts.arrow && !def._lotusConsumed) { def._lotusMarkT = 6; if (asifAnimOn(atk)) asifAnimMark(atk, def, true, false); else passiveSparks(def, 0xff2d95, 12); } // petala da camada marca o oponente
@@ -91908,6 +92324,12 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         updateHUD: updateHUD, getFighters: function () { return fighters; },
         getMobileTarget: function () { return mobileTarget; },
         startMatch: startMatch, startRound: startRound, endRound: endRound, PASSIVES: PASSIVES, updatePassives: updatePassives, resetPassives: resetPassives, rosterAll: rosterAll,
+        defFormCheck: defFormCheck, defFormApply: defFormApply, defFormTick: defFormTick, defCpuFormChoice: defCpuFormChoice,
+        yellowTryRewind: yellowTryRewind, yellowRewindDecide: yellowRewindDecide, yellowRewindStep: yellowRewindStep,
+        defFormOf: defFormOf, defFormSecondsLeft: defFormSecondsLeft, defFormPendingOf: defFormPendingOf,
+        setYellowForm: setYellowForm, setSitriksForm: setSitriksForm, setBleeimForm: setBleeimForm,
+        gainEnergy: gainEnergy, isMagicSpecialHit: isMagicSpecialHit, MAGIC_SPECIAL_KEYS: MAGIC_SPECIAL_KEYS,
+        DEF_FORM_COST: DEF_FORM_COST, DEF_FORM_SECONDS: DEF_FORM_SECONDS, DEF_FORM_COOLDOWN: DEF_FORM_COOLDOWN,
         skipIntro: function () { finishCine(); },
         skipRequest: function () { return requestSkipIntro(true); },
         getIntroState: function () {
@@ -92254,6 +92676,25 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           ultP: DP.ultP * (ponteHard ? 0.96 : 0.90), dmgMul: DP.dmgMul };
         // ocupado ou apanhando: não decide nada novo neste ciclo
         if (f.atk || f.spc || f.ult || f.dash || f.reactT > 0 || f.grabT > 0 || f.ultHoldT > 0 || f.grabAtk || f.downT > 0) return;
+        // Defensores CPU (Pedro, 26/12/2026): a decisao de forma
+        // vem ANTES do ultimate — senao a CPU com 2/3 barras gastava
+        // tudo em ult2/ult3 e nunca transformava (provado ao vivo:
+        // Yellow CPU com barra cheia reposta ficou na base). Mesma
+        // regra do jogador via defCpuFormChoice/set*Form: sem barra
+        // fica na base, na espera nao transforma, da 3a nao desce
+        // pra 2a. So rola quando subir e possivel (base com 2+
+        // barras ou 2a forma com 3), pra nao virar spam de retorno.
+        if (!(typeof teamActive !== 'undefined' && teamActive) && (f.name === 'Yellow' || f.name === 'Sitriks' || f.name === 'Bleeim') &&
+            !f.atk && !f.spc && !f.ult && !f.grabAtk && f.grabT <= 0 &&
+            Math.random() < 0.50 * (DP.formP || 1)) {
+          var defFormsAi = f.name === 'Yellow' ? ['base', 'wolf', 'dragon']
+            : f.name === 'Sitriks' ? ['base', 'beta', 'entidade0'] : ['base', 'cosmic', 'desastre'];
+          var defTierAi = defFormTier(f, defFormOf(f));
+          if ((defTierAi === 0 && f.energy >= 200) || (defTierAi === 1 && f.energy >= 300)) {
+            var defChoiceAi = defCpuFormChoice(f, defFormsAi);
+            if (defChoiceAi && defChoiceAi !== 'base') { inp.weaponBtn = defChoiceAi; return; }
+          }
+        }
         if (foe.downT > 0.35) {
           // espera levantar na distância da personalidade: pressão
           // cola, atirador/estrategista mantém o espaço dele
@@ -92569,9 +93010,8 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             // Sitriks IA: troca de forma em momento seguro sem
             // spam e usa o especial da forma conforme distancia
             if (!f.atk && !f.spc && !f.ult && !f.grabAtk && f.grabT <= 0 && Math.random() < 0.06 * (DP.formP || 1)) {
-              var sforms = ['base', 'beta', 'entidade0'];
-              inp.weaponBtn = sforms[Math.floor(Math.random() * 3)];
-              return;
+              var sChoice = defCpuFormChoice(f, ['base', 'beta', 'entidade0']);
+              if (sChoice) { inp.weaponBtn = sChoice; return; }
             }
             var sspc = SITRIKS_SPC_ORDER[sitriksFormOf(f)];
             if (adx > 2.4 && adx <= 4.6 && r < 0.42 * DP.spcP) { inp.spcBtn = Math.random() < 0.55 ? sspc[0] : sspc[1]; return; }
@@ -92581,9 +93021,8 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             // Bleeim IA: troca de forma em momento seguro sem
             // spam e usa o especial da forma conforme distancia
             if (!f.atk && !f.spc && !f.ult && !f.grabAtk && f.grabT <= 0 && Math.random() < 0.06 * (DP.formP || 1)) {
-              var bforms = ['base', 'cosmic', 'desastre'];
-              inp.weaponBtn = bforms[Math.floor(Math.random() * 3)];
-              return;
+              var bChoice = defCpuFormChoice(f, ['base', 'cosmic', 'desastre']);
+              if (bChoice) { inp.weaponBtn = bChoice; return; }
             }
             var bspc = BLEEIM_SPC_ORDER[bleeimFormOf(f)];
             if (adx > 2.4 && adx <= 4.6 && r < 0.42 * DP.spcP) { inp.spcBtn = Math.random() < 0.55 ? bspc[0] : bspc[3]; return; }
@@ -92593,9 +93032,8 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
             // Yellow IA: troca de forma em momento seguro (no
             // Insano, mais decidida) e especial da forma
             if (!f.atk && !f.spc && !f.ult && !f.grabAtk && f.grabT <= 0 && Math.random() < 0.06 * (DP.formP || 1)) {
-              var yforms = ['base', 'wolf', 'dragon'];
-              inp.weaponBtn = yforms[Math.floor(Math.random() * 3)];
-              return;
+              var yChoice = defCpuFormChoice(f, ['base', 'wolf', 'dragon']);
+              if (yChoice) { inp.weaponBtn = yChoice; return; }
             }
             var yspc = YELLOW_SPC_ORDER[yellowFormOf(f)];
             if (adx > 2.4 && adx <= 4.6 && r < 0.42 * DP.spcP) { inp.spcBtn = Math.random() < 0.55 ? yspc[0] : yspc[1]; return; }
@@ -93051,7 +93489,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           f.burnT -= dt; f.burnTick += dt;
           while (f.burnTick >= 0.5 && f.burnTicks > 0 && f.hp > 0) {
             f.burnTick -= 0.5; f.burnTicks--;
-            if (f.burnBy) dealDamage(f.burnBy, f, 3, { full: true, noReflect: true });
+            if (f.burnBy) dealDamage(f.burnBy, f, 3, { full: true, noReflect: true, magicSpcKey: f._burnSpcKey || null }); // tick do especial magico: metade no Sitriks
             if (f.burnBy && typeof urielAnimOn === 'function' && urielAnimOn(f.burnBy)) urielAnimImpact(f.burnBy, 'burn', f.x, f.y + 0.9, 0.05, false); // tick da Celestial Burn da camada
             else if (!(f.burnBy && asifAnimOn(f.burnBy))) spawnSparks(new THREE.Vector3(f.x, f.y + 0.9, 0), new THREE.Color(0xff2d95), 6, 1.2); // chamas da camada no Burning
             if (fightPhase !== 'fight') return;

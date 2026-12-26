@@ -5215,12 +5215,12 @@
          Online Asif, Chat Calypsus, Perfil Eve): UMA coluna na
          área livre da direita, centrada na vertical — título
          PONTE INFINITA, fio ornamental, legenda de atravessar
-         lutando etapa por etapa até Odin, Cerberus e Zeus por último e UM botão só,
+         lutando etapa por etapa até Odin e Zeus por último e UM botão só,
          ATRAVESSAR A PONTE (textos aprovados por Pedro: o modo
          Torre virou Ponte Infinita, atravessando etapa por etapa
          em vez de andar), que leva à escolha de lutador atual do
-         modo, com 23 etapas, Odin, Cerberus e Zeus por último
-         (com Reed, sem Cerberus: Odin e Zeus) e prêmios como já estavam.
+         modo, com a escada do mais fraco ao mais forte, Odin e Zeus por último
+         (Cerberus e pacote especial fora da Ponte) e prêmios como já estavam.
          Nada cobre rosto, cabelo, mão nem o relâmpago do Zeus:
          fitTowerFrame ancora a coluna depois do corpo dele em
          qualquer proporção, e o VOLTAR fica no canto superior
@@ -9548,6 +9548,71 @@
       #app.ls-on footer .tbtn.spc.cooling, #app.ls-on footer .tbtn.ult.cooling,
       #app.ls-on footer .tbtn.dash.cooling { opacity: 0.55; }
       #app.ls-on footer .tbtn.ult.ready { box-shadow: 0 0 10px rgba(255,205,80,0.50); }
+      /* ===== TORNEIO ONLINE (Pedro, 26/12/2026, so no TESTE) =====
+         Tela antes da selecao com a arte nova aprovada do Uriel
+         (opcao 2, Purificacao). A arte ocupa centro/direita, entao
+         a coluna diagramada do Carteirinha fica na faixa livre da
+         esquerda/baixo, translucida, sem cobrir o Uriel. Botao
+         parado nao brilha: brilho dourado so no clique. */
+      #tourneyScreen { position:absolute; inset:0; z-index:16; overflow:hidden; visibility:hidden; pointer-events:none; background:#04101f; contain:layout paint; }
+      #tourneyScreen.show { visibility:visible; pointer-events:auto; }
+      .tn-ambient { position:absolute; left:-4%; top:-4%; width:50%; height:50%; object-fit:cover; transform-origin:0 0; scale:2.16; filter:blur(10px) brightness(.5) saturate(1.25); }
+      .tn-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:62% 38%; scale:1.045; will-change:transform; }
+      html.px-off .tn-art { scale:1; }
+      .tn-veil { position:absolute; inset:-4%; pointer-events:none; opacity:.62; will-change:transform;
+        background:radial-gradient(ellipse 42% 60% at 12% 88%, rgba(0,170,255,.28), transparent 70%),
+                   radial-gradient(ellipse 38% 48% at 88% 10%, rgba(255,190,70,.20), transparent 70%),
+                   linear-gradient(90deg, rgba(2,10,24,.72), rgba(2,10,24,.18) 46%, rgba(2,10,24,.34)); }
+      html.px-off .tn-veil { display:none; }
+      .tn-ui { position:absolute; z-index:5; left:max(12px, env(safe-area-inset-left,0px)); top:64px; bottom:max(10px, env(safe-area-inset-bottom,0px));
+        width:min(430px, 44vw); display:flex; flex-direction:column; gap:8px; box-sizing:border-box; will-change:transform; }
+      .tn-title { font-family:Georgia,'Times New Roman',serif; font-weight:700; letter-spacing:.24em; color:#fff3cf;
+        font-size:clamp(20px, min(5.4vh,3.6vw), 40px); text-shadow:0 2px 10px rgba(0,0,0,.95), 0 0 18px rgba(80,190,255,.45); }
+      .tn-sub { color:#f3e7c3; font-size:clamp(11px, min(2.4vh,1.7vw), 15px); line-height:1.35; text-shadow:0 1px 6px rgba(0,0,0,.95); background:linear-gradient(180deg, rgba(4,18,38,.72), rgba(3,8,20,.78)); border:1px solid rgba(255,226,160,.4); border-radius:4px 14px 4px 14px; padding:8px 10px; }
+      .tn-panel { flex:0 1 auto; min-height:0; overflow-y:auto; scrollbar-width:thin; padding:10px 12px; box-sizing:border-box;
+        background:linear-gradient(180deg, rgba(4,18,38,.78), rgba(3,8,20,.84)); border:1px solid rgba(255,226,160,.5);
+        border-radius:4px 16px 4px 16px; box-shadow:inset 0 1px 0 rgba(255,243,207,.28), 0 8px 22px rgba(0,0,0,.45); color:#f3e7c3;
+        font-size:clamp(12px, min(2.5vh,1.8vw), 15px); line-height:1.45; }
+      .tn-panel h3 { margin:8px 0 4px; font-family:Georgia,serif; letter-spacing:.18em; color:#ffe29a; font-size:1em; }
+      .tn-panel h3:first-child { margin-top:0; }
+      .tn-row { display:flex; align-items:center; gap:8px; padding:3px 0; border-bottom:1px solid rgba(255,226,160,.14); }
+      .tn-row:last-child { border-bottom:none; }
+      .tn-row img { width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid rgba(255,226,160,.7); flex:none; background:#123; }
+      .tn-row .tn-grow { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .tn-badge { flex:none; font-size:.82em; letter-spacing:.08em; color:#9fe8ff; }
+      .tn-badge.ready { color:#8dffb0; } .tn-badge.off { color:#ff9d9d; }
+      .tn-code { font-family:Georgia,serif; font-size:clamp(20px, min(4.6vh,3vw), 32px); letter-spacing:.16em; color:#fff3cf; text-align:center; }
+      .tn-btns { display:flex; flex-direction:column; gap:7px; flex:none; }
+      .tn-btn { position:relative; min-height:42px; width:100%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:.55em;
+        padding:.25em .5em; cursor:pointer; -webkit-tap-highlight-color:transparent; font-family:Georgia,'Times New Roman',serif; font-weight:700;
+        font-size:clamp(13px, min(3.2vh,2.4vw), 21px); letter-spacing:.22em; text-indent:.22em; white-space:nowrap; color:#e8d9ae;
+        text-shadow:0 2px 8px rgba(0,0,0,.9); background:linear-gradient(180deg, rgba(10,42,74,.78), rgba(4,16,36,.86));
+        border:1px solid rgba(255,226,160,.55); border-radius:4px 16px 4px 16px;
+        box-shadow:inset 0 1px 0 rgba(255,243,207,.3), inset 0 -12px 20px rgba(0,0,0,.45), 0 6px 16px rgba(0,0,0,.4);
+        transition:filter .12s ease, box-shadow .12s ease, color .12s ease, border-color .12s ease; }
+      .tn-btn .menu-gem { box-shadow:none; }
+      .tn-btn:hover, .tn-btn:focus-visible { color:#fff3cf; border-color:rgba(255,226,160,.98); outline:none; }
+      .tn-btn:active { filter:brightness(1.5); box-shadow:0 0 28px rgba(255,180,60,.75), inset 0 1px 0 rgba(255,243,207,.7); }
+      .tn-btn:disabled { opacity:.45; cursor:default; filter:none; }
+      .tn-btn-row { display:flex; gap:7px; } .tn-btn-row .tn-btn { flex:1 1 0; }
+      .tn-input { width:100%; box-sizing:border-box; min-height:44px; text-align:center; font-family:Georgia,serif; font-weight:700;
+        font-size:clamp(16px, min(3.6vh,2.6vw), 24px); letter-spacing:.18em; color:#fff3cf; background:rgba(3,10,24,.82);
+        border:1px solid rgba(159,232,255,.65); border-radius:4px 14px 4px 14px; outline:none; }
+      .tn-input::placeholder { color:rgba(232,217,174,.45); }
+      .tn-status { min-height:1.35em; color:#cfefff; background:rgba(3,10,24,.66); border-radius:4px 12px 4px 12px; padding:5px 9px; font-size:clamp(11px, min(2.4vh,1.7vw), 14.5px); line-height:1.35; text-shadow:0 1px 6px rgba(0,0,0,.95); }
+      .tn-status:empty { background:none; padding:0; }
+      .tn-status.err { color:#ffb3b3; }
+      .tn-limit { display:flex; gap:6px; align-items:center; }
+      .tn-limit span { color:#e8d9ae; font-size:clamp(11px, min(2.3vh,1.6vw), 14px); letter-spacing:.08em; }
+      .tn-limit button { flex:1 1 0; min-height:36px; cursor:pointer; font-family:Georgia,serif; font-weight:700; color:#e8d9ae;
+        background:rgba(4,16,36,.8); border:1px solid rgba(255,226,160,.45); border-radius:4px 12px 4px 12px; }
+      .tn-limit button.on { color:#081426; background:linear-gradient(180deg,#ffe29a,#ffc94d); border-color:#fff3cf; }
+      .tn-limit button:active { filter:brightness(1.4); }
+      .tn-champ-art { display:block; margin:2px auto; max-height:34vh; max-width:100%; object-fit:contain; filter:drop-shadow(0 10px 24px rgba(0,0,0,.7)); }
+      .tn-view { display:none; flex-direction:column; gap:8px; flex:1 1 auto; min-height:0; }
+      .tn-view.on { display:flex; }
+      @media (max-height:430px) { .tn-ui { top:56px; } .tn-btn { min-height:36px; } .tn-title { font-size:clamp(17px,4.6vh,28px); } }
+      html.gkb-open #tourneyScreen .tn-ui { bottom:calc(max(10px, env(safe-area-inset-bottom,0px)) + var(--gkb-h,0px)); }
     </style>
     <!-- VERSAO PC: so camada de PC (escala, mouse, dicas de tecla) -->
     <style id="gxpc-css">
@@ -10531,6 +10596,7 @@
               <button class="menu-opt" id="menuArcade" type="button"><span class="menu-gem" aria-hidden="true"></span>ARCADE</button>
               <button class="menu-opt" id="menuGallery" type="button"><span class="menu-gem" aria-hidden="true"></span>GALERIA</button>
               <button class="menu-opt" id="menuOnline" type="button"><span class="menu-gem" aria-hidden="true"></span>ONLINE</button>
+              <button class="menu-opt" id="menuTourney" type="button"><span class="menu-gem" aria-hidden="true"></span>TORNEIO</button>
               <button class="menu-opt" id="menuVersus" type="button"><span class="menu-gem" aria-hidden="true"></span>VERSUS</button>
               <button class="menu-opt" id="menuTower" type="button"><span class="menu-gem" aria-hidden="true"></span>PONTE INFINITA</button>
               <button class="menu-opt" id="menuChat" type="button"><span class="menu-gem" aria-hidden="true"></span>CHAT<span class="chat-badge" id="chatBadge" hidden>0</span></button>
@@ -10612,6 +10678,66 @@
             <div class="net-cancel-row"><button class="net-copy" id="netCancel" type="button" hidden>CANCELAR</button></div>
           </div>
           <button class="back-btn" id="onlineBack" type="button" aria-label="Voltar ao menu inicial"><span class="back-gem" aria-hidden="true"></span>&#8249; VOLTAR</button>
+        </div>
+        <!-- TORNEIO ONLINE (Pedro, 26/12/2026, so no TESTE): tela
+             antes da selecao com a arte nova aprovada do Uriel
+             (opcao 2, Purificacao, copia exata). Sala por codigo
+             GODS-XXXXXX, 3 a 6 jogadores, pontos corridos e final. -->
+        <div id="tourneyScreen" inert role="dialog" aria-label="Torneio online">
+          <img class="tn-ambient" src="assets/torneio-uriel-purificacao.webp" alt="" aria-hidden="true">
+          <img class="tn-art" id="tourneyArt" loading="lazy" decoding="async" src="assets/torneio-uriel-purificacao.webp" alt="Uriel descendo em golpe com as duas mãos e chamas azuis sagradas, asas abertas, traço Bleach">
+          <div class="tn-veil" id="tourneyVeil" aria-hidden="true"></div>
+          <div class="tn-ui" id="tourneyUi">
+            <div class="tn-title">TORNEIO</div>
+            <div class="tn-view on" id="tnViewEntry">
+              <div class="tn-sub">Torneio online entre amigos: 3 a 6 jogadores, pontos corridos e final. Cada um entra com um lutador e fica com ele até o fim.</div>
+              <div class="tn-limit" id="tnLimitRow" aria-label="Limite de jogadores">
+                <span>LIMITE</span>
+                <button type="button" data-limit="3">3</button>
+                <button type="button" data-limit="4">4</button>
+                <button type="button" data-limit="5">5</button>
+                <button type="button" data-limit="6" class="on">6</button>
+              </div>
+              <div class="tn-btns">
+                <button class="tn-btn" id="tnCreate" type="button"><span class="menu-gem" aria-hidden="true"></span>CRIAR TORNEIO</button>
+                <input class="tn-input" id="tourneyJoinCode" type="text" readonly inputmode="none" placeholder="GODS-XXXXXX"
+                       autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+                       enterkeyhint="go" aria-label="Código do torneio">
+                <button class="tn-btn" id="tnJoin" type="button"><span class="menu-gem" aria-hidden="true"></span>ENTRAR NO TORNEIO</button>
+              </div>
+              <div class="tn-status" id="tnEntryStatus" role="status" aria-live="polite"></div>
+            </div>
+            <div class="tn-view" id="tnViewLobby">
+              <div class="tn-panel" id="tnLobbyPanel"></div>
+              <div class="tn-btns">
+                <button class="tn-btn" id="tnChoose" type="button"><span class="menu-gem" aria-hidden="true"></span>ESCOLHER LUTADOR</button>
+                <div class="tn-btn-row">
+                  <button class="tn-btn" id="tnReady" type="button">PRONTO</button>
+                  <button class="tn-btn" id="tnCopy" type="button">COPIAR CÓDIGO</button>
+                </div>
+                <button class="tn-btn" id="tnStart" type="button" hidden><span class="menu-gem" aria-hidden="true"></span>COMEÇAR TORNEIO</button>
+              </div>
+              <div class="tn-status" id="tnLobbyStatus" role="status" aria-live="polite"></div>
+            </div>
+            <div class="tn-view" id="tnViewUriel">
+              <div class="tn-sub">Uriel guarda a entrada do torneio. Escolhe teu lutador com calma: é com ele que você joga todos os confrontos, até a final.</div>
+              <div class="tn-panel" id="tnUrielPanel"></div>
+              <div class="tn-btns">
+                <button class="tn-btn" id="tnToSelect" type="button"><span class="menu-gem" aria-hidden="true"></span>ENTRAR NA SELEÇÃO</button>
+              </div>
+            </div>
+            <div class="tn-view" id="tnViewTable">
+              <div class="tn-panel" id="tnTablePanel"></div>
+              <div class="tn-status" id="tnTableStatus" role="status" aria-live="polite"></div>
+            </div>
+            <div class="tn-view" id="tnViewChampion">
+              <div class="tn-panel" id="tnChampionPanel"></div>
+              <div class="tn-btns">
+                <button class="tn-btn" id="tnChampionMenu" type="button"><span class="menu-gem" aria-hidden="true"></span>VOLTAR AO MENU</button>
+              </div>
+            </div>
+          </div>
+          <button class="back-btn" id="tourneyBack" type="button" aria-label="Voltar"><span class="back-gem" aria-hidden="true"></span>&#8249; VOLTAR</button>
         </div>
         <div id="onlineBanner" role="status" aria-live="polite"></div>
         <button id="netExitBtn" type="button" aria-label="Sair da luta online">&#10005; SAIR</button>
@@ -10767,10 +10893,10 @@
              teste): arte aprovada do Zeus com relâmpago nas mãos,
              fundo cósmico azul neon, traço de Bleach; título PONTE
              INFINITA, legenda de atravessar lutando etapa por
-             etapa até Odin, Cerberus e Zeus por último e um botão só, ATRAVESSAR A
+             etapa até Odin e Zeus por último e um botão só, ATRAVESSAR A
              PONTE, levando à escolha de lutador atual do modo
-             (23 etapas, Odin, Cerberus e Zeus por último;
-             com Reed, Odin e Zeus; prêmios como já estavam). VOLTAR no canto
+             (escada do mais fraco ao mais forte, Odin e Zeus por último;
+             Cerberus e pacote especial fora da Ponte; prêmios como já estavam). VOLTAR no canto
              superior direito volta ao menu principal, sem cobrir o
              relâmpago; o VOLTAR da escolha de lutador volta pra
              esta apresentação. Parallax em camadas, brilho só ao
@@ -15232,8 +15358,8 @@
         versusBanner(teamModeLabel(cpuView) + arcadeTeamSize + 'x' + arcadeTeamSize + ' · ' + teamNames(teamPlayer) +
           ' × ' + teamNames(teamOpp) + ' · escolha o cenário');
       }
-      function teamNextFree(used) {
-        for (var i = 0; i < rosterAll.length; i++) if (used.indexOf(rosterAll[i]) < 0 && (rosterAll[i].name !== 'Yellow' || (typeof yellowLockedNow === 'function' && !yellowLockedNow())) && (rosterAll[i].name !== 'Sitriks' || (typeof sitriksLockedNow === 'function' && !sitriksLockedNow())) && (rosterAll[i].name !== 'Bleeim' || (typeof bleeimLockedNow === 'function' && !bleeimLockedNow()))) return rosterAll[i];
+      function teamNextFree(used, opponentCpu) {
+        for (var i = 0; i < rosterAll.length; i++) if (used.indexOf(rosterAll[i]) < 0 && (opponentCpu || ((rosterAll[i].name !== 'Yellow' || (typeof yellowLockedNow === 'function' && !yellowLockedNow())) && (rosterAll[i].name !== 'Sitriks' || (typeof sitriksLockedNow === 'function' && !sitriksLockedNow())) && (rosterAll[i].name !== 'Bleeim' || (typeof bleeimLockedNow === 'function' && !bleeimLockedNow()))))) return rosterAll[i];
         return rosterAll[0];
       }
       function finishOpponentTeam() {
@@ -15250,7 +15376,7 @@
         if ((!teamPicking() && !cpuPickOn()) || fightPhase !== 'opponent') return;
         playUiClick();
         var pool = rosterAll.filter(function (f) {
-          return teamPlayer.indexOf(f) < 0 && f !== selectedFighter && (f.name !== 'Yellow' || (typeof yellowLockedNow === 'function' && !yellowLockedNow())) && (f.name !== 'Sitriks' || (typeof sitriksLockedNow === 'function' && !sitriksLockedNow())) && (f.name !== 'Bleeim' || (typeof bleeimLockedNow === 'function' && !bleeimLockedNow()));
+          return teamPlayer.indexOf(f) < 0 && f !== selectedFighter; // equipe oponente CPU: pacote especial aparece antes e depois de liberar
         });
         for (var i = pool.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
@@ -16341,7 +16467,37 @@
       }
       // Nível de cada lutador na torre (ordem de força crescente;
       // Zeus e Odin são os chefes do topo, fora da escada sorteada)
-      var TOWER_LEVEL = { Eve: 1, Asif: 2, Calypsus: 3, Reed: 4, Uriel: 5, Exel: 6, Horus: 7, Killios: 8, Anubis: 9, Thanatos: 10, Sun: 10, Poseidon: 10, Athena: 11, Ares: 11, Eris: 11, Hella: 11, Loki: 11, Fujin: 11, Seth: 11, Mowang: 11, ReiPorco: 11, Hades: 11, Cerberus: 11, Tricktur: 11, Ymeris: 11, Maegus: 11, Guardiao: 11, Apollo: 11, Tupa: 11, Yellow: 11, Sitriks: 11, Bleeim: 11, Zeus: 13, Odin: 14 }; // Guardiao do Duat nivel 11 (provisorio, so teste): Ponte segue com Odin/Cerberus/Zeus chefes internos, Zeus por ultimo // Cerberus mod 1 nivel 11 (provisorio, so teste) // Seth nivel 11 (provisorio): Torre de 19 andares, Zeus penultimo e Odin ultimo // Fujin nivel 11 (provisorio): Torre de 18 andares, Zeus penultimo e Odin ultimo // Hella nivel 11 (provisorio): Torre de 16 andares, Zeus penultimo e Odin ultimo // Athena, Ares e Eris nivel 11: Torre de 15 andares, eles logo abaixo do Zeus (14o) e do Odin (15o) // Sun: nível provisório de integração (empatado com Thanatos), skin Rei da Montanha de Chamas fechada por Pedro
+      // PONTE INFINITA do mais fraco ao mais forte (Pedro,
+      // 26/12/2026): ordem fixa de oponentes usando somente os
+      // numeros ja aprovados nas fichas — HP crescente, depois
+      // velocidade (multiplicador) crescente, depois dano do
+      // ultimate; chefes ja registrados fecham a Ponte (Odin
+      // chefe interno, Zeus chefe final por ultimo).
+      // O pacote especial (Yellow, Sitriks, Bleeim) NUNCA e
+      // oponente na Ponte, nem antes nem depois de liberar
+      // (Pedro, 26/12/2026), e o Cerberus tambem fica de fora
+      // da escada da Ponte (Pedro, 26/12/2026): a escada e so
+      // com os outros lutadores. Cerberus segue jogavel e
+      // oponente fora da Ponte, e aparece jogando de Reed.
+      var TOWER_ORDER = [
+        'Maegus', 'Ymeris',              // 800 HP, 1,0x
+        'Tricktur',                      // 850 HP, 1,0x
+        'Asif', 'Eve',                   // 950 HP, 1,0x
+        'Guardiao',                      // 1.000 HP, 0,8x
+        'Calypsus', 'Eris', 'Exel', 'Hella', 'Uriel', // 1.000 HP, 1,0x
+        'Loki',                          // 1.000 HP, 1,5x
+        'Horus',                         // 1.000 HP, 2,0x
+        'Anubis', 'Ares', 'Athena', 'Killios', 'Mowang', 'Seth', // 1.050 HP, 1,0x
+        'Fujin',                         // 1.050 HP, 1,5x
+        'ReiPorco',                      // 1.100 HP, 0,8x
+        'Reed',                          // 1.100 HP, 1,1x
+        'Apollo', 'Poseidon',            // 1.100 HP, 1,5x
+        'Sun', 'Thanatos',               // 1.100 HP, 2,0x
+        'Hades', 'Tupa',                 // 1.150 HP, 2,0x
+        'Odin',                          // 1.150 HP, 2,5x, chefe interno
+        'Zeus'                           // 1.150 HP, 3,0x, chefe final
+      ];
+      var TOWER_LEVEL = {}; TOWER_ORDER.forEach(function (nm, ix) { TOWER_LEVEL[nm] = ix + 1; });
       // Skins temáticas (lista 2 de Pedro): tint = multiplicador da
       // cor do modelo/roupa; power/light/dark = cor nova dos poderes
       // pal = [escuro, medio, claro, destaque] da roupa; hair =
@@ -16380,8 +16536,7 @@
                     pal: [0x140202, 0x570a00, 0xff6a00, 0xff2a00], lum: [0.05, 0.95], acc: 0.50, hair: [0x8f1500, 0xffb03a], wpal: [0x160404, 0x7a1400, 0xff7a1a, 0xff2a00] } // preto+vermelho lava, cabelo em chamas
       };
       function towerTotalFloors() {
-        var n = (typeof rosterAll !== 'undefined' && rosterAll.length) ? rosterAll.length - 5 : 10; // pacote especial (Yellow + Sitriks + Bleeim) fora da Ponte: etapas nao aumentam
-        return Math.max(3, n);
+        return TOWER_ORDER.length - 1; // escada sem Cerberus nem pacote especial, menos o jogador
       }
       function towerShuffle(arr) {
         for (var i = arr.length - 1; i > 0; i--) {
@@ -16395,39 +16550,18 @@
         return null;
       }
       function buildTowerRun(player) {
-        var total = towerTotalFloors();
-        // PONTE INFINITA (Pedro, 21/12/2026): chefes finais nesta
-        // ordem — Odin, depois Reed: Cerberus mod 1, e Zeus por
-        // ultimo (etapas 21, 22 e 23). Se o jogador usar o Reed,
-        // o Cerberus nao aparece como oponente nessa travessia e
-        // a sequencia final fica Odin e depois Zeus (etapas 22 e
-        // 23, com um oponente a mais no sorteio). Jogando com o
-        // proprio Cerberus, ele tambem nao se enfrenta: Odin e
-        // Zeus fecham. Total sempre 23 etapas, sem repetir
-        // oponente, premios/progresso intactos.
-        var bosses = ['Odin', 'Cerberus', 'Zeus'].filter(function (nm) {
-          if (nm === 'Cerberus' && player && (player.name === 'Reed' || player.name === 'Cerberus')) return false;
-          return true;
-        });
-        var pool = rosterAll.filter(function (f) {
-          return f !== player && f.name !== 'Odin' && f.name !== 'Cerberus' && f.name !== 'Zeus' && f.name !== 'Yellow' && f.name !== 'Sitriks' && f.name !== 'Bleeim'; // pacote especial nunca e oponente da Ponte
-        });
-        towerShuffle(pool);
-        var taken = pool.slice(0, total - bosses.length);
-        // Athena e Ares são o 11º/12º andar (nível 11, logo
-        // abaixo do Zeus): nunca ficam de fora do sorteio quando
-        // não são o jogador (um deles jogador = o outro no 12º)
-        ['Athena', 'Ares', 'Eris', 'Hella', 'Loki', 'Fujin', 'Seth', 'Mowang', 'ReiPorco', 'Hades'].forEach(function (nm) {
-          var inPool = null;
-          pool.forEach(function (f) { if (f.name === nm) inPool = f; });
-          if (inPool && taken.indexOf(inPool) < 0 && taken.length) {
-            for (var ti = taken.length - 1; ti >= 0; ti--) {
-              if (taken[ti].name !== 'Athena' && taken[ti].name !== 'Ares' && taken[ti].name !== 'Eris' && taken[ti].name !== 'Hella' && taken[ti].name !== 'Loki' && taken[ti].name !== 'Fujin' && taken[ti].name !== 'Seth' && taken[ti].name !== 'Mowang' && taken[ti].name !== 'ReiPorco' && taken[ti].name !== 'Hades') { taken[ti] = inPool; break; }
-            }
-          }
-        });
-        taken.sort(function (a, b) { return (TOWER_LEVEL[a.name] || 5) - (TOWER_LEVEL[b.name] || 5); });
-        var ladder = taken.concat(bosses.map(function (nm) { return fighterByName(nm); }));
+        // Escada fixa do mais fraco ao mais forte (TOWER_ORDER),
+        // sem sorteio de oponente e SEM o pacote especial nem o
+        // Cerberus nunca (fora da Ponte sempre; Cerberus aparece
+        // jogando de Reed). So o cenario de cada etapa e
+        // sorteado. Total = 30 oponentes menos o jogador se ele
+        // estiver na escada (29 etapas; 30 jogando de Cerberus ou
+        // com um dos tres liberados, que nao estao na escada).
+        var ladder = TOWER_ORDER
+          .filter(function (nm) { return nm !== 'Cerberus' && nm !== 'Yellow' && nm !== 'Sitriks' && nm !== 'Bleeim' && (!player || nm !== player.name); }) // Cerberus/pacote especial nunca sao oponentes na Ponte
+          .map(function (nm) { return fighterByName(nm); })
+          .filter(function (f) { return !!f; });
+        var total = ladder.length;
         var stages = [], lastId = null;
         while (stages.length < total && typeof STAGES !== 'undefined' && STAGES.length) {
           var batch = towerShuffle(STAGES.slice());
@@ -16439,7 +16573,7 @@
       // PONTE INFINITA (Pedro, 21/12/2026, só no teste): clicar em
       // PONTE INFINITA no menu abre a apresentação com a arte
       // aprovada do Zeus (título PONTE INFINITA + legenda de
-      // atravessar lutando etapa por etapa até Odin, Cerberus e Zeus por último +
+      // atravessar lutando etapa por etapa até Odin e Zeus por último +
       // botão único ATRAVESSAR A PONTE); o botão leva à escolha
       // de lutador atual do modo, sem mudar etapas/prêmios/
       // progresso (ids, chaves salvas e funções internas seguem
@@ -16508,6 +16642,7 @@
       function openTower() {
         if (fightPhase !== 'menu') return;
         playUiClick();
+        if (typeof currentDifficulty !== 'undefined' && currentDifficulty === 'treino') currentDifficulty = 'normal'; // Ponte nao e treinamento: pacote especial cadeado aqui
         versusMode = false; teamActive = false; cpuView = false; setCpuViewActive(false);
         towerMode = true;
         towerRun = null;
@@ -16518,6 +16653,7 @@
       function startTowerFromIntro() {
         if (fightPhase !== 'tower') return;
         playUiClick();
+        if (typeof currentDifficulty !== 'undefined' && currentDifficulty === 'treino') currentDifficulty = 'normal'; // Ponte nao e treinamento
         versusMode = false; teamActive = false; cpuView = false; setCpuViewActive(false);
         towerMode = true;
         towerRun = null;
@@ -17799,13 +17935,40 @@
       // pra usar no TREINAMENTO; cada vitoria na Ponte Infinita
       // libera um pra todos os modos (Yellow na 1a). Quem ja
       // venceu a Ponte antes dele existir ja entra liberado.
+      // Treinamento de VERDADE (Pedro, 26/12/2026): so libera o
+      // pacote especial quando a pessoa escolheu Treinamento e
+      // esta nesse fluxo. A dificuldade 'treino' fica salva no
+      // aparelho e vazava pra selecao da Ponte Infinita (que nao
+      // trocava a dificuldade antes de escolher o lutador),
+      // liberando os tres la sem vencer a Ponte. Em qualquer
+      // outro modo (Ponte, Versus, Online/Torneio, Historia,
+      // CPU vs CPU) o cadeado vale.
+      function especialTrainingNow() {
+        if (typeof isTraining !== 'function' || !isTraining()) return false;
+        if (typeof towerMode !== 'undefined' && towerMode) return false;
+        if (typeof versusMode !== 'undefined' && versusMode) return false;
+        if (typeof storyMode !== 'undefined' && storyMode) return false;
+        if (typeof cpuView !== 'undefined' && cpuView) return false;
+        if (typeof NET !== 'undefined' && NET && NET.active) return false;
+        return true;
+      }
+      // Oponente controlado pela CPU (Pedro, 26/12/2026): o
+      // pacote especial APARECE como oponente da CPU antes e
+      // depois de liberar (Arcade, equipes e CPU vs CPU; na
+      // Ponte Infinita eles nunca sao oponentes). O cadeado vale so pra ESCOLHA DO JOGADOR
+      // (selecao dele e Jogador 2 humano no Versus local).
+      function especialCpuOpponentNow() {
+        if (typeof versusMode !== 'undefined' && versusMode) return false;
+        if (typeof NET !== 'undefined' && NET && NET.active) return false;
+        return true;
+      }
       function yellowUnlocked() {
         try { return typeof towerTotalWins === 'function' && towerTotalWins() >= 1; }
         catch (e) { return false; }
       }
       function yellowLockedNow() {
         if (yellowUnlocked()) return false;
-        if (typeof isTraining === 'function' && isTraining()) return false; // treinamento liberado
+        if (especialTrainingNow()) return false; // so no treinamento de verdade
         return true;
       }
       function especialLockMsg() {
@@ -17817,18 +17980,19 @@
       function yellowLockBanner() { especialLockMsg(); }
       function refreshYellowLockUi() {
         var locked = yellowLockedNow();
-        ['selYellow', 'oppYellow'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.toggle('locked', locked);
-        });
+        var elSel = document.getElementById('selYellow');
+        if (elSel) elSel.classList.toggle('locked', locked);
+        var elOpp = document.getElementById('oppYellow');
+        if (elOpp) elOpp.classList.toggle('locked', locked && !especialCpuOpponentNow()); // oponente CPU sem cadeado
         var tab = document.querySelector('.chars-tab[data-char="yellow"]');
         if (tab) tab.classList.toggle('locked', !yellowUnlocked());
       }
-      function yellowStepRoster(cur, dir) { // teclado pula o Yellow/Sitriks travado
+      function yellowStepRoster(cur, dir, opponentCpu) { // teclado pula especial travado na escolha do jogador; oponente CPU nao pula
         var idx = rosterAll.indexOf(cur), n = rosterAll.length;
         for (var k = 1; k <= n; k++) {
           var f = rosterAll[((idx + dir * k) % n + n) % n];
-          if ((f !== yellow || !yellowLockedNow()) && (f !== sitriks || !sitriksLockedNow()) && (f !== bleeim || !bleeimLockedNow()) && (f !== bleeim || !bleeimLockedNow())) return f;
+          if (opponentCpu) return f;
+          if ((f !== yellow || !yellowLockedNow()) && (f !== sitriks || !sitriksLockedNow()) && (f !== bleeim || !bleeimLockedNow())) return f;
         }
         return cur;
       }
@@ -17842,16 +18006,16 @@
       }
       function sitriksLockedNow() {
         if (sitriksUnlocked()) return false;
-        if (typeof isTraining === 'function' && isTraining()) return false; // treinamento liberado
+        if (especialTrainingNow()) return false; // so no treinamento de verdade
         return true;
       }
       function sitriksLockBanner() { especialLockMsg(); }
       function refreshSitriksLockUi() {
         var locked = sitriksLockedNow();
-        ['selSitriks', 'oppSitriks'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.toggle('locked', locked);
-        });
+        var elSel = document.getElementById('selSitriks');
+        if (elSel) elSel.classList.toggle('locked', locked);
+        var elOpp = document.getElementById('oppSitriks');
+        if (elOpp) elOpp.classList.toggle('locked', locked && !especialCpuOpponentNow()); // oponente CPU sem cadeado
         var tab = document.querySelector('.chars-tab[data-char="sitriks"]');
         if (tab) tab.classList.toggle('locked', !sitriksUnlocked());
       }
@@ -17865,16 +18029,16 @@
       }
       function bleeimLockedNow() {
         if (bleeimUnlocked()) return false;
-        if (typeof isTraining === 'function' && isTraining()) return false; // treinamento liberado
+        if (especialTrainingNow()) return false; // so no treinamento de verdade
         return true;
       }
       function bleeimLockBanner() { especialLockMsg(); }
       function refreshBleeimLockUi() {
         var locked = bleeimLockedNow();
-        ['selBleeim', 'oppBleeim'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.toggle('locked', locked);
-        });
+        var elSel = document.getElementById('selBleeim');
+        if (elSel) elSel.classList.toggle('locked', locked);
+        var elOpp = document.getElementById('oppBleeim');
+        if (elOpp) elOpp.classList.toggle('locked', locked && !especialCpuOpponentNow()); // oponente CPU sem cadeado
         var tab = document.querySelector('.chars-tab[data-char="bleeim"]');
         if (tab) tab.classList.toggle('locked', !bleeimUnlocked());
       }
@@ -18048,7 +18212,7 @@
         if (appRootEl) appRootEl.classList.remove('cine-active');
       }
       function hideNonFightScreens(keepId) {
-        ['diffScreen', 'charsScreen', 'onlineScreen', 'cfgScreen', 'towerScreen', 'versusScreen', 'galleryIntroScreen'].forEach(function (id) {
+        ['diffScreen', 'charsScreen', 'onlineScreen', 'tourneyScreen', 'cfgScreen', 'towerScreen', 'versusScreen', 'galleryIntroScreen'].forEach(function (id) {
           if (id === keepId) return;
           var el = document.getElementById(id);
           if (el) el.classList.remove('show');
@@ -18126,7 +18290,7 @@
         if (versusMode) versusRefreshBanner(); // VERSUS: faixa diz que é a vez do Jogador 2
         else if (teamPicking()) {
           teamOpp = [];
-          if (teamPlayer.indexOf(selectedOpponent) >= 0) setOpponent(teamNextFree(teamPlayer));
+          if (teamPlayer.indexOf(selectedOpponent) >= 0) setOpponent(teamNextFree(teamPlayer, true)); // equipe oponente CPU: especial aparece
           teamBannerOpponent();
         }
         else if (cpuPickOn()) versusBanner('CPU vs CPU · CPU 2: escolha o lutador (ou oponente aleatório)');
@@ -18146,15 +18310,18 @@
         fr.style.width = w + 'px'; fr.style.height = h + 'px';
       }
       function setOpponent(f) {
-        if (f === yellow && yellowLockedNow() && (fightPhase === 'select' || fightPhase === 'opponent')) {
+        // oponente da CPU: pacote especial aparece e pode ser
+        // escolhido como oponente antes e depois de liberar;
+        // cadeado aqui so pro Jogador 2 humano (Versus local)
+        if (f === yellow && yellowLockedNow() && !especialCpuOpponentNow() && (fightPhase === 'select' || fightPhase === 'opponent')) {
           yellowLockBanner(); refreshYellowLockUi();
           f = (selectedOpponent && selectedOpponent !== yellow) ? selectedOpponent : killios;
         }
-        if (f === sitriks && sitriksLockedNow() && (fightPhase === 'select' || fightPhase === 'opponent')) {
+        if (f === sitriks && sitriksLockedNow() && !especialCpuOpponentNow() && (fightPhase === 'select' || fightPhase === 'opponent')) {
           sitriksLockBanner(); refreshSitriksLockUi();
           f = (selectedOpponent && selectedOpponent !== sitriks) ? selectedOpponent : killios;
         }
-        if (f === bleeim && bleeimLockedNow() && (fightPhase === 'select' || fightPhase === 'opponent')) {
+        if (f === bleeim && bleeimLockedNow() && !especialCpuOpponentNow() && (fightPhase === 'select' || fightPhase === 'opponent')) {
           bleeimLockBanner(); refreshBleeimLockUi();
           f = (selectedOpponent && selectedOpponent !== bleeim) ? selectedOpponent : killios;
         }
@@ -18345,7 +18512,8 @@
           used = screen === 'sel' ? teamPlayer.slice() : teamPlayer.concat(teamOpp);
         }
         var cur = screen === 'sel' ? selectedFighter : selectedOpponent;
-        var pool = rosterAll.filter(function (f) { return used.indexOf(f) < 0 && (f !== yellow || !yellowLockedNow()) && (f !== sitriks || !sitriksLockedNow()) && (f !== bleeim || !bleeimLockedNow()); });
+        var oppCpu = screen === 'opp' && especialCpuOpponentNow();
+        var pool = rosterAll.filter(function (f) { return used.indexOf(f) < 0 && (oppCpu || ((f !== yellow || !yellowLockedNow()) && (f !== sitriks || !sitriksLockedNow()) && (f !== bleeim || !bleeimLockedNow()))); });
         if (pool.length > 1) pool = pool.filter(function (f) { return f !== cur; });
         if (!pool.length) return;
         var target = pool[Math.floor(Math.random() * pool.length)];
@@ -18426,9 +18594,9 @@
         var oppScreenEl = document.getElementById('oppScreen');
         if (fightPhase !== 'opponent' && oppScreenEl && oppScreenEl.classList.contains('show')) fightPhase = 'opponent';
         if (fightPhase !== 'opponent' || !selectedFighter || !selectedOpponent) return;
-        if (selectedOpponent === yellow && yellowLockedNow() && !(typeof NET !== 'undefined' && NET && NET.active)) { yellowLockBanner(); setOpponent(killios); return; }
-        if (selectedOpponent === sitriks && sitriksLockedNow() && !(typeof NET !== 'undefined' && NET && NET.active)) { sitriksLockBanner(); setOpponent(killios); return; }
-        if (selectedOpponent === bleeim && bleeimLockedNow() && !(typeof NET !== 'undefined' && NET && NET.active)) { bleeimLockBanner(); setOpponent(killios); return; }
+        if (selectedOpponent === yellow && yellowLockedNow() && !especialCpuOpponentNow() && !(typeof NET !== 'undefined' && NET && NET.active)) { yellowLockBanner(); setOpponent(killios); return; }
+        if (selectedOpponent === sitriks && sitriksLockedNow() && !especialCpuOpponentNow() && !(typeof NET !== 'undefined' && NET && NET.active)) { sitriksLockBanner(); setOpponent(killios); return; }
+        if (selectedOpponent === bleeim && bleeimLockedNow() && !especialCpuOpponentNow() && !(typeof NET !== 'undefined' && NET && NET.active)) { bleeimLockBanner(); setOpponent(killios); return; }
         playUiClick();
         if (teamPicking()) {
           if (teamOpp.indexOf(selectedOpponent) >= 0 || teamPlayer.indexOf(selectedOpponent) >= 0) {
@@ -18438,7 +18606,7 @@
           teamOpp.push(selectedOpponent);
           if (typeof ensureFighterLoaded === 'function') ensureFighterLoaded(selectedOpponent);
           if (teamOpp.length >= arcadeTeamSize) { finishOpponentTeam(); return; }
-          setOpponent(teamNextFree(teamPlayer.concat(teamOpp)));
+          setOpponent(teamNextFree(teamPlayer.concat(teamOpp), true)); // equipe oponente CPU
           teamBannerOpponent();
           return;
         }
@@ -18479,9 +18647,9 @@
       document.getElementById('oppGuardiao').addEventListener('click', function () { playUiClick(); setOpponent(guardiao); playSelectVoiceFor(guardiao); });
       document.getElementById('oppApollo').addEventListener('click', function () { playUiClick(); setOpponent(apollo); playSelectVoiceFor(apollo); });
       document.getElementById('oppTupa').addEventListener('click', function () { playUiClick(); setOpponent(tupa); playSelectVoiceFor(tupa); });
-      document.getElementById('oppYellow').addEventListener('click', function () { playUiClick(); if (yellowLockedNow()) { yellowLockBanner(); refreshYellowLockUi(); return; } setOpponent(yellow); playSelectVoiceFor(yellow); });
-      document.getElementById('oppSitriks').addEventListener('click', function () { playUiClick(); if (sitriksLockedNow()) { sitriksLockBanner(); refreshSitriksLockUi(); return; } setOpponent(sitriks); playSelectVoiceFor(sitriks); });
-      document.getElementById('oppBleeim').addEventListener('click', function () { playUiClick(); if (bleeimLockedNow()) { bleeimLockBanner(); refreshBleeimLockUi(); return; } setOpponent(bleeim); });
+      document.getElementById('oppYellow').addEventListener('click', function () { playUiClick(); if (yellowLockedNow() && !especialCpuOpponentNow()) { yellowLockBanner(); refreshYellowLockUi(); return; } setOpponent(yellow); playSelectVoiceFor(yellow); });
+      document.getElementById('oppSitriks').addEventListener('click', function () { playUiClick(); if (sitriksLockedNow() && !especialCpuOpponentNow()) { sitriksLockBanner(); refreshSitriksLockUi(); return; } setOpponent(sitriks); playSelectVoiceFor(sitriks); });
+      document.getElementById('oppBleeim').addEventListener('click', function () { playUiClick(); if (bleeimLockedNow() && !especialCpuOpponentNow()) { bleeimLockBanner(); refreshBleeimLockUi(); return; } setOpponent(bleeim); });
       bindInstantBtn(document.getElementById('oppFight'), confirmOpponent); // LUTAR/ASSISTIR imediato no toque
       document.getElementById('oppBack').addEventListener('click', function () {
         playUiClick(); stopSelectVoices();
@@ -18538,7 +18706,7 @@
           if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || (!versusMode && (e.code === 'KeyA' || e.code === 'KeyD'))) {
             playUiClick();
             var dirO = (e.key === 'ArrowLeft' || e.code === 'KeyA') ? -1 : 1;
-            setOpponent(yellowStepRoster(selectedOpponent, dirO));
+            setOpponent(yellowStepRoster(selectedOpponent, dirO, especialCpuOpponentNow()));
             playSelectVoiceFor(selectedOpponent); e.preventDefault();
           } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
             playUiClick();
@@ -19548,6 +19716,8 @@
         if (towerScr) towerScr.classList.remove('show');
         var versusScr = document.getElementById('versusScreen');
         if (versusScr) versusScr.classList.remove('show');
+        var tourneyScr = document.getElementById('tourneyScreen');
+        if (tourneyScr) tourneyScr.classList.remove('show');
         var galleryScr = document.getElementById('galleryIntroScreen');
         if (galleryScr) galleryScr.classList.remove('show');
         var storyScr = document.getElementById('storyScreen');
@@ -19588,7 +19758,7 @@
       // Fileiras do menu: foco/selecao acende a fileira (mouse,
       // teclado ↑/↓ ou toque); tocar/clicar entra direto. Sem
       // "aperte pra jogar": tocar fora das fileiras nao avanca.
-      var menuOptEls = [document.getElementById('menuStory'), document.getElementById('menuArcade'), document.getElementById('menuGallery'), document.getElementById('menuOnline'), document.getElementById('menuVersus'), document.getElementById('menuTower'), document.getElementById('menuChat'), document.getElementById('menuProfile'), document.getElementById('updateCornerBtn')];
+      var menuOptEls = [document.getElementById('menuStory'), document.getElementById('menuArcade'), document.getElementById('menuGallery'), document.getElementById('menuOnline'), document.getElementById('menuTourney'), document.getElementById('menuVersus'), document.getElementById('menuTower'), document.getElementById('menuChat'), document.getElementById('menuProfile'), document.getElementById('updateCornerBtn')];
       function setMenuSelection(btn, focusIt) {
         menuOptEls.forEach(function (el) { if (el) el.classList.toggle('on', el === btn); });
         if (focusIt && btn) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
@@ -20950,6 +21120,7 @@
         else if (fightPhase === 'chat') clickEsc('chatBack');
         else if (fightPhase === 'profile') clickEsc('profileBack');
         else if (fightPhase === 'online') clickEsc('onlineBack');
+        else if (fightPhase === 'tourney') clickEsc('tourneyBack');
         else if (fightPhase === 'tower') clickEsc('towerBack');
         else if (fightPhase === 'versusIntro') clickEsc('versusBack');
         else if (fightPhase === 'galleryIntro') clickEsc('galleryBack');
@@ -21046,6 +21217,66 @@
         _hostContactAt: 0, _candResendAt: 0
       };
       window.__online = NET; // conferência no console/probe
+      // Ponte do TORNEIO ONLINE (Pedro, 26/12/2026): a camada do
+      // torneio vive num script proprio no fim do arquivo e nao
+      // enxerga o escopo fechado do jogo; esta ponte expoe so o
+      // necessario (online 1v1 existente, selecao, menu, fases)
+      // sem mudar dano, modelo, audio nem o online normal.
+      window.__ewTourneyBridge = {
+        net: NET,
+        get phase() { return fightPhase; },
+        set phase(v) { fightPhase = v; },
+        get selectedFighter() { return selectedFighter; },
+        get fighters() { return fighters; },
+        version: function () { return (typeof GAME_VERSION !== 'undefined' && GAME_VERSION) || 'teste'; },
+        stages: function () { return (typeof STAGES !== 'undefined' && STAGES) || []; },
+        profileName: function () {
+          try { return (typeof PROFILE !== 'undefined' && PROFILE && PROFILE.name) || ''; } catch (e) { return ''; }
+        },
+        resetModes: function () {
+          versusMode = false; teamActive = false; cpuView = false;
+          towerMode = false; storyMode = false;
+          if (typeof setCpuViewActive === 'function') setCpuViewActive(false);
+          if (typeof versusBanner === 'function') versusBanner(null);
+          currentDifficulty = 'normal';
+        },
+        banner: function (msg) { if (typeof versusBanner === 'function') versusBanner(msg); },
+        hideMenu: function () { hideMenu(); },
+        showMenu: function () { showMenu(); },
+        showSelect: function () { showSelect(); },
+        setSelected: function (f) { setSelected(f); },
+        fighterByName: function (n) { return netFighterByName(n); },
+        netCreateRoom: function (code) { netCreateRoom(code); },
+        netJoinRoom: function () { netJoinRoom(); },
+        netConfirmFighter: function () { netConfirmFighter(); },
+        netHostStart: function () { netHostStart(); },
+        netTeardown: function () { netTeardown(); },
+        setStageById: function (id) {
+          if (typeof STAGES === 'undefined' || !STAGES) return false;
+          for (var i = 0; i < STAGES.length; i++) {
+            if (STAGES[i].id === id) { selectedStageEntry = STAGES[i]; return true; }
+          }
+          return false;
+        },
+        appRoot: function () { return appRootEl; },
+        cleanupFight: function () {
+          if (typeof clearAllFightFx === 'function') clearAllFightFx();
+          if (typeof silenceFightAudio === 'function') silenceFightAudio();
+          if (typeof stopWinVoices === 'function') stopWinVoices();
+          if (typeof setFightersVisible === 'function') setFightersVisible(false);
+        },
+        stopSelectVoices: function () { if (typeof stopSelectVoices === 'function') stopSelectVoices(); },
+        lockedBanner: function (name) {
+          try {
+            if (name === 'Yellow' && typeof yellowLockedNow === 'function' && yellowLockedNow()) { yellowLockBanner(); return true; }
+            if (name === 'Sitriks' && typeof sitriksLockedNow === 'function' && sitriksLockedNow()) { sitriksLockBanner(); return true; }
+            if (name === 'Bleeim' && typeof bleeimLockedNow === 'function' && bleeimLockedNow()) { bleeimLockBanner(); return true; }
+          } catch (e) {}
+          return false;
+        },
+        click: function () { if (typeof playUiClick === 'function') playUiClick(); },
+        menuBgm: function () { if (typeof tryStartMenuBgm === 'function') tryStartMenuBgm(); }
+      };
       var onlineScreenEl = document.getElementById('onlineScreen');
       var netUiEl = document.getElementById('netUi');
       var netArtEl = document.querySelector('#onlineScreen .net-art');
@@ -25640,7 +25871,7 @@
       // Zeus/Odin, metade do cenario visivel do Poseidon, armas
       // sem sumir da mao, Modo Historia cap. 1 e tela da Ymeris
       // so no Modo Historia) so vira 0.1.62-beta no lancamento.
-      var GAME_VERSION = '0.1.67-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
+      var GAME_VERSION = '0.1.68-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
       var UPDATE_DOWNLOAD_URL = 'https://drive.usercontent.google.com/download?id=1eHNlputFkU0IbONbf2qMgX6lPCCGb-33&export=download&confirm=t'; // link DIRETO: baixa na hora, sem redirect nem pagina do Drive
       var UPDATE_TOPIC = 'godsx-ew/v2/versao-atual-7f3k9';
       var updateState = { latest: null, dismissed: false, checking: false, lastCheck: 0, shownFor: '' };
@@ -100096,6 +100327,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         chatGroupName: { anchor: 'chatUi',        screen: 'chatScreen',    theme: 'vinho', label: 'Nome do grupo',       action: 'CRIAR',  cap: 'words' },
         profNameInput: { anchor: 'profUi',        screen: 'profileScreen', theme: 'ciano', label: 'Nome no jogo',        action: 'SALVAR', cap: 'words' },
         netJoinCode:   { anchor: 'netUi',         screen: 'onlineScreen',  theme: 'rosa',  label: 'Código da sala',      action: 'ENTRAR', cap: 'characters' },
+        tourneyJoinCode:{ anchor: 'tourneyUi',     screen: 'tourneyScreen', theme: 'ciano', label: 'Código do torneio',   action: 'ENTRAR', cap: 'characters' },
         netSocialInput:{ anchor: 'netSocialPanel',screen: 'netSocialPanel',theme: 'vinho', label: 'Mensagem pro oponente', action: 'ENVIAR', cap: 'sentences' }
       };
       // paginas: letras / numeros+acentos / pontuacao
@@ -100259,6 +100491,10 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
           var join = document.getElementById('netJoin');
           closeKb();
           if (join) join.click();
+        } else if (id === 'tourneyJoinCode') {
+          var tnJoin = document.getElementById('tnJoin');
+          closeKb();
+          if (tnJoin) tnJoin.click();
         }
       }
       function keyAction(btn) {
@@ -100497,7 +100733,7 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
         setTimeout(reposition, 320);
       });
       // saiu da tela (VOLTAR, convite, aviso por cima): teclado fecha junto
-      ['chatScreen', 'profileScreen', 'onlineScreen', 'netSocialPanel', 'socialAsk'].forEach(function (sid) {
+      ['chatScreen', 'profileScreen', 'onlineScreen', 'tourneyScreen', 'netSocialPanel', 'socialAsk'].forEach(function (sid) {
         var el = document.getElementById(sid);
         if (!el || !window.MutationObserver) return;
         new MutationObserver(function () {
@@ -100519,6 +100755,999 @@ if (f.name === 'Tupa') { if (typeof tupaFormOf === 'function' && tupaFormOf(f) !
                  value: target ? target.value : null, caret: caret };
       };
       renderPage();
+    })();
+    </script>
+    <script>
+    // ===== TORNEIO ONLINE (Pedro, 26/12/2026, so no TESTE) =====
+    // Camada aditiva e reversivel (backup
+    // index.html.bak-antes-torneio-online-26-12): nao muda dano,
+    // modelo, audio nem o online 1v1. A coordenacao da chave
+    // (sala, tabela, grupos, final) viaja pelos mesmos brokers
+    // MQTT publicos do online, num topico proprio do torneio; o
+    // dono da sala e a autoridade da tabela. Cada confronto usa
+    // o online 1v1 que ja existe, numa sala derivada do codigo
+    // do torneio + numero do confronto, com os dois lutadores
+    // travados e o cenario sorteado entre os 14 — as lutas da
+    // mesma rodada acontecem ao mesmo tempo, em pares.
+    // Formato fechado com Pedro: 3 a 6 jogadores (limite do dono),
+    // pontos corridos e final; 3-5 grupo unico todos contra
+    // todos, dois melhores na final; 6 = dois grupos de 3,
+    // primeiro de cada grupo na final. Vitoria = 1 ponto.
+    // Desempate: confronto direto, depois rounds vencidos,
+    // depois saldo de rounds, depois ordem de entrada.
+    // Desconexao sem voltar em ~30 s durante o confronto = W.O.
+    // (2 x 0 nos rounds). Mesma versao obrigatoria pra entrar.
+    (function () {
+      'use strict';
+      var G = window.__ewTourneyBridge || null; // ponte pro jogo (escopo fechado)
+      var screen = document.getElementById('tourneyScreen');
+      var menuBtn = document.getElementById('menuTourney');
+      if (!screen || !menuBtn) return;
+      var BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+      var ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      function $(id) { return document.getElementById(id); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      function rand(n) { var o = ''; for (var i = 0; i < n; i++) o += ABC.charAt(Math.floor(Math.random() * ABC.length)); return o; }
+      function version() { return String((G && G.version()) || 'teste') + '/torneio1'; }
+      function myName() {
+        var n = '';
+        try { n = (G && G.profileName()) || ''; } catch (e) {}
+        n = String(n || '').trim().slice(0, 18);
+        return n || 'Lutador';
+      }
+      function click() { try { if (G) G.click(); } catch (e) {} }
+
+      var T = {
+        active: false, isHost: false, code: '', myId: '', name: '', char: '', ready: false,
+        limit: 6, view: 'entry', picking: false, channels: [], seen: {}, seq: 0, stateSeq: 0,
+        state: null, heartbeat: 0, watchdog: 0, lastStateAt: 0, joinDeadline: 0,
+        currentMatchId: '', launchedMatchId: '', resultSentFor: '', returnTimer: 0, launchAt: 0, launchRetries: 0, retryMatchId: '',
+        backArmUntil: 0, exitArmUntil: 0, autoTimer: 0, pendingResult: null
+      };
+      window.__tourney = T; // conferencia no console/probe
+
+      // artes pequenas/grandes a partir da grade de selecao que ja existe
+      var ART = {};
+      Array.prototype.forEach.call(document.querySelectorAll('#selGrid .sel-zone'), function (b) {
+        var name = b.getAttribute('data-display'); if (!name) return;
+        var img = b.querySelector('img');
+        ART[name] = { big: b.getAttribute('data-big') || '', small: img ? img.getAttribute('src') : '' };
+      });
+      var DISPLAY = { ReiPorco: 'Zu Bai', Sun: 'Sun Wuukong', Horus: 'Hórus', Anubis: 'Anúbis', Guardiao: 'Guardião do Duat' };
+      function displayChar(char) { return DISPLAY[char] || char || ''; }
+      function artFor(char) { return ART[displayChar(char)] || ART[char] || {}; }
+      function artSmall(char) { return artFor(char).small || ''; }
+      function artBig(char) { return artFor(char).big || artSmall(char); }
+
+      // ---------- transporte MQTT minimo (mesmo protocolo do online) ----------
+      function utf8(s) { return new TextEncoder().encode(s); }
+      function utf8d(b) { return new TextDecoder().decode(b); }
+      function packet(header, body) {
+        var len = body.length, rl = [];
+        do { var x = len % 128; len = Math.floor(len / 128); if (len > 0) x |= 0x80; rl.push(x); } while (len > 0);
+        var out = new Uint8Array(1 + rl.length + body.length);
+        out[0] = header;
+        for (var i = 0; i < rl.length; i++) out[1 + i] = rl[i];
+        out.set(body, 1 + rl.length);
+        return out;
+      }
+      function mstr(s) { var b = utf8(s), o = new Uint8Array(2 + b.length); o[0] = (b.length >> 8) & 255; o[1] = b.length & 255; o.set(b, 2); return o; }
+      function mjoin(parts) {
+        var total = 0, i; for (i = 0; i < parts.length; i++) total += parts[i].length;
+        var out = new Uint8Array(total), off = 0;
+        for (i = 0; i < parts.length; i++) { out.set(parts[i], off); off += parts[i].length; }
+        return out;
+      }
+      function topic() { return 'godsx-ew/torneio/v1/' + String(T.code || '').toLowerCase(); }
+      function makeChannel(url) {
+        var ch = { url: url, ws: null, registered: false, closed: false, timer: 0, beat: 0, backoff: 2000, buf: new Uint8Array(0), pid: 0 };
+        function raw(bytes) { if (ch.ws && ch.ws.readyState === 1) { ch.ws.send(bytes); return true; } return false; }
+        ch.publish = function (obj) {
+          if (!ch.registered) return false;
+          ch.pid = (ch.pid % 60000) + 1;
+          var body = mjoin([mstr(topic()), new Uint8Array([(ch.pid >> 8) & 255, ch.pid & 255]), utf8(JSON.stringify(obj))]);
+          return raw(packet(0x32, body)); // QoS1
+        };
+        ch.connect = function () {
+          if (ch.closed || !T.active) return;
+          ch.buf = new Uint8Array(0);
+          var ws;
+          try { ws = new WebSocket(url, 'mqtt'); } catch (e) { ch.retry(); return; }
+          ws.binaryType = 'arraybuffer';
+          ch.ws = ws;
+          ws.onopen = function () {
+            var vh = new Uint8Array([0, 4, 77, 81, 84, 84, 4, 2, 0, 30]);
+            raw(packet(0x10, mjoin([vh, mstr('gx-tn-' + T.myId + '-' + rand(6).toLowerCase())])));
+          };
+          ws.onmessage = function (ev) {
+            if (typeof ev.data === 'string') return;
+            var chunk = new Uint8Array(ev.data);
+            var merged = new Uint8Array(ch.buf.length + chunk.length);
+            merged.set(ch.buf); merged.set(chunk, ch.buf.length);
+            ch.buf = merged;
+            parse(ch, raw);
+          };
+          ws.onclose = function () {
+            ch.registered = false;
+            if (ch.beat) { clearInterval(ch.beat); ch.beat = 0; }
+            if (!ch.closed && T.active) ch.retry();
+          };
+          ws.onerror = function () { try { ws.close(); } catch (e) {} };
+        };
+        ch.retry = function () {
+          if (ch.closed || ch.timer || !T.active) return;
+          ch.timer = setTimeout(function () { ch.timer = 0; ch.connect(); }, ch.backoff);
+          ch.backoff = Math.min(15000, Math.round(ch.backoff * 1.6));
+        };
+        ch.close = function () {
+          ch.closed = true; ch.registered = false;
+          if (ch.timer) { clearTimeout(ch.timer); ch.timer = 0; }
+          if (ch.beat) { clearInterval(ch.beat); ch.beat = 0; }
+          try { if (ch.ws) ch.ws.close(); } catch (e) {}
+          ch.ws = null;
+        };
+        return ch;
+      }
+      function parse(ch, raw) {
+        for (;;) {
+          var buf = ch.buf;
+          if (buf.length < 2) return;
+          var mult = 1, remain = 0, pos = 1, digit;
+          do {
+            if (pos >= buf.length) return;
+            digit = buf[pos++]; remain += (digit & 127) * mult; mult *= 128;
+          } while (digit & 128);
+          if (buf.length < pos + remain) return;
+          var header = buf[0], body = buf.slice(pos, pos + remain);
+          ch.buf = buf.slice(pos + remain);
+          var type = header >> 4;
+          if (type === 2) { // CONNACK
+            if (body.length >= 2 && body[1] === 0) {
+              raw(packet(0x82, mjoin([new Uint8Array([0, 1]), mstr(topic()), new Uint8Array([1])])));
+              if (ch.beat) clearInterval(ch.beat);
+              ch.beat = setInterval(function () { raw(new Uint8Array([0xC0, 0])); }, 20000);
+              setTimeout(function () {
+                if (!ch.closed && !ch.registered && ch.ws && ch.ws.readyState === 1) { ch.registered = true; onChannelUp(); }
+              }, 3000);
+            } else { try { ch.ws.close(); } catch (e) {} }
+          } else if (type === 9) { // SUBACK
+            if (!ch.registered) { ch.registered = true; onChannelUp(); }
+          } else if (type === 3) { // PUBLISH
+            if (body.length < 2) continue;
+            var tlen = (body[0] << 8) | body[1], off = 2 + tlen, qos = (header >> 1) & 3;
+            if (qos > 0) { if (body.length >= off + 2) raw(packet(0x40, body.slice(off, off + 2))); off += 2; }
+            if (off >= body.length) continue;
+            var obj = null;
+            try { obj = JSON.parse(utf8d(body.slice(off))); } catch (e) { continue; }
+            if (obj && obj.gxT) onMessage(obj);
+          }
+        }
+      }
+      function send(obj) {
+        obj.gxT = 1; obj.from = T.myId; obj.mid = T.myId + '-' + (++T.seq); obj.ts = Date.now();
+        var sent = 0;
+        T.channels.forEach(function (ch) { try { if (ch.publish(obj)) sent++; } catch (e) {} });
+        return sent;
+      }
+      function onChannelUp() {
+        if (!T.active) return;
+        if (T.isHost) broadcastState();
+        else sendJoin();
+      }
+
+      // ---------- estado autoritativo (dono da sala) ----------
+      function newState() {
+        return { code: T.code, hostId: T.myId, limit: T.limit, phase: 'lobby', round: 0,
+                 players: [], matches: [], groups: [], finalists: [], champion: '', note: '' };
+      }
+      function playerById(st, id) {
+        for (var i = 0; i < st.players.length; i++) if (st.players[i].id === id) return st.players[i];
+        return null;
+      }
+      function broadcastState() {
+        if (!T.isHost || !T.state) return;
+        T.stateSeq++;
+        send({ kind: 'state', seq: T.stateSeq, state: T.state });
+        applyState(T.state, true);
+      }
+      function applyState(st, mine) {
+        if (!st || st.code !== T.code) return;
+        T.state = st;
+        T.lastStateAt = Date.now();
+        render();
+        // confronto meu ja fechou na tabela (adversario desistiu/
+        // W.O./resultado do outro lado): volta pra tabela, nunca
+        // fica preso na luta contra quem ja saiu
+        if (T.currentMatchId && T.resultSentFor !== T.currentMatchId) {
+          var cur = null;
+          st.matches.forEach(function (x) { if (x.id === T.currentMatchId) cur = x; });
+          if (cur && cur.status === 'done') { returnToTable(); return; }
+        }
+        maybeLaunchMatch();
+      }
+      function hostTouch(id) {
+        var p = T.state && playerById(T.state, id);
+        if (p) p.lastSeen = Date.now();
+        return p;
+      }
+      function hostUpsertPlayer(msg) {
+        var st = T.state; if (!st) return;
+        if (msg.version !== version()) {
+          send({ kind: 'reject', to: msg.from, reason: 'Vocês estão em versões diferentes do jogo. Os dois atualizam pra mesma versão e tentam de novo.' });
+          return;
+        }
+        var p = playerById(st, msg.from);
+        if (!p) {
+          if (st.phase !== 'lobby') { send({ kind: 'reject', to: msg.from, reason: 'Esse torneio já começou. Pede um código novo pro dono da sala.' }); return; }
+          if (st.players.length >= st.limit) { send({ kind: 'reject', to: msg.from, reason: 'Esse torneio já está cheio (' + st.limit + ' jogadores).' }); return; }
+          p = { id: msg.from, name: String(msg.name || 'Lutador').slice(0, 18), char: '', ready: false, lastSeen: Date.now(), seed: st.players.length };
+          st.players.push(p);
+        }
+        p.lastSeen = Date.now();
+        if (st.phase === 'lobby') {
+          $('tnChoose').disabled = false; $('tnReady').disabled = false;
+          if (typeof msg.name === 'string' && msg.name) p.name = msg.name.slice(0, 18);
+          if (typeof msg.char === 'string') p.char = msg.char;
+          if (typeof msg.ready === 'boolean') p.ready = !!(msg.ready && p.char);
+        }
+        broadcastState();
+      }
+
+      // ---------- tabela / desempate ----------
+      function standings(st, groupIds) {
+        var rows = {};
+        groupIds.forEach(function (id) { rows[id] = { id: id, pts: 0, wins: 0, losses: 0, roundsWon: 0, roundsLost: 0 }; });
+        st.matches.forEach(function (m) {
+          if (m.status !== 'done' || m.group === 'final') return;
+          if (!rows[m.a] || !rows[m.b]) return;
+          rows[m.a].roundsWon += m.roundsA || 0; rows[m.a].roundsLost += m.roundsB || 0;
+          rows[m.b].roundsWon += m.roundsB || 0; rows[m.b].roundsLost += m.roundsA || 0;
+          if (m.winner === m.a) { rows[m.a].pts += 1; rows[m.a].wins++; rows[m.b].losses++; }
+          else if (m.winner === m.b) { rows[m.b].pts += 1; rows[m.b].wins++; rows[m.a].losses++; }
+        });
+        function headToHead(x, y) {
+          for (var i = 0; i < st.matches.length; i++) {
+            var m = st.matches[i];
+            if (m.status !== 'done' || m.group === 'final') continue;
+            if ((m.a === x && m.b === y) || (m.a === y && m.b === x)) return m.winner;
+          }
+          return '';
+        }
+        return groupIds.slice().sort(function (x, y) {
+          var rx = rows[x], ry = rows[y];
+          if (ry.pts !== rx.pts) return ry.pts - rx.pts;
+          // confronto direto decide empate de DOIS; empate de tres
+          // ou mais pode ser ciclico (a>b>c>a), ai rounds decidem
+          var tied = groupIds.filter(function (id) { return rows[id].pts === rx.pts; }).length;
+          if (tied === 2) {
+            var h = headToHead(x, y);
+            if (h === x) return -1;
+            if (h === y) return 1;
+          }
+          if (ry.roundsWon !== rx.roundsWon) return ry.roundsWon - rx.roundsWon;
+          var dx = rx.roundsWon - rx.roundsLost, dy = ry.roundsWon - ry.roundsLost;
+          if (dy !== dx) return dy - dx;
+          var px = playerById(st, x), py = playerById(st, y);
+          return (px ? px.seed : 0) - (py ? py.seed : 0);
+        }).map(function (id) { return rows[id]; });
+      }
+
+      // ---------- montagem das rodadas (pontos corridos) ----------
+      function roundRobin(ids) {
+        var list = ids.slice();
+        if (list.length % 2) list.push(null); // folga de quem espera
+        var rounds = [], n = list.length;
+        for (var r = 0; r < n - 1; r++) {
+          var pairs = [];
+          for (var i = 0; i < n / 2; i++) {
+            var a = list[i], b = list[n - 1 - i];
+            if (a && b) pairs.push([a, b]);
+          }
+          rounds.push(pairs);
+          list.splice(1, 0, list.pop());
+        }
+        return rounds;
+      }
+      function roomCodeFor(matchId) {
+        var s = T.code + ':' + matchId, h = 2166136261;
+        for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+        var out = '';
+        for (var j = 0; j < 6; j++) { h = Math.imul(h ^ (h >>> 13), 16777619); out += ABC.charAt(Math.abs(h) % ABC.length); }
+        return out;
+      }
+      function randomStageId() {
+        var stages = (G && G.stages().length) ? G.stages() : [{ id: 'lauren-city' }];
+        return stages[Math.floor(Math.random() * stages.length)].id;
+      }
+      function makeMatch(id, round, group, a, b) {
+        return { id: id, round: round, group: group, a: a, b: b, stage: randomStageId(),
+                 status: 'pending', winner: '', roundsA: 0, roundsB: 0, wo: false,
+                 room: roomCodeFor(id), startedAt: 0 };
+      }
+      function hostStart() {
+        var st = T.state; if (!st || st.phase !== 'lobby') return;
+        var ids = st.players.map(function (p) { return p.id; });
+        // sorteio das posicoes (grupos e ordem dos confrontos)
+        for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp; }
+        st.groups = ids.length === 6 ? [ids.slice(0, 3), ids.slice(3, 6)] : [ids];
+        var perGroup = st.groups.map(roundRobin);
+        var totalRounds = Math.max.apply(null, perGroup.map(function (r) { return r.length; }));
+        st.matches = [];
+        var seq = 0;
+        for (var r = 0; r < totalRounds; r++) {
+          perGroup.forEach(function (rounds, gi) {
+            (rounds[r] || []).forEach(function (pair) {
+              seq++;
+              st.matches.push(makeMatch('m' + seq, r, st.groups.length > 1 ? (gi === 0 ? 'A' : 'B') : 'U', pair[0], pair[1]));
+            });
+          });
+        }
+        st.phase = 'groups'; st.round = 0; st.note = '';
+        hostMarkRoundPlaying();
+        broadcastState();
+      }
+      function hostMarkRoundPlaying() {
+        var st = T.state; if (!st) return;
+        st.matches.forEach(function (m) {
+          if (m.round === st.round && m.status === 'pending') { m.status = 'playing'; m.startedAt = Date.now(); }
+        });
+      }
+      function hostAdvance() {
+        var st = T.state; if (!st) return;
+        if (st.phase === 'groups') {
+          var open = st.matches.some(function (m) { return m.round === st.round && m.status !== 'done'; });
+          if (open) return;
+          var maxRound = Math.max.apply(null, st.matches.map(function (m) { return m.round; }));
+          if (st.round < maxRound) {
+            st.round++;
+            hostMarkRoundPlaying();
+            hostAutoWo();
+          } else {
+            if (st.groups.length > 1) {
+              st.finalists = st.groups.map(function (g) { return standings(st, g)[0].id; });
+            } else {
+              var top = standings(st, st.groups[0]);
+              st.finalists = [top[0].id, top[1].id];
+            }
+            st.phase = 'final'; st.round = 99;
+            st.matches.push(makeMatch('final', 99, 'final', st.finalists[0], st.finalists[1]));
+            hostMarkRoundPlaying();
+            hostAutoWo();
+          }
+          broadcastState();
+        } else if (st.phase === 'final') {
+          var fin = st.matches.filter(function (m) { return m.group === 'final'; })[0];
+          if (fin && fin.status === 'done' && fin.winner) {
+            st.champion = fin.winner; st.phase = 'champion';
+            broadcastState();
+          }
+        }
+      }
+      function hostApplyResult(matchId, winnerId, roundsA, roundsB, wo) {
+        var st = T.state; if (!st) return;
+        var m = null;
+        st.matches.forEach(function (x) { if (x.id === matchId) m = x; });
+        if (!m || m.status === 'done') return;
+        if (winnerId !== m.a && winnerId !== m.b) return;
+        m.status = 'done'; m.winner = winnerId;
+        m.roundsA = Math.max(0, Math.min(2, roundsA | 0));
+        m.roundsB = Math.max(0, Math.min(2, roundsB | 0));
+        m.wo = !!wo;
+        broadcastState();
+        hostAdvance();
+      }
+      // W.O.: confronto em andamento e jogador sumido ha ~30 s
+      // (sem heartbeat do torneio) ou que saiu de vez.
+      function hostAutoWo() {
+        var st = T.state; if (!st || (st.phase !== 'groups' && st.phase !== 'final')) return;
+        var now = Date.now(), changed = false;
+        st.matches.slice().forEach(function (m) {
+          if (m.status !== 'playing') return;
+          var pa = playerById(st, m.a), pb = playerById(st, m.b);
+          var aGone = !pa || pa.left || (now - (pa.lastSeen || 0) > 30000 && now - (m.startedAt || 0) > 30000);
+          var bGone = !pb || pb.left || (now - (pb.lastSeen || 0) > 30000 && now - (m.startedAt || 0) > 30000);
+          if (aGone && !bGone) { changed = true; hostApplyResult(m.id, m.b, 0, 2, true); }
+          else if (bGone && !aGone) { changed = true; hostApplyResult(m.id, m.a, 2, 0, true); }
+        });
+        return changed;
+      }
+
+      // ---------- mensagens ----------
+      function onMessage(msg) {
+        if (!T.active || msg.from === T.myId) return;
+        if (msg.mid) {
+          if (T.seen[msg.mid]) return;
+          T.seen[msg.mid] = 1;
+          var keys = Object.keys(T.seen);
+          if (keys.length > 300) for (var i = 0; i < 150; i++) delete T.seen[keys[i]];
+        }
+        if (msg.kind === 'state') {
+          if (T.isHost) return;
+          if (typeof msg.seq === 'number' && msg.seq <= T.stateSeq && T.state) return;
+          T.stateSeq = msg.seq || T.stateSeq;
+          T.joinDeadline = 0;
+          applyState(msg.state, false);
+        } else if (msg.kind === 'reject') {
+          if (msg.to === T.myId && !T.isHost) {
+            status('entry', msg.reason || 'Não deu pra entrar nesse torneio.', true);
+            leaveTourney(false);
+            showView('entry');
+          }
+        } else if (msg.kind === 'closed') {
+          if (!T.isHost) {
+            status('entry', 'O dono fechou esse torneio.', true);
+            leaveTourney(false);
+            showView('entry');
+          }
+        } else if (T.isHost) {
+          if (msg.kind === 'join' || msg.kind === 'update') hostUpsertPlayer(msg);
+          else if (msg.kind === 'heartbeat') { hostTouch(msg.from); }
+          else if (msg.kind === 'result') {
+            hostTouch(msg.from);
+            var m = null;
+            (T.state ? T.state.matches : []).forEach(function (x) { if (x.id === msg.matchId) m = x; });
+            if (m && (msg.from === m.a || msg.from === m.b)) {
+              hostApplyResult(msg.matchId, msg.winnerId, msg.roundsA, msg.roundsB, false);
+            }
+          } else if (msg.kind === 'leave') {
+            var p = hostTouch(msg.from);
+            if (p) {
+              if (T.state.phase === 'lobby') {
+                T.state.players = T.state.players.filter(function (x) { return x.id !== msg.from; });
+                T.state.players.forEach(function (x, idx) { x.seed = idx; });
+                broadcastState();
+              } else {
+                p.left = true;
+                broadcastState();
+                hostAutoWo();
+              }
+            }
+          }
+        }
+      }
+      function sendJoin() {
+        if (T.isHost || !T.active) return;
+        send({ kind: 'join', name: T.name, char: T.char, ready: T.ready, version: version() });
+      }
+      function sendUpdate() {
+        if (!T.active) return;
+        if (T.isHost) {
+          var p = T.state && playerById(T.state, T.myId);
+          if (p && T.state.phase === 'lobby') { p.name = T.name; p.char = T.char; p.ready = !!(T.ready && T.char); p.lastSeen = Date.now(); }
+          broadcastState();
+        } else {
+          send({ kind: 'update', name: T.name, char: T.char, ready: T.ready, version: version() });
+        }
+      }
+
+      // ---------- entrar / sair ----------
+      function normalizeCode(v) {
+        var up = String(v || '').toUpperCase();
+        var m = up.match(/GODS[^A-Z0-9]*([A-Z0-9]{6})/);
+        if (m) return m[1];
+        var c = up.replace(/[^A-Z0-9]/g, '');
+        if (c.indexOf('GODS') === 0 && c.length > 6) c = c.slice(4);
+        return c.slice(0, 6);
+      }
+      function startTransport() {
+        T.channels = BROKERS.map(makeChannel);
+        T.channels.forEach(function (ch) { ch.connect(); });
+        if (T.heartbeat) clearInterval(T.heartbeat);
+        T.heartbeat = setInterval(function () {
+          if (!T.active) return;
+          if (T.isHost) {
+            var me = T.state && playerById(T.state, T.myId);
+            if (me) me.lastSeen = Date.now();
+            // lobby: quem sumiu ha 45 s sai da lista pra nao travar o comeco
+            if (T.state && T.state.phase === 'lobby') {
+              var before = T.state.players.length;
+              T.state.players = T.state.players.filter(function (p) {
+                return p.id === T.myId || Date.now() - (p.lastSeen || 0) < 45000;
+              });
+              if (T.state.players.length !== before) {
+                T.state.players.forEach(function (x, idx) { x.seed = idx; });
+              }
+            }
+            hostAutoWo();
+            broadcastState();
+          } else {
+            send({ kind: 'heartbeat' });
+            var inList = T.state && playerById(T.state, T.myId);
+            if (!inList && (!T.state || T.state.phase === 'lobby')) sendJoin();
+            if (T.pendingResult) {
+              var pm = null;
+              (T.state ? T.state.matches : []).forEach(function (x) { if (x.id === T.pendingResult.matchId) pm = x; });
+              if (pm && pm.status === 'done') T.pendingResult = null;
+              else send({ kind: 'result', matchId: T.pendingResult.matchId, winnerId: T.pendingResult.winnerId,
+                          roundsA: T.pendingResult.roundsA, roundsB: T.pendingResult.roundsB });
+            }
+            if (!T.state && T.joinDeadline && Date.now() > T.joinDeadline) {
+              status('entry', 'Não achei o torneio GODS-' + T.code + '. Confere o código, pede pro dono manter o jogo aberto na sala do torneio e confirma que os dois estão na mesma versão.', true);
+              leaveTourney(false);
+              showView('entry');
+            }
+          }
+        }, 3000);
+      }
+      function createTourney() {
+        click();
+        T.active = true; T.isHost = true; T.code = rand(6); T.myId = rand(10).toLowerCase();
+        T.name = myName(); T.char = ''; T.ready = false; T.stateSeq = 0; T.seen = {};
+        T.state = newState();
+        T.state.players.push({ id: T.myId, name: T.name, char: '', ready: false, lastSeen: Date.now(), seed: 0 });
+        startTransport();
+        showView('lobby');
+        render();
+        status('lobby', 'Torneio criado! Manda o código GODS-' + T.code + ' pros amigos (3 a ' + T.limit + ' jogadores).');
+      }
+      function joinTourney() {
+        click();
+        var code = normalizeCode($('tourneyJoinCode').value);
+        if (code.length < 6) { status('entry', 'Digita o código completo do torneio (ex.: GODS-ABC123).', true); return; }
+        T.active = true; T.isHost = false; T.code = code; T.myId = rand(10).toLowerCase();
+        T.name = myName(); T.char = ''; T.ready = false; T.stateSeq = 0; T.seen = {}; T.state = null;
+        T.joinDeadline = Date.now() + 25000;
+        startTransport();
+        showView('lobby');
+        render();
+        status('lobby', 'Procurando o torneio GODS-' + code + '…');
+      }
+      function leaveTourney(announce) {
+        if (T.active && announce !== false) {
+          try { send(T.isHost ? { kind: 'closed' } : { kind: 'leave' }); } catch (e) {}
+        }
+        if (T.heartbeat) { clearInterval(T.heartbeat); T.heartbeat = 0; }
+        T.channels.forEach(function (ch) { ch.close(); });
+        T.channels = [];
+        T.active = false; T.isHost = false; T.state = null; T.currentMatchId = '';
+        T.launchedMatchId = ''; T.resultSentFor = ''; T.picking = false; T.ready = false; T.char = ''; T.pendingResult = null;
+        if (T.returnTimer) { clearTimeout(T.returnTimer); T.returnTimer = 0; }
+      }
+
+      // ---------- telas ----------
+      var VIEWS = { entry: 'tnViewEntry', lobby: 'tnViewLobby', uriel: 'tnViewUriel', table: 'tnViewTable', champion: 'tnViewChampion' };
+      function showView(v) {
+        T.view = v;
+        Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).classList.toggle('on', k === v); });
+      }
+      function status(view, msg, isErr) {
+        var el = $(view === 'entry' ? 'tnEntryStatus' : view === 'table' ? 'tnTableStatus' : 'tnLobbyStatus');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.classList.toggle('err', !!isErr);
+      }
+      function openTourney() {
+        if (!G || G.phase !== 'menu') return;
+        click();
+        try {
+          G.resetModes();
+          G.hideMenu();
+          G.phase = 'tourney';
+        } catch (e) {}
+        screen.removeAttribute('inert');
+        screen.classList.add('show');
+        showView(T.active ? (T.state && T.state.phase === 'champion' ? 'champion' : T.state && T.state.phase !== 'lobby' ? 'table' : 'lobby') : 'entry');
+        render();
+        try { if (G) G.menuBgm(); } catch (e) {}
+      }
+      function closeToMenu() {
+        screen.classList.remove('show');
+        screen.setAttribute('inert', '');
+        try { if (G) G.showMenu(); } catch (e) {}
+      }
+      function playerLabel(st, id) {
+        var p = playerById(st, id);
+        if (!p) return '—';
+        return p.name + (p.char ? ' (' + displayChar(p.char) + ')' : '');
+      }
+      function render() {
+        var st = T.state;
+        if (!st) {
+          $('tnChoose').disabled = true; $('tnReady').disabled = true;
+          if (T.active && !T.isHost) {
+            $('tnLobbyPanel').innerHTML = '<div class="tn-code">GODS-' + esc(T.code) + '</div><p>Procurando o torneio… mantém o jogo aberto.</p>';
+          }
+          return;
+        }
+        if (st.phase === 'lobby') {
+          $('tnChoose').disabled = false; $('tnReady').disabled = false;
+          if (T.view !== 'uriel' && !T.picking) showView('lobby');
+          var html = '<div class="tn-code">GODS-' + esc(st.code) + '</div>';
+          html += '<h3>JOGADORES ' + st.players.length + '/' + st.limit + '</h3>';
+          st.players.forEach(function (p) {
+            var off = Date.now() - (p.lastSeen || 0) > 15000;
+            html += '<div class="tn-row">' +
+              (p.char && artSmall(p.char) ? '<img src="' + esc(artSmall(p.char)) + '" alt="">' : '<img alt="">') +
+              '<span class="tn-grow">' + esc(p.name) + (p.id === st.hostId ? ' ★' : '') + (p.id === T.myId ? ' (você)' : '') +
+              '<br>' + esc(p.char ? displayChar(p.char) : 'sem lutador ainda') + '</span>' +
+              '<span class="tn-badge ' + (off ? 'off' : p.ready ? 'ready' : '') + '">' + (off ? 'SUMIU' : p.ready ? 'PRONTO ✓' : 'AGUARDANDO') + '</span></div>';
+          });
+          html += '<p>★ dono da sala. Todo mundo escolhe um lutador, marca PRONTO e o dono começa com 3 a ' + st.limit + ' jogadores.</p>';
+          $('tnLobbyPanel').innerHTML = html;
+          $('tnReady').textContent = T.ready ? 'CANCELAR PRONTO' : 'PRONTO';
+          var startBtn = $('tnStart');
+          startBtn.hidden = !T.isHost;
+          var allReady = st.players.length >= 3 && st.players.every(function (p) { return p.ready && p.char; });
+          startBtn.disabled = !allReady;
+          if (T.isHost) {
+            status('lobby', allReady ? 'Todo mundo pronto! Toca COMEÇAR TORNEIO.'
+              : st.players.length < 3 ? 'Faltam jogadores: precisa de pelo menos 3 (limite ' + st.limit + '). Manda o código GODS-' + st.code + ' pros amigos.'
+              : 'Aguardando todo mundo escolher lutador e marcar PRONTO.');
+          } else {
+            status('lobby', 'Você está dentro. Escolhe teu lutador, marca PRONTO e aguarda o dono começar.');
+          }
+        } else if (st.phase === 'groups' || st.phase === 'final') {
+          if (!T.currentMatchId) showView('table');
+          var th = '<div class="tn-code">GODS-' + esc(st.code) + '</div>';
+          st.groups.forEach(function (g, gi) {
+            th += '<h3>' + (st.groups.length > 1 ? 'GRUPO ' + (gi === 0 ? 'A' : 'B') : 'TABELA') + '</h3>';
+            standings(st, g).forEach(function (row, pos) {
+              var p = playerById(st, row.id);
+              th += '<div class="tn-row">' +
+                (p && p.char && artSmall(p.char) ? '<img src="' + esc(artSmall(p.char)) + '" alt="">' : '<img alt="">') +
+                '<span class="tn-grow">' + (pos + 1) + 'º ' + esc(playerLabel(st, row.id)) + (row.id === T.myId ? ' (você)' : '') + '</span>' +
+                '<span class="tn-badge">' + row.pts + ' pt · ' + row.wins + 'V ' + row.losses + 'D · rounds ' + row.roundsWon + '-' + row.roundsLost + '</span></div>';
+            });
+          });
+          th += '<h3>' + (st.phase === 'final' ? 'FINAL' : 'RODADA ' + (st.round + 1)) + '</h3>';
+          st.matches.forEach(function (m) {
+            if (st.phase === 'groups' && m.round !== st.round) return;
+            if (st.phase === 'final' && m.group !== 'final') return;
+            var label = m.status === 'done'
+              ? (m.wo ? 'W.O. — ' : '') + esc(playerLabel(st, m.winner)) + ' venceu ' + m.roundsA + '×' + m.roundsB
+              : 'lutando agora…';
+            th += '<div class="tn-row"><span class="tn-grow">' + esc(playerLabel(st, m.a)) + ' × ' + esc(playerLabel(st, m.b)) + '</span>' +
+                  '<span class="tn-badge">' + label + '</span></div>';
+          });
+          var mine = myMatch(st);
+          th += '<p>' + (mine ? 'Teu confronto já vai começar — fica no jogo.'
+            : st.phase === 'final' ? 'Final em andamento. Quem perdeu fica aqui vendo o resultado.'
+            : 'Você espera esta rodada vendo a tabela. Teu próximo confronto começa sozinho.') + '</p>';
+          $('tnTablePanel').innerHTML = th;
+          status('table', 'Desempate: confronto direto, depois rounds vencidos. Sumir por ~30 s no confronto é W.O.');
+        } else if (st.phase === 'champion') {
+          showView('champion');
+          var champ = playerById(st, st.champion);
+          var ch = '<h3>★ CAMPEÃO DO TORNEIO ★</h3>';
+          if (champ && champ.char && artBig(champ.char)) {
+            ch += '<img class="tn-champ-art" src="' + esc(artBig(champ.char)) + '" alt="' + esc(champ.char) + '">';
+          }
+          ch += '<div class="tn-code">' + esc(champ ? champ.name : '—') + '</div>';
+          ch += '<p style="text-align:center">' + esc(champ ? displayChar(champ.char) : '') + (st.champion === T.myId ? ' — é você! 🏆' : '') + '</p>';
+          ch += '<h3>CAMINHO DO CAMPEÃO</h3>';
+          st.matches.forEach(function (m) {
+            if (m.a !== st.champion && m.b !== st.champion) return;
+            var foe = m.a === st.champion ? m.b : m.a;
+            var won = m.winner === st.champion;
+            ch += '<div class="tn-row"><span class="tn-grow">' + (m.group === 'final' ? 'Final' : 'Rodada ' + (m.round + 1)) +
+                  ' × ' + esc(playerLabel(st, foe)) + '</span><span class="tn-badge ' + (won ? 'ready' : 'off') + '">' +
+                  (m.wo ? 'W.O. ' : '') + m.roundsA + '×' + m.roundsB + (won ? ' ✓' : '') + '</span></div>';
+          });
+          $('tnChampionPanel').innerHTML = ch;
+        }
+      }
+
+      // ---------- confronto pelo online 1v1 existente ----------
+      function myMatch(st) {
+        if (!st || (st.phase !== 'groups' && st.phase !== 'final')) return null;
+        for (var i = 0; i < st.matches.length; i++) {
+          var m = st.matches[i];
+          if (m.round === st.round && m.status === 'playing' && (m.a === T.myId || m.b === T.myId)) return m;
+        }
+        return null;
+      }
+      function maybeLaunchMatch() {
+        var st = T.state; if (!st || T.currentMatchId) return;
+        var m = myMatch(st);
+        if (!m || T.launchedMatchId === m.id) return;
+        T.launchedMatchId = m.id;
+        T.currentMatchId = m.id;
+        T.launchAt = Date.now();
+        T.resultSentFor = '';
+        if (T.retryMatchId !== m.id) { T.retryMatchId = m.id; T.launchRetries = 0; }
+        var foe = playerById(st, m.a === T.myId ? m.b : m.a);
+        status('table', 'Teu confronto: você (' + displayChar(T.char) + ') × ' + (foe ? foe.name + ' (' + displayChar(foe.char) + ')' : '—') + '. Começando…');
+        setTimeout(function () { launchMatch(m); }, 1600);
+      }
+      function launchMatch(m) {
+        if (!T.active || T.currentMatchId !== m.id) return;
+        // tela do torneio (tabela) continua visivel enquanto a
+        // ligacao do confronto nao fecha; some quando a selecao
+        // da luta abre (autopiloto), nunca tela vazia no meio
+        screen.removeAttribute('inert');
+        screen.classList.add('show');
+        showView('table');
+        render();
+        status('table', 'Ligando teu confronto… mantém o jogo aberto.');
+        try {
+          G.resetModes();
+          G.phase = 'online';
+        } catch (e) {}
+        if (m.a === T.myId) {
+          // primeiro do confronto cria a sala derivada e fica a esquerda
+          if (G) G.netCreateRoom(m.room);
+        } else {
+          var input = $('netJoinCode');
+          if (input) input.value = 'GODS-' + m.room;
+          if (G) G.netJoinRoom();
+        }
+        startAutoPilot(m);
+      }
+      // piloto automatico do confronto: confirma o lutador travado
+      // do torneio, o anfitriao do confronto confirma o cenario
+      // sorteado, e no fim o resultado volta pra tabela sozinho.
+      function startAutoPilot(m) {
+        if (T.autoTimer) clearInterval(T.autoTimer);
+        T.autoTimer = setInterval(function () {
+          if (!T.active || T.currentMatchId !== m.id) { clearInterval(T.autoTimer); T.autoTimer = 0; return; }
+          try {
+            var NET = G && G.net; if (!NET) return;
+            if ((G.phase === 'select' || G.phase === 'stage' || G.phase === 'cine' ||
+                 G.phase === 'entrance' || G.phase === 'intro' || G.phase === 'fight' ||
+                 G.phase === 'ko' || G.phase === 'victory') && screen.classList.contains('show')) {
+              screen.classList.remove('show');
+              screen.setAttribute('inert', '');
+            }
+            if (!NET.connected && G.phase !== 'victory' && Date.now() - T.launchAt > 45000) {
+              // sala do confronto nao conectou em 45 s (ciclo de tentativa
+              // do convidado e de ~16 s): volta pra tabela e tenta de novo
+              clearInterval(T.autoTimer); T.autoTimer = 0;
+              T.currentMatchId = ''; T.launchedMatchId = '';
+              T.launchRetries++;
+              returnToTable();
+              if (T.launchRetries <= 3) {
+                status('table', 'A ligação do confronto falhou — tentando de novo…', true);
+                setTimeout(maybeLaunchMatch, 3000);
+              } else {
+                status('table', 'A ligação do confronto não completou. Confere a internet dos dois — o W.O. vale se o outro sumir por ~30 s.', true);
+              }
+              return;
+            }
+            if (NET.active && NET.connected && G.phase === 'select' && !NET.myReady) {
+              var f = G.fighterByName(T.char);
+              if (f) G.setSelected(f);
+              NET.myChar = T.char;
+              G.netConfirmFighter();
+            }
+            if (NET.active && NET.isHost && G.phase === 'stage' && !NET._startSent) {
+              G.setStageById(m.stage); // cenario sorteado do confronto
+              G.netHostStart();
+            }
+            if (G.phase === 'victory' && T.resultSentFor !== m.id) {
+              finishMatch(m, false);
+            }
+          } catch (e) {}
+        }, 400);
+      }
+      function finishMatch(m, forfeit) {
+        if (T.resultSentFor === m.id) return;
+        T.resultSentFor = m.id;
+        var roundsA = 0, roundsB = 0, winnerId = '';
+        try {
+          // anfitriao do confronto (m.a) fica a esquerda nas duas telas
+          var fs = (G && G.fighters) || [];
+          roundsA = (fs[0] && fs[0].wins) || 0;
+          roundsB = (fs[1] && fs[1].wins) || 0;
+        } catch (e) {}
+        if (forfeit) {
+          winnerId = m.a === T.myId ? m.b : m.a;
+          roundsA = winnerId === m.a ? 2 : 0;
+          roundsB = winnerId === m.b ? 2 : 0;
+        } else {
+          winnerId = roundsA > roundsB ? m.a : m.b;
+        }
+        if (T.isHost) hostApplyResult(m.id, winnerId, roundsA, roundsB, !!forfeit);
+        else { T.pendingResult = { matchId: m.id, winnerId: winnerId, roundsA: roundsA, roundsB: roundsB };
+          send({ kind: 'result', matchId: m.id, winnerId: winnerId, roundsA: roundsA, roundsB: roundsB }); }
+        if (T.returnTimer) clearTimeout(T.returnTimer);
+        T.returnTimer = setTimeout(returnToTable, forfeit ? 300 : 3500);
+      }
+      function returnToTable() {
+        if (T.autoTimer) { clearInterval(T.autoTimer); T.autoTimer = 0; }
+        if (T.returnTimer) { clearTimeout(T.returnTimer); T.returnTimer = 0; }
+        T.currentMatchId = '';
+        try {
+          if (G) G.netTeardown();
+          ['victoryOverlay', 'koOverlay', 'announce', 'onlineScreen', 'selectScreen', 'stageScreen'].forEach(function (id) {
+            var el = $(id); if (el) el.classList.remove('show');
+          });
+          var root = G && G.appRoot();
+          if (root) root.classList.remove('select-active', 'stage-active', 'cine-active', 'opp-active');
+          if (G) G.cleanupFight();
+          if (G) G.phase = 'tourney';
+        } catch (e) {}
+        screen.removeAttribute('inert');
+        screen.classList.add('show');
+        showView(T.state && T.state.phase === 'champion' ? 'champion' : 'table');
+        render();
+        maybeLaunchMatch();
+        try { if (G) G.menuBgm(); } catch (e) {}
+      }
+
+      // ---------- escolha do lutador (selecao normal, travada) ----------
+      function goPickFighter() {
+        T.picking = true;
+        screen.classList.remove('show');
+        screen.setAttribute('inert', '');
+        try {
+          G.resetModes();
+          G.showSelect();
+          G.banner('TORNEIO · escolhe teu lutador — é com ele até o fim. LUTAR confirma.');
+        } catch (e) {}
+      }
+      function confirmPick() {
+        var f = G ? G.selectedFighter : null;
+        if (!f) return;
+        if (G.lockedBanner(f.name)) return; // Defensores cadeados fora do treinamento
+        click();
+        T.char = f.name;
+        T.ready = false;
+        T.picking = false;
+        try {
+          var sel = $('selectScreen'); if (sel) sel.classList.remove('show');
+          var root = G && G.appRoot(); if (root) root.classList.remove('select-active');
+          if (G) { G.banner(null); G.stopSelectVoices(); G.phase = 'tourney'; }
+        } catch (e) {}
+        screen.removeAttribute('inert');
+        screen.classList.add('show');
+        showView('lobby');
+        sendUpdate();
+        render();
+        status('lobby', 'Lutador travado: ' + displayChar(T.char) + '. Marca PRONTO quando estiver pronto.');
+      }
+      function cancelPick() {
+        T.picking = false;
+        try {
+          var sel = $('selectScreen'); if (sel) sel.classList.remove('show');
+          var root = G && G.appRoot(); if (root) root.classList.remove('select-active');
+          if (G) { G.banner(null); G.stopSelectVoices(); G.phase = 'tourney'; }
+        } catch (e) {}
+        screen.removeAttribute('inert');
+        screen.classList.add('show');
+        showView('lobby');
+        render();
+      }
+      // intercepta LUTAR/VOLTAR da selecao so durante a escolha do
+      // torneio; fora dela, nada muda no fluxo normal.
+      ['pointerdown', 'click'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) {
+          if (!T.picking) return;
+          var t = e.target;
+          var fight = t && t.closest ? t.closest('#selFight') : null;
+          var back = t && t.closest ? t.closest('#selectBack, #selectLogo') : null;
+          if (fight) { e.preventDefault(); e.stopPropagation(); if (ev === 'click') confirmPick(); }
+          else if (back) { e.preventDefault(); e.stopPropagation(); if (ev === 'click') cancelPick(); }
+        }, true);
+      });
+      // na vitoria do confronto, os botoes voltam pra tabela do
+      // torneio (sem revanche nem troca de lutador).
+      ['pointerdown', 'click'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) {
+          if (!T.currentMatchId) return;
+          var t = e.target;
+          var btn = t && t.closest ? t.closest('#rematchBtn, #toSelectBtn, #victoryBack') : null;
+          if (!btn) return;
+          e.preventDefault(); e.stopPropagation();
+          if (ev === 'click') {
+            var st = T.state, m = null;
+            (st ? st.matches : []).forEach(function (x) { if (x.id === T.currentMatchId) m = x; });
+            if (m && T.resultSentFor !== m.id && G && G.phase === 'victory') finishMatch(m, false);
+            if (T.returnTimer) { clearTimeout(T.returnTimer); T.returnTimer = 0; }
+            returnToTable();
+          }
+        }, true);
+      });
+      // SAIR durante o confronto = desistir (W.O.), com confirmacao
+      document.addEventListener('click', function (e) {
+        if (!T.currentMatchId) return;
+        var t = e.target;
+        var btn = t && t.closest ? t.closest('#netExitBtn') : null;
+        if (!btn) return;
+        e.preventDefault(); e.stopPropagation();
+        if (Date.now() < T.exitArmUntil) {
+          var st = T.state, m = null;
+          (st ? st.matches : []).forEach(function (x) { if (x.id === T.currentMatchId) m = x; });
+          if (m) finishMatch(m, true);
+        } else {
+          T.exitArmUntil = Date.now() + 3500;
+          btn.textContent = 'DESISTIR DO CONFRONTO?';
+          setTimeout(function () { btn.innerHTML = '&#10005; SAIR'; }, 3600);
+        }
+      }, true);
+
+      T._test = { standings: standings, roundRobin: roundRobin, hostStart: hostStart,
+                  hostApplyResult: hostApplyResult, hostAutoWo: hostAutoWo,
+                  applyState: applyState, broadcastState: broadcastState, roomCodeFor: roomCodeFor };
+      // ---------- botoes da tela do torneio ----------
+      menuBtn.addEventListener('click', openTourney);
+      menuBtn.addEventListener('mouseenter', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('#menuOptions .menu-opt'), function (el) {
+          el.classList.toggle('on', el === menuBtn);
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#tnLimitRow button'), function (b) {
+        b.addEventListener('click', function () {
+          click();
+          T.limit = parseInt(b.getAttribute('data-limit'), 10) || 6;
+          Array.prototype.forEach.call(document.querySelectorAll('#tnLimitRow button'), function (x) {
+            x.classList.toggle('on', x === b);
+          });
+        });
+      });
+      $('tnCreate').addEventListener('click', createTourney);
+      $('tnJoin').addEventListener('click', joinTourney);
+      $('tourneyJoinCode').addEventListener('input', function () {
+        this.value = this.value.toUpperCase();
+      });
+      $('tourneyJoinCode').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); joinTourney(); }
+      });
+      $('tnChoose').addEventListener('click', function () {
+        click();
+        $('tnUrielPanel').innerHTML = '<p>Jogadores na sala: <b>' + (T.state ? T.state.players.length : 1) + '</b>' +
+          (T.char ? '<br>Teu lutador atual: <b>' + esc(T.char) + '</b> (dá pra trocar antes de começar)' : '') + '</p>';
+        showView('uriel');
+      });
+      $('tnToSelect').addEventListener('click', function () { click(); goPickFighter(); });
+      $('tnReady').addEventListener('click', function () {
+        click();
+        if (!T.char) { status('lobby', 'Escolhe teu lutador primeiro, depois marca PRONTO.', true); return; }
+        T.ready = !T.ready;
+        sendUpdate();
+        render();
+      });
+      $('tnCopy').addEventListener('click', function () {
+        click();
+        var code = 'GODS-' + T.code;
+        function done() { status('lobby', 'Código ' + code + ' copiado! Manda pros amigos.'); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () { status('lobby', 'Código do torneio: ' + code); });
+        } else status('lobby', 'Código do torneio: ' + code);
+      });
+      $('tnStart').addEventListener('click', function () {
+        click();
+        if (!T.isHost || !T.state) return;
+        var st = T.state;
+        if (st.players.length < 3) { status('lobby', 'Precisa de pelo menos 3 jogadores pra começar.', true); return; }
+        if (!st.players.every(function (p) { return p.ready && p.char; })) {
+          status('lobby', 'Aguarda todo mundo escolher lutador e marcar PRONTO.', true); return;
+        }
+        hostStart();
+      });
+      $('tnChampionMenu').addEventListener('click', function () {
+        click();
+        leaveTourney(true);
+        closeToMenu();
+      });
+      $('tourneyBack').addEventListener('click', function () {
+        click();
+        if (T.view === 'uriel') { showView('lobby'); render(); return; }
+        if (!T.active || T.view === 'entry') { closeToMenu(); return; }
+        if (Date.now() < T.backArmUntil) {
+          leaveTourney(true);
+          showView('entry');
+          status('entry', T.isHost ? '' : 'Você saiu do torneio.');
+          closeToMenu();
+        } else {
+          T.backArmUntil = Date.now() + 3500;
+          status(T.view === 'table' ? 'table' : 'lobby',
+            T.isHost ? 'Toca VOLTAR de novo pra fechar o torneio pra todo mundo.'
+                     : 'Toca VOLTAR de novo pra sair do torneio (confronto em andamento vira W.O.).', true);
+        }
+      });
+      // parallax em camadas (Carteirinha): arte, veu e coluna em
+      // profundidades diferentes; qualidade Baixa (px-off) para tudo.
+      screen.addEventListener('pointermove', function (e) {
+        if (document.documentElement.classList.contains('px-off')) return;
+        var r = screen.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        var art = $('tourneyArt'), veil = $('tourneyVeil'), ui = $('tourneyUi');
+        if (art) art.style.transform = 'translate(' + (-dx * 14).toFixed(1) + 'px,' + (-dy * 10).toFixed(1) + 'px)';
+        if (veil) veil.style.transform = 'translate(' + (dx * 22).toFixed(1) + 'px,' + (dy * 14).toFixed(1) + 'px)';
+        if (ui) ui.style.transform = 'translate(' + (dx * 6).toFixed(1) + 'px,' + (dy * 4).toFixed(1) + 'px)';
+      });
     })();
     </script>
   </body>

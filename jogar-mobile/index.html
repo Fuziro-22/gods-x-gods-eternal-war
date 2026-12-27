@@ -1874,6 +1874,18 @@
         background: #000; cursor: pointer; -webkit-tap-highlight-color: transparent;
       }
       #splashScreen.show { display: block; }
+      /* Cutscene de abertura (Pedro, 27/12/2026): depois do MIKANHQ,
+         antes do menu. Comeca sozinha, sem botao de play; so o
+         PULAR discreto no canto. */
+      #cutsceneScreen { position:absolute; inset:0; z-index:16; display:none; overflow:hidden; background:#000; }
+      #cutsceneScreen.show { display:block; }
+      #cutsceneVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
+      #cutsceneSkip { position:absolute; right:max(14px, env(safe-area-inset-right,0px)); bottom:max(14px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); z-index:2; min-height:40px; padding:0.45em 1.1em; cursor:pointer; -webkit-tap-highlight-color:transparent; font-family:Georgia,'Times New Roman',serif; font-weight:700; font-size:clamp(11px,min(2.4vh,3.2vw),15px); letter-spacing:0.14em; color:#ffe9b0; text-shadow:0 2px 8px rgba(0,0,0,0.9); background:linear-gradient(135deg, rgba(38,24,84,0.72), rgba(10,16,44,0.72) 48%, rgba(64,38,8,0.72)); border:1px solid rgba(255,226,160,0.55); border-radius:4px 14px 4px 14px; opacity:0.85; }
+      #cutsceneSkip:active { filter:brightness(1.45); transform:scale(0.97); opacity:1; }
+      /* Retrato: o palco gira e o canto inferior direito cai sob
+         a barra do celular; no retrato o PULAR vai pro outro canto
+         inferior do palco, que fica visivel. Paisagem nao muda. */
+      @media (orientation: portrait) { #cutsceneSkip { right:auto; left:max(14px, env(safe-area-inset-left,0px)); } }
       .splash-slide {
         position: absolute; inset: 0; display: none;
         align-items: center; justify-content: center;
@@ -10447,6 +10459,13 @@
             </div>
           </div>
         </div>
+        <!-- Cutscene de abertura aprovada por Pedro (27/12/2026):
+             depois do MIKANHQ, antes do menu, comeca sozinha sem
+             botao de play, so PULAR discreto. -->
+        <div id="cutsceneScreen" role="dialog" aria-label="Cutscene de abertura">
+          <video id="cutsceneVideo" src="assets/cutscene-abertura.mp4" preload="auto" playsinline webkit-playsinline></video>
+          <button id="cutsceneSkip" type="button">PULAR &#8250;</button>
+        </div>
         <!-- Configurações (Pedro/Carteirinha, 21/12/2026): arte
              aprovada do Anúbis sem cajado, energia azul forte neon
              nas mãos, fundo cósmico azul forte neon, traço de
@@ -19008,7 +19027,45 @@
         splashEls.forEach(function (el) { if (el) { el.classList.remove('show'); el.classList.remove('out'); } });
         if (splashScreenEl) splashScreenEl.classList.remove('show');
         if (appRootEl) appRootEl.classList.remove('splash-active');
-        if (TITLE_SCREEN_ON) showTitle(); else showMenu();
+        showCutscene();
+      }
+      // Cutscene de abertura (Pedro, 27/12/2026): depois do MIKANHQ,
+      // antes do menu. Comeca sozinha, SEM botao de play nem toque
+      // para iniciar; os toques nos slides destravam o audio. Se o
+      // navegador barrar som automatico, toca sem som mesmo assim,
+      // sem tela de play. So na abertura: voltar ao menu depois de
+      // luta nunca repete.
+      var cutsceneDone = false;
+      function showCutscene() {
+        if (cutsceneDone) { if (TITLE_SCREEN_ON) showTitle(); else showMenu(); return; }
+        cutsceneDone = true;
+        var scr = document.getElementById('cutsceneScreen');
+        var vid = document.getElementById('cutsceneVideo');
+        var skip = document.getElementById('cutsceneSkip');
+        if (!scr || !vid) { if (TITLE_SCREEN_ON) showTitle(); else showMenu(); return; }
+        fightPhase = 'cutscene';
+        if (typeof stopMenuBgm === 'function') stopMenuBgm();
+        if (bgmEl && !bgmEl.paused) bgmEl.pause();
+        scr.classList.add('show');
+        var finished = false;
+        function finishCutscene() {
+          if (finished) return; finished = true;
+          try { vid.pause(); } catch (e) {}
+          scr.classList.remove('show');
+          if (TITLE_SCREEN_ON) showTitle(); else showMenu();
+        }
+        vid.onended = finishCutscene;
+        vid.onerror = finishCutscene;
+        if (skip) skip.onclick = function (ev) { if (ev) ev.stopPropagation(); playUiClick(); finishCutscene(); };
+        try { vid.currentTime = 0; } catch (e) {}
+        vid.muted = false; vid.volume = 1;
+        var p = vid.play();
+        if (p && p.catch) p.catch(function () {
+          // som automatico barrado: toca sem som, sem botao de play
+          vid.muted = true;
+          var p2 = vid.play();
+          if (p2 && p2.catch) p2.catch(function () { finishCutscene(); });
+        });
       }
       function playSplash(i) {
         if (fightPhase !== 'splash') return;
@@ -26076,7 +26133,7 @@
       // Zeus/Odin, metade do cenario visivel do Poseidon, armas
       // sem sumir da mao, Modo Historia cap. 1 e tela da Ymeris
       // so no Modo Historia) so vira 0.1.62-beta no lancamento.
-      var GAME_VERSION = '0.1.70-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
+      var GAME_VERSION = '0.1.71-beta'; // TESTE: base otimizada 0.1.64 do Claude + Yellow/Sitriks (pacote especial, so teste); publico/APK/GitHub nao tocados
       var UPDATE_DOWNLOAD_URL = 'https://drive.usercontent.google.com/download?id=1eHNlputFkU0IbONbf2qMgX6lPCCGb-33&export=download&confirm=t'; // link DIRETO: baixa na hora, sem redirect nem pagina do Drive
       var UPDATE_TOPIC = 'godsx-ew/v2/versao-atual-7f3k9';
       var updateState = { latest: null, dismissed: false, checking: false, lastCheck: 0, shownFor: '' };
